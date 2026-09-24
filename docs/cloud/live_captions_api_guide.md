@@ -119,6 +119,10 @@ curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
   }'
 ```
 
+:::tip Choosing the engine
+`engine` is `deepgram` for most content. For live casino and game-show streams use `deepgram-fast`, which is made for fast-paced hosts. See [Supported ASR Engines](/docs/cloud/live_captions#supported-asr-engines).
+:::
+
 :::info Transcription in the source language is automatic
 `targetLanguages` cannot include the same language as `sourceLanguage` (or one of its localized variants) — the API rejects that combination. A transcript in the source language is generated automatically regardless of what you put in `targetLanguages`, so if that's all you want, leave `targetLanguages` empty. Use `targetLanguages` only for languages you want translated *in addition to* the automatic source transcript.
 :::

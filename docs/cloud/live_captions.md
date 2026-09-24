@@ -62,10 +62,26 @@ import TabItem from '@theme/TabItem';
   defaultValue="deepgram"
   values={[
     {label: 'Deepgram', value: 'deepgram'},
+    {label: 'Deepgram, fast translation', value: 'deepgram-fast'},
   ]}>
   <TabItem className="tab-item" value="deepgram">
   
   **Deepgram** is an enterprise-grade ASR engine designed for high accuracy and very low latency in real-time captioning. It uses neural-network models optimized for live audio and supports multiple languages for both transcription and live translation.
+
+  Engine value in the API: `deepgram`. The right choice for most content: talks, events, news, corporate and educational broadcasts.
+  </TabItem>
+  <TabItem className="tab-item" value="deepgram-fast">
+
+  **Deepgram, fast translation** is a variant of **Deepgram** made for **live casino and game-show streams**, where hosts speak quickly and viewers need to follow every call as it happens.
+
+  - **Faster translated captions** that keep up with a fast-paced host.
+  - **Easy to read:** captions appear as two calm, rolling lines.
+  - **Accurate calls:** numbers, game names and product names come out correctly in every language.
+  - **Casino terminology** for the common live-casino games, with particular care for German, Portuguese (Brazil), Spanish, Turkish, Russian, Ukrainian, Arabic, Korean and Armenian.
+
+  **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), choose English as the source language and add the target languages you need. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
+
+  For content outside live casino and game shows, use **Deepgram**.
   </TabItem>
     <TabItem className="tab-item" value="whisper">
 
@@ -134,7 +150,7 @@ If you do not require a regional focus, the generic language code (e.g. **es**) 
 | Vietnamese                  | vi        | ✓ | ✓ | Deepgram |
 
 :::info Multi target translation
-Because Deepgram supports translation, any **source language** listed above can be combined with any **target language**.
+Because Deepgram supports translation, any **source language** listed above can be combined with any **target language**. Both Deepgram engines (**Deepgram** and **Deepgram, fast translation**) support the languages listed above.
 :::
 
 :::warning Missing a language?
@@ -219,6 +235,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 **Body**
 - `NAME`: must always be set to `"captions"` to enable Live Captions for the stream.
 - `OPTIONS`: Contains all configuration options for the caption engine, this includes: `engine`, `sourceLanguage`, `targetLanguage` (optional)
+- `engine`: `deepgram` for most content, `deepgram-fast` for live casino and game-show hosts (see [Supported ASR Engines](#supported-asr-engines))
 
 ```html title="bintu/post_stream_options.sh"
 curl --request POST \
