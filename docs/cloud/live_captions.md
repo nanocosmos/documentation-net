@@ -49,7 +49,7 @@ Some of our ASR services require a 24-hour advance notice.
 Please contact our sales team via [nanocosmos.net/contact](https://www.nanocosmos.net/contact) to find the best configuration for your business. They will also be happy to give you in-depth advice and recommendations on the ASR types for your use case.
 :::
 
-## ASR Engines And Langauges
+## ASR Engines And Languages
 
 As already explained earlier, Live Captions rely on **Automatic Speech Recognition (ASR) engines** to convert spoken audio into real-time text. This section explains which ASR providers are available, how they differ, and which languages they support. You will also learn the difference between **source** and **target** languages and how they are applied during live caption generation.
 

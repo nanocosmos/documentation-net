@@ -10,7 +10,7 @@ Implement the following steps to **connect, authenticate, and display live capti
 Before integrating Live Captions, we recommend reviewing the main **Live Captions** documentation for background, concepts, and configuration details:
 - **[Overview](/docs/cloud/live_captions#overview)**; What Live Captions are and typical use cases
 - **[How It Works](/docs/cloud/live_captions#how-it-works)**
-- **[ASR Engines and Languages](/docs/cloud/live_captions#asr-engines-and-langauges)**: Available engines, supported languages, and translation options
+- **[ASR Engines and Languages](/docs/cloud/live_captions#asr-engines-and-languages)**: Available engines, supported languages, and translation options
 - **[Managing Live Captions](/docs/cloud/live_captions#managing-live-captions)**: How to configure captions via Dashboard or API
 - **[Live Captions in the Dashboard](/docs/dashboard/live_captions)**: Screenshots and workflows that break down the configuration and management in the dashboard in detail. 
 
