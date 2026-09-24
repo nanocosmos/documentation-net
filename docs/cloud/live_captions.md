@@ -37,7 +37,7 @@ To ensure low-latency and reliable delivery, all captions are produced and trans
 :::warning Please note  
 Live Captions and the caption switcher are **not included in the default H5Live Player UI**. This means: they are **not embedded automatically**.
 To allow viewers to enable, disable, or style captions, your playback environment must integrate caption handling explicitly.
-For implementation guidance or UI integration examples, please contact our support team via [nanocosmos.net/support](https://www.nanocosmos.net/support)
+The guide [Retrieve Live Captions in Your Playback System](/docs/cloud/live_captions_retrieve) shows two ways: a ready-to-embed player with captions, or a custom integration with the nanoStream Messenger library. For further help, contact our support team via [nanocosmos.net/support](https://www.nanocosmos.net/support).
 :::
 
 ## How It Works
