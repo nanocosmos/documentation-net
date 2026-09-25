@@ -51,6 +51,10 @@ When creating a new stream in the dashboard, live captions can be configured dir
 First, select the desired live caption engine. Then specify the language of the audio  (i.e., the language spoken during the stream). Next, select one or more target languages in which the captions should be displayed. Live Captions support translation and can output text in multiple target languages simultaneously.\
 Once the engine and languages are configured, click **Create stream**, this saves the settings as part of the stream configuration. From that point, Live Captions will automatically activate as soon as the stream goes live, with the first lines typically appearing within 5–7 seconds.
 
+:::tip Which engine?
+Choose `deepgram` for most content. For fast-paced streams with rapid speech or fast-moving discussions choose `deepgram-fast` (Deepgram, fast translation). See [Supported ASR Engines](/docs/cloud/live_captions#supported-asr-engines) for what each engine is made for.
+:::
+
 ## Overview of Live Captions Setup
 
 After creating a stream, you can access **Live Captions** playout and code snippets in several dashboard locations:

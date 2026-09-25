@@ -120,7 +120,7 @@ curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
 ```
 
 :::tip Choosing the engine
-`engine` is `deepgram` for most content. For live casino and game-show streams use `deepgram-fast`, which is made for fast-paced hosts. See [Supported ASR Engines](/docs/cloud/live_captions#supported-asr-engines).
+`engine` is `deepgram` for most content. For fast-paced streams with rapid speech or fast-moving discussions use `deepgram-fast`. See [Supported ASR Engines](/docs/cloud/live_captions#supported-asr-engines).
 :::
 
 :::info Transcription in the source language is automatic

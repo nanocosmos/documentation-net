@@ -72,16 +72,18 @@ import TabItem from '@theme/TabItem';
   </TabItem>
   <TabItem className="tab-item" value="deepgram-fast">
 
-  **Deepgram, fast translation** is a variant of **Deepgram** made for **live casino and game-show streams**, where hosts speak quickly and viewers need to follow every call as it happens.
+  **Deepgram, fast translation** is a variant of **Deepgram** made for **fast-paced streams with rapid speech or fast-moving discussions**, where viewers need to follow every word as it happens.
 
-  - **Faster translated captions** that keep up with a fast-paced host.
+  - **Faster translated captions** that keep up with rapid speech.
   - **Easy to read:** captions appear as two calm, rolling lines.
-  - **Accurate calls:** numbers, game names and product names come out correctly in every language.
-  - **Casino terminology** for the common live-casino games, with particular care for German, Portuguese (Brazil), Spanish, Turkish, Russian, Ukrainian, Arabic, Korean and Armenian.
+  - **Accurate numbers and names:** numbers, names and product names come out correctly in every language.
+  - **Specialist terminology**, including live casino terms, with particular care for German, Portuguese (Brazil), Spanish, Turkish, Russian, Ukrainian, Arabic, Korean and Armenian.
 
   **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), choose English as the source language and add the target languages you need. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
 
-  For content outside live casino and game shows, use **Deepgram**.
+  The quickest way to try it: on the [Live Captions page](https://web.pages.gitlab.nanocosmos.cloud/captions-workflow/), choose **Deepgram, fast translation** under **Advanced options**.
+
+  For talks, presentations and other calmer content, use **Deepgram**.
   </TabItem>
     <TabItem className="tab-item" value="whisper">
 
@@ -160,17 +162,21 @@ We can evaluate your use case, discuss engine support, and, where possible, incl
 
 ## Managing Live Captions
 
-There are two different ways to integrate live captions into streams: via the nanoStream Cloud Dashboard or directly via the bintu API.
+There are three ways to add live captions to your streams: the guided Live Captions page, the nanoStream Cloud Dashboard, or the bintu API.
 
-To use captions, you must first create a stream. See the stream creation guides:
+To use captions, you need a stream. Start with one of these:
 
 <article className="margin-vert--lg">
   <Columns className="list_ZO3j">
-    <Card className="col col--6 margin-horiz--md" href="/docs/dashboard/live_captions">
+    <Card className="col col--4 margin-horiz--md" href="https://web.pages.gitlab.nanocosmos.cloud/captions-workflow/">
+      <Card.Header title="Try it without code" />
+      <Card.Body>Sign in, create a stream, choose languages and engine, go live and download the caption files, guided step by step.</Card.Body>
+    </Card>
+    <Card className="col col--4 margin-horiz--md" href="/docs/dashboard/live_captions">
       <Card.Header title="Create Stream via Dashboard" />
       <Card.Body>Use the web-based nanoStream Cloud Dashboard to configure and start streams.</Card.Body>
     </Card>
-    <Card className="col col--6 margin-horiz--md" href="https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Create%20Stream">
+    <Card className="col col--4 margin-horiz--md" href="https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Create%20Stream">
       <Card.Header title="Create Stream via API" />
       <Card.Body>Create streams programmatically using the bintu REST API.</Card.Body>
     </Card>
@@ -235,7 +241,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 **Body**
 - `NAME`: must always be set to `"captions"` to enable Live Captions for the stream.
 - `OPTIONS`: Contains all configuration options for the caption engine, this includes: `engine`, `sourceLanguage`, `targetLanguage` (optional)
-- `engine`: `deepgram` for most content, `deepgram-fast` for live casino and game-show hosts (see [Supported ASR Engines](#supported-asr-engines))
+- `engine`: `deepgram` for most content, `deepgram-fast` for fast-paced streams with rapid speech or fast-moving discussions (see [Supported ASR Engines](#supported-asr-engines))
 
 ```html title="bintu/post_stream_options.sh"
 curl --request POST \
