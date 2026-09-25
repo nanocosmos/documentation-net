@@ -72,7 +72,7 @@ import TabItem from '@theme/TabItem';
   </TabItem>
   <TabItem className="tab-item" value="deepgram-fast">
 
-  **Deepgram, fast translation** is a variant of **Deepgram** made for **fast-paced streams with rapid speech or fast-moving discussions**, where viewers need to follow every word as it happens.
+  **Deepgram, fast translation** is a variant of **Deepgram** made for **fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming**, where viewers need to follow every word as it happens.
 
   - **Faster translated captions** that keep up with rapid speech.
   - **Easy to read:** captions appear as two calm, rolling lines.
@@ -241,7 +241,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 **Body**
 - `NAME`: must always be set to `"captions"` to enable Live Captions for the stream.
 - `OPTIONS`: Contains all configuration options for the caption engine, this includes: `engine`, `sourceLanguage`, `targetLanguage` (optional)
-- `engine`: `deepgram` for most content, `deepgram-fast` for fast-paced streams with rapid speech or fast-moving discussions (see [Supported ASR Engines](#supported-asr-engines))
+- `engine`: `deepgram` for most content, `deepgram-fast` for fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming (see [Supported ASR Engines](#supported-asr-engines))
 
 ```html title="bintu/post_stream_options.sh"
 curl --request POST \
