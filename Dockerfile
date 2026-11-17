@@ -5,6 +5,9 @@ ENV NODE_ENV=${NODE_ENV_EXT}
 # 1 = review build: shows the VERIFY open questions (set by CI for branches, never for main)
 ARG DOCS_REVIEW=0
 ENV DOCS_REVIEW=${DOCS_REVIEW}
+# Public URL of this deploy (llms.txt, sitemap, canonical links); empty = environment.setup.js default
+ARG SITE_URL=
+ENV SITE_URL=${SITE_URL}
 WORKDIR /app
 ENV PATH /app/node_modules/.bin:$PATH
 COPY ./package.json /app/
