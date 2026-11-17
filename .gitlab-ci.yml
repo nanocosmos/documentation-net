@@ -98,8 +98,11 @@ review:
       when: never
     - if: '$REVIEW_DISABLED'
       when: never
-    - if: '$CI_COMMIT_BRANCH =~ /feature.*/i || $CI_COMMIT_BRANCH =~ /hotfix.*/i'
+    # gitlab.nanocosmos.cloud deploys to the autodevops-prod cluster: review stays a manual step there
+    - if: '$CI_SERVER_HOST == "gitlab.nanocosmos.cloud" && ($CI_COMMIT_BRANCH =~ /feature.*/i || $CI_COMMIT_BRANCH =~ /hotfix.*/i)'
       when: manual
+    # Everywhere else (git.nanocosmos.de, dev-k8s cluster): deploy every feature/hotfix branch automatically
+    - if: '$CI_COMMIT_BRANCH =~ /feature.*/i || $CI_COMMIT_BRANCH =~ /hotfix.*/i'
 
 stop_review:
   extends: .auto-deploy
