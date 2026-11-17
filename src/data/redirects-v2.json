@@ -123,6 +123,7 @@
  {
   "to": "/docs/gs/welcome",
   "from": [
+   "/docs",
    "/docs/cloud/cloud_overview"
   ]
  },
