@@ -29,7 +29,14 @@ build:
       when: never
     - if: '$BUILD_DISABLED'
       when: never
-    - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH'
+    # Default branch and tags: production build (no review mode)
+    - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    # Other branches: review build, same as build_kaniko below. The Auto-DevOps build only passes
+    # Docker build args through AUTO_DEVOPS_BUILD_IMAGE_EXTRA_ARGS; without them the image is built
+    # with DOCS_REVIEW=0 and localhost URLs (no /docs-review/open-questions, no review banner).
+    - if: '$CI_COMMIT_BRANCH'
+      variables:
+        AUTO_DEVOPS_BUILD_IMAGE_EXTRA_ARGS: "--build-arg DOCS_REVIEW=1 --build-arg SITE_URL=https://docs-dev-$CI_COMMIT_REF_SLUG.dev-k8s.nanostream.cloud"
 
 build_kaniko:
   stage: build
