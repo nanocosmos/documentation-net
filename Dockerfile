@@ -2,6 +2,9 @@
 FROM node:24-bookworm as build
 ARG NODE_ENV_EXT
 ENV NODE_ENV=${NODE_ENV_EXT}
+# 1 = review build: shows the VERIFY open questions (set by CI for branches, never for main)
+ARG DOCS_REVIEW=0
+ENV DOCS_REVIEW=${DOCS_REVIEW}
 WORKDIR /app
 ENV PATH /app/node_modules/.bin:$PATH
 COPY ./package.json /app/

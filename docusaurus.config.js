@@ -100,6 +100,14 @@ const config = {
           apiKey: "0vXAHCOuFxBJeQqiY6ZJwomakn7VpRs8"
         },
       },
+      // Review builds only: banner pointing reviewers to the open questions
+      ...(process.env.DOCS_REVIEW === '1' && {
+        announcementBar: {
+          id: 'docs-review',
+          content: 'Review build: open questions are shown in orange boxes. <a href="/docs-review/open-questions">See all open questions</a>',
+          isCloseable: false,
+        },
+      }),
       // Social Card
       image: 'img/social-card.jpeg?v=2',
       docs: {
