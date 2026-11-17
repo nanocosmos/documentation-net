@@ -1,453 +1,312 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * nanocosmos Docs: global brand theme (Docusaurus 3 + Infima).
+ * Design source: docs-nanocosmos-v2/template.html (the single-file prototype).
+ * This file styles the whole site, legacy docs included, so it works through Infima
+ * variables and generic Docusaurus classes. Component-specific rules used by old
+ * pages are kept at the bottom ("Legacy components").
  */
 
-/* You can override the default Infima variables here. */
+/* ---------- Brand fonts: self-hosted on nanocosmos.net, never Google Fonts ---------- */
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url('https://www.nanocosmos.net/fonts/SourceSans3-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 700;font-display:swap;src:url('https://www.nanocosmos.net/fonts/SourceSans3-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Lexend Deca';font-style:normal;font-weight:400 700;font-display:swap;src:url('https://www.nanocosmos.net/fonts/LexendDeca-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Lexend Deca';font-style:normal;font-weight:400 700;font-display:swap;src:url('https://www.nanocosmos.net/fonts/LexendDeca-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* Cocogoose (licensed, nanocosmos.net): only the ribbon headline on the docs home page */
+@font-face{font-family:'Cocogoose';font-display:swap;font-weight:100 900;src:url('https://www.nanocosmos.net/wp-content/uploads/et-fonts/Cocogoose-Pro-Regular.woff2') format('woff2')}
 
-/* source-sans-pro-200 - latin */
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal;
-  font-weight: 200;
-  src: local('Source Sans Pro'),
-    url('../../static/fonts/source-sans-pro-v21-latin-200.ttf') format('truetype'),
-    url('../../static/fonts/source-sans-pro-v21-latin-200.woff2') format('woff2'),
-    url('../../static/fonts/source-sans-pro-v21-latin-200.woff') format('woff');
+/* ---------- Tokens ---------- */
+:root{
+  /* brand */
+  --nc-navy:#00486c; --nc-navy-deep:#003550; --nc-orange:#f48220; --nc-orange-hover:#d96f12; --nc-blue:#0f8dc8;
+  --nc-grad-orange:linear-gradient(180deg,#F79A4A 0%,#F48220 15%,#CC6005 100%);
+  --nc-grad-orange-hover:linear-gradient(180deg,#F8A258 0%,#F58C32 15%,#D06C19 100%);
+  --nc-grad-blue:linear-gradient(180deg,#33A5DD 0%,#0F8DC8 15%,#0A6FA0 100%);
+  --nc-grad-blue-hover:linear-gradient(180deg,#43ACE0 0%,#2296CC 15%,#1E7BA8 100%);
+  --nc-grad-header:linear-gradient(180deg,#00486c 0%,#00486c 25%,#0f8dc8 100%);
+  /* surfaces & text */
+  --nc-bg:#ffffff; --nc-bg-soft:#f4f7f9; --nc-panel:#ffffff; --nc-line:#dfe6eb; --nc-line-strong:#c7d3db;
+  --nc-fg:#16232c; --nc-fg-muted:#55656f; --nc-fg-faint:#7d8b94;
+  --nc-link:#0b6f9f; --nc-code-bg:#f2f5f7; --nc-code-fg:#16232c; --nc-pre-bg:#0f1c25; --nc-pre-fg:#e3ebf0;
+  --nc-note:#0f8dc8; --nc-note-bg:#eef7fc; --nc-tip:#1f8a5b; --nc-tip-bg:#edf8f2; --nc-warn:#b86200; --nc-warn-bg:#fff5ea;
+  --nc-imp:#7a4bc4; --nc-imp-bg:#f4effc; --nc-danger:#c0392b; --nc-danger-bg:#fdf0ee;
+  --nc-verify:#c2410c; --nc-verify-bg:#fff1e6;
+  --nc-sel:#e7f3fa;
+  --nc-font-head:'Lexend Deca','Segoe UI',system-ui,sans-serif;
+  --nc-font-body:'Source Sans 3','Open Sans',Helvetica,Arial,sans-serif;
+  --nc-font-mono:ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace;
+  --nc-radius:6px;
+
+  /* Infima: primary = light blue family (links, active states) */
+  --ifm-color-primary:#0f8dc8;
+  --ifm-color-primary-dark:#0e7fb4;
+  --ifm-color-primary-darker:#0d78aa;
+  --ifm-color-primary-darkest:#0b638c;
+  --ifm-color-primary-light:#109bdc;
+  --ifm-color-primary-lighter:#12a2e6;
+  --ifm-color-primary-lightest:#34b3ee;
+  --ifm-link-color:var(--nc-link);
+  --ifm-link-hover-color:var(--nc-link);
+  --ifm-background-color:var(--nc-bg);
+  --ifm-background-surface-color:var(--nc-panel);
+  --ifm-font-color-base:var(--nc-fg);
+  --ifm-color-content:var(--nc-fg);
+  --ifm-color-content-secondary:var(--nc-fg-muted);
+  --ifm-toc-border-color:var(--nc-line);
+  --ifm-hr-background-color:var(--nc-line);
+  --ifm-font-family-base:var(--nc-font-body);
+  --ifm-font-family-monospace:var(--nc-font-mono);
+  --ifm-heading-font-family:var(--nc-font-head);
+  --ifm-heading-font-weight:700;
+  --ifm-heading-color:var(--nc-fg);
+  --ifm-font-size-base:106.25%; /* 17px body, as the prototype */
+  --ifm-line-height-base:1.6;
+  --ifm-global-radius:var(--nc-radius);
+  --ifm-code-font-size:86%;
+  --ifm-code-background:var(--nc-code-bg);
+  --ifm-code-border-radius:4px;
+  --ifm-code-padding-horizontal:.38em;
+  --ifm-code-padding-vertical:.12em;
+  --ifm-table-border-color:var(--nc-line);
+  --ifm-table-stripe-background:transparent;
+  --ifm-table-head-background:var(--nc-bg-soft);
+  --ifm-table-head-color:var(--nc-fg-muted);
+  --ifm-table-head-font-weight:600;
+  --ifm-menu-color:var(--nc-fg);
+  --ifm-menu-color-active:var(--nc-link);
+  --ifm-menu-color-background-active:var(--nc-sel);
+  --ifm-menu-color-background-hover:var(--nc-bg-soft);
+  --ifm-navbar-height:60px;
+  --ifm-navbar-shadow:none;
+  --ifm-footer-background-color:var(--nc-orange);
+  --ifm-footer-color:#fff;
+  --ifm-footer-link-color:#fff;
+  --ifm-footer-link-hover-color:#fff;
+  --ifm-footer-title-color:#fff;
+  --ifm-button-border-radius:100px;
+  --docusaurus-highlighted-code-line-bg:rgba(255,255,255,.08);
 }
 
-/* source-sans-pro-300 - latin */
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal;
-  font-weight: 300;
-  src: local('Source Sans Pro'),
-    url('../../static/fonts/source-sans-pro-v21-latin-300.ttf') format('truetype'),
-    url('../../static/fonts/source-sans-pro-v21-latin-300.woff2') format('woff2'),
-    url('../../static/fonts/source-sans-pro-v21-latin-300.woff') format('woff');
+[data-theme='dark']{
+  --nc-bg:#0d171e; --nc-bg-soft:#131d25; --nc-panel:#19222b; --nc-line:#24313b; --nc-line-strong:#33424d;
+  --nc-fg:#e3ebf0; --nc-fg-muted:#a3b2bc; --nc-fg-faint:#7b8b96; --nc-link:#5ab8e6;
+  --nc-code-bg:#1c2731; --nc-code-fg:#e3ebf0; --nc-pre-bg:#091117; --nc-pre-fg:#e3ebf0;
+  --nc-note:#4fb3e3; --nc-note-bg:#10283a; --nc-tip:#4cc38a; --nc-tip-bg:#0f2a20; --nc-warn:#f0a050; --nc-warn-bg:#2e1f0e;
+  --nc-imp:#b394f0; --nc-imp-bg:#22193a; --nc-danger:#f08a7e; --nc-danger-bg:#331614;
+  --nc-verify:#ff9a5c; --nc-verify-bg:#33190b;
+  --nc-sel:#14303f; --nc-navy-deep:#062433;
+
+  --ifm-color-primary:#4fb3e3;
+  --ifm-color-primary-dark:#37a9df;
+  --ifm-color-primary-darker:#2ba4dd;
+  --ifm-color-primary-darkest:#1e8bbf;
+  --ifm-color-primary-light:#67bde7;
+  --ifm-color-primary-lighter:#73c2e9;
+  --ifm-color-primary-lightest:#97d2ef;
+  --ifm-background-color:var(--nc-bg);
+  --ifm-background-surface-color:var(--nc-panel);
+  --ifm-footer-background-color:var(--nc-orange);
 }
 
-/* source-sans-pro-regular - latin */
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal;
-  font-weight: 400;
-  src: local('Source Sans Pro'),
-    url('../../static/fonts/source-sans-pro-v21-latin-regular.ttf') format('truetype'),
-    url('../../static/fonts/source-sans-pro-v21-latin-regular.woff2') format('woff2'),
-    url('../../static/fonts/source-sans-pro-v21-latin-regular.woff') format('woff');
+/* ---------- Base ---------- */
+body{background:var(--nc-bg);color:var(--nc-fg);-webkit-font-smoothing:antialiased}
+a{text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--nc-blue);outline-offset:2px;border-radius:3px}
+h1,h2,h3,h4,h5,h6{font-family:var(--nc-font-head);text-wrap:balance}
+h1{letter-spacing:-.015em}
+.markdown h1:first-child{--ifm-h1-font-size:2.25rem;line-height:1.15}
+.markdown h2{--ifm-h2-font-size:1.5625rem;line-height:1.25;letter-spacing:-.01em;margin-top:2.6rem}
+.markdown h3{--ifm-h3-font-size:1.1875rem;font-weight:600}
+.markdown h4{font-weight:600}
+.markdown img{border-radius:var(--nc-radius)}
+.markdown hr{border:0;border-top:1px solid var(--nc-line);margin:32px 0}
+@media (max-width:996px){.markdown h1:first-child{--ifm-h1-font-size:1.8rem}}
+
+/* inline code */
+:not(pre)>code{font-family:var(--nc-font-mono);color:var(--nc-code-fg);border:1px solid var(--nc-line);word-break:break-word;vertical-align:baseline}
+.markdown td code{white-space:nowrap}
+
+/* ---------- Navbar: product header gradient ---------- */
+.navbar{background-color:var(--nc-navy);background-image:var(--nc-grad-header);border-bottom:1px solid var(--nc-blue);box-shadow:none;--ifm-navbar-link-color:#d6e9f3;--ifm-navbar-link-hover-color:#fff;--ifm-navbar-link-active-color:#fff}
+/* whatever navbar.style the config uses, the mobile drawer keeps normal menu colours */
+.navbar.navbar--primary,.navbar.navbar--dark{--ifm-menu-color:var(--nc-fg);--ifm-menu-color-active:var(--nc-link);--ifm-menu-color-background-active:var(--nc-sel);--ifm-menu-color-background-hover:var(--nc-bg-soft);--ifm-navbar-link-color:#d6e9f3;--ifm-navbar-link-hover-color:#fff;--ifm-navbar-link-active-color:#fff;--ifm-navbar-search-input-color:#fff;--ifm-navbar-search-input-placeholder-color:#d6e9f3;--ifm-navbar-search-input-icon:url('data:image/svg+xml;utf8,<svg fill="%23d6e9f3" alt="Search" height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg"><path d="M6.02945,10.20327a4.17382,4.17382,0,1,1,4.17382-4.17382A4.15609,4.15609,0,0,1,6.02945,10.20327Zm9.69195,4.2199L10.8989,9.59979A5.88021,5.88021,0,0,0,12.058,6.02856,6.00467,6.00467,0,1,0,9.59979,10.8989l4.82338,4.82338a.89729.89729,0,0,0,1.29912,0,.89749.89749,0,0,0-.00087-1.29909Z" /></svg>')}
+.navbar-sidebar .menu__link{color:var(--nc-fg)}
+.navbar-sidebar .menu__link--active{color:var(--nc-link)}
+.navbar__inner .navbar__brand{color:#fff}
+/* brand title ("Docs") next to the logo, as the prototype .brand span */
+.navbar__brand .navbar__title{padding-left:12px;border-left:1px solid rgba(255,255,255,.3);line-height:20px;font-family:var(--nc-font-head);font-weight:400;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9fd3ee}
+@media (max-width:560px){.navbar__brand .navbar__title{display:none}}
+.navbar__logo{height:32px}
+.navbar__inner .navbar__link{font-family:var(--nc-font-head);font-weight:600;font-size:14px;color:#d6e9f3;white-space:nowrap}
+.navbar__inner .navbar__link:hover{color:#fff}
+.navbar__inner .navbar__link--active{color:#fff;box-shadow:inset 0 -3px 0 var(--nc-orange);border-radius:0}
+.navbar__inner .navbar__toggle,.navbar__inner .clean-btn{color:#fff}
+.navbar__inner .clean-btn:hover{background:rgba(255,255,255,.12)}
+.navbar .dropdown__menu{background:var(--nc-panel);border:1px solid var(--nc-line)}
+.navbar .dropdown__link{color:var(--nc-fg)}
+.navbar .dropdown__link--active{color:var(--nc-link);background:var(--nc-sel)}
+/* mobile drawer: normal surface, branded strip behind the (white) logo */
+.navbar-sidebar{background:var(--nc-bg)}
+.navbar-sidebar__brand{background-image:var(--nc-grad-header);background-color:var(--nc-navy);color:#fff}
+.navbar-sidebar__brand .clean-btn{color:#fff}
+/* search button in the bar: translucent pill (DocSearch / Typesense DocSearch UI) */
+.navbar .DocSearch-Button{height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#d6e9f3;box-shadow:none;font-family:var(--nc-font-body)}
+.navbar .DocSearch-Button:hover{background:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+.navbar .DocSearch-Button .DocSearch-Search-Icon,.navbar .DocSearch-Button-Placeholder{color:inherit}
+.navbar .DocSearch-Button-Key{background:transparent;box-shadow:none;border:1px solid rgba(255,255,255,.3);color:#d6e9f3;border-radius:4px}
+.navbar .navbar__search-input{border-radius:999px;border:1px solid rgba(255,255,255,.25);background-color:rgba(255,255,255,.08);color:#fff}
+.navbar .navbar__search-input::placeholder{color:#d6e9f3}
+
+/* keep multi-word navbar labels on one line between the mobile breakpoint and ~1400px */
+.navbar__brand{flex-shrink:0}
+@media (min-width:997px) and (max-width:1400px){
+  .navbar__item{padding-left:.5rem;padding-right:.5rem}
+  .navbar__brand{margin-right:.5rem}
+}
+@media (min-width:997px) and (max-width:1200px){
+  .navbar__item.navbar__link{font-size:13px}
+  .navbar__item{padding-left:.35rem;padding-right:.35rem}
+  .navbar .DocSearch-Button-Placeholder,.navbar .DocSearch-Button-Keys{display:none}
 }
 
-/* source-sans-pro-600 - latin */
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal;
-  font-weight: 600;
-  src: local('Source Sans Pro'),
-    url('../../static/fonts/source-sans-pro-v21-latin-600.ttf') format('truetype'),
-    url('../../static/fonts/source-sans-pro-v21-latin-600.woff2') format('woff2'),
-    url('../../static/fonts/source-sans-pro-v21-latin-600.woff') format('woff');
+/* ---------- Buttons (prototype .btn / .btn-orange / .btn-blue) ---------- */
+.button{border-radius:100px;font-family:var(--nc-font-body);font-weight:600}
+.button--primary:not(.button--outline),
+.button--secondary:not(.button--outline){border:0;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:background .2s,transform .15s,box-shadow .2s}
+.button--primary:not(.button--outline){--ifm-button-background-color:var(--nc-orange);--ifm-button-border-color:var(--nc-orange);background-color:var(--nc-orange);background-image:var(--nc-grad-orange)}
+.button--primary:not(.button--outline):hover{background-color:var(--nc-orange);background-image:var(--nc-grad-orange-hover);color:#fff}
+.button--secondary:not(.button--outline){--ifm-button-background-color:var(--nc-blue);--ifm-button-border-color:var(--nc-blue);background-color:var(--nc-blue);background-image:var(--nc-grad-blue)}
+.button--secondary:not(.button--outline):hover{background-color:var(--nc-blue);background-image:var(--nc-grad-blue-hover);color:#fff}
+.button--primary:not(.button--outline):hover,
+.button--secondary:not(.button--outline):hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){.button:hover{transform:none!important}}
+
+/* ---------- Sidebar ---------- */
+.theme-doc-sidebar-container{border-right-color:var(--nc-line)!important}
+.menu{font-size:15px}
+.menu__link{border-radius:5px;line-height:1.35;color:var(--nc-fg)}
+.menu__link--active:not(.menu__link--sublist){background:var(--nc-sel);color:var(--nc-link);font-weight:600;box-shadow:inset 3px 0 0 var(--nc-blue)}
+.menu__link--sublist-caret.menu__link--active,.menu__caret{color:var(--nc-fg)}
+/* category headings, as the prototype's group titles */
+.theme-doc-sidebar-item-category-level-1>.menu__list-item-collapsible>.menu__link{font-family:var(--nc-font-head);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--nc-fg-muted)}
+
+/* table of contents */
+.table-of-contents__link{color:var(--nc-fg-muted)}
+.table-of-contents__link:hover,.table-of-contents__link--active{color:var(--nc-link)}
+
+/* breadcrumbs, pager */
+.breadcrumbs__link{font-size:14px;color:var(--nc-fg-muted)}
+.breadcrumbs__item--active .breadcrumbs__link{background:transparent;color:var(--nc-fg-muted)}
+.pagination-nav__link{border:1px solid var(--nc-line);border-radius:var(--nc-radius)}
+.pagination-nav__link:hover{border-color:var(--nc-blue)}
+.pagination-nav__sublabel{font-family:var(--nc-font-head);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--nc-fg-faint)}
+.pagination-nav__label{font-family:var(--nc-font-head);font-weight:600;color:var(--nc-link)}
+
+/* ---------- Tables ---------- */
+.markdown table{border-collapse:separate;border-spacing:0;border:1px solid var(--nc-line);border-radius:var(--nc-radius);font-size:15px;line-height:1.45;margin-bottom:20px}
+.markdown table tr{border:0;background:transparent}
+.markdown table th,.markdown table td{border:0;border-bottom:1px solid var(--nc-line);padding:9px 12px;vertical-align:top}
+.markdown table th{font-family:var(--nc-font-head);font-weight:600;font-size:13px;text-align:left;background:var(--nc-bg-soft);color:var(--nc-fg-muted);letter-spacing:.02em}
+.markdown table thead tr:first-child th:first-child{border-top-left-radius:var(--nc-radius)}
+.markdown table thead tr:first-child th:last-child{border-top-right-radius:var(--nc-radius)}
+.markdown table tbody tr:last-child td{border-bottom:0}
+
+/* ---------- Code blocks ---------- */
+.theme-code-block{border-radius:var(--nc-radius);box-shadow:none;font-size:13.5px;line-height:1.6}
+.theme-code-block pre{tab-size:2}
+[class*='codeBlockTitle']{font-family:var(--nc-font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7f97a6;font-weight:400}
+.theme-code-block button[class*='copyButton'],.theme-code-block [class*='buttonGroup'] button{border-radius:999px}
+
+/* ---------- Admonitions (prototype .callout) ---------- */
+.theme-admonition{--nc-ad:var(--nc-note);--nc-ad-bg:var(--nc-note-bg);
+  --ifm-alert-background-color:var(--nc-ad-bg);--ifm-alert-background-color-highlight:var(--nc-ad-bg);
+  --ifm-alert-border-color:var(--nc-ad);--ifm-alert-foreground-color:var(--nc-fg);
+  --ifm-alert-border-width:1px;--ifm-alert-border-left-width:4px;--ifm-alert-padding-vertical:12px;--ifm-alert-padding-horizontal:16px;
+  background:var(--nc-ad-bg);border:1px solid var(--nc-ad);border-left-width:4px;border-radius:var(--nc-radius);box-shadow:none;color:var(--nc-fg);margin-bottom:20px}
+.theme-admonition-tip{--nc-ad:var(--nc-tip);--nc-ad-bg:var(--nc-tip-bg)}
+.theme-admonition-warning,.theme-admonition-caution{--nc-ad:var(--nc-warn);--nc-ad-bg:var(--nc-warn-bg)}
+.theme-admonition-important{--nc-ad:var(--nc-imp);--nc-ad-bg:var(--nc-imp-bg)}
+.theme-admonition-danger{--nc-ad:var(--nc-danger);--nc-ad-bg:var(--nc-danger-bg)}
+.theme-admonition [class*='admonitionHeading']{font-family:var(--nc-font-head);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--nc-ad);margin-bottom:4px}
+.theme-admonition [class*='admonitionIcon'] svg{fill:var(--nc-ad);stroke:var(--nc-ad)}
+.theme-admonition a{color:var(--nc-link);text-decoration-color:currentColor}
+.theme-admonition code{background:var(--nc-bg)}
+[data-theme='dark'] .theme-admonition code{background:rgba(0,0,0,.25)}
+
+/* ---------- Tabs: underline bar with orange active tab (prototype .tabset) ---------- */
+.tabs-container{margin-bottom:24px;border:1px solid var(--nc-line);border-radius:var(--nc-radius);background:var(--nc-panel)}
+.tabs-container>.tabs{display:flex;flex-wrap:wrap;gap:2px;padding:6px 6px 0;border-bottom:1px solid var(--nc-line);background:var(--nc-bg-soft);border-radius:var(--nc-radius) var(--nc-radius) 0 0}
+.tabs-container>.tabs .tabs__item{border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 14px;font-family:var(--nc-font-head);font-weight:600;font-size:14px;color:var(--nc-fg-muted)}
+.tabs-container>.tabs .tabs__item:hover{background:transparent;color:var(--nc-fg)}
+.tabs-container>.tabs .tabs__item--active{color:var(--nc-link);border-bottom-color:var(--nc-orange)}
+.tabs-container>.tabs+*,.tabs-container>[class*='margin-top']{margin-top:0!important}
+.tabs-container [role='tabpanel']{padding:16px 18px 4px;min-width:0}
+.tabs-container [role='tabpanel'] .theme-code-block:last-child{margin-bottom:16px}
+
+/* ---------- Footer: orange band, white type ---------- */
+.footer,.footer--dark{background-color:var(--nc-orange);color:#fff;--ifm-footer-background-color:var(--nc-orange);--ifm-footer-color:#fff;--ifm-footer-link-color:#fff;--ifm-footer-link-hover-color:#fff;--ifm-footer-title-color:#fff;font-size:14px}
+.footer a,.footer .footer__link-item{color:#fff}
+.footer a:hover{color:#fff;text-decoration:underline}
+.footer__title{font-family:var(--nc-font-head);font-weight:700}
+.footer__copyright{color:#fff}
+.footer__logo{max-height:25px;width:auto}
+
+/* ---------- Misc theme pieces ---------- */
+.hash-link{color:var(--nc-fg-faint)}
+.theme-last-updated,.theme-doc-footer{font-size:13px;color:var(--nc-fg-faint)}
+.markdown blockquote{border-left:3px solid var(--nc-line-strong);color:var(--nc-fg-muted);padding:10px 16px}
+.badge--secondary{--ifm-badge-background-color:var(--nc-bg-soft);color:var(--nc-fg-muted)}
+
+/* ===================== Legacy components (old docs under /legacy/) ===================== */
+.cardContainer_Uewx{
+  --ifm-link-color:var(--ifm-color-emphasis-800);
+  --ifm-link-hover-color:var(--ifm-color-emphasis-700);
+  --ifm-link-hover-decoration:none;
+  border:1px solid var(--ifm-color-emphasis-200);
+  box-shadow:0 1.5px 3px 0 rgba(0,0,0,.15);
+  transition:all var(--ifm-transition-fast) ease;
+  transition-property:border,box-shadow;
 }
+/* 16:9 video embeds */
+.video-container{position:relative;overflow:hidden;height:0;padding-bottom:56.25%;border:4px solid var(--nc-orange)}
+.video-container iframe,.video-container embed{position:absolute;top:0;left:0;width:100%;height:100%;max-width:100%}
+.video-wrap{width:100%;max-width:1200px}
+.add-margin-bottom{display:flex;margin-bottom:20px}
+.inline-math{text-align:center;display:inline-block;font-family:var(--nc-font-mono);background-color:rgba(241,241,241,.1);padding:5px;border-radius:4px}
+.inline-math-center{text-align:center;display:flex;justify-content:center;font-family:var(--nc-font-mono);background-color:rgba(241,241,241,.1);padding:5px;border-radius:4px}
+.text-normal{font-size:12px}
+/* roles */
+.role{display:inline-block;padding:0 5px;border-radius:25px;border:1px solid;font-size:16px;margin-left:5px;margin-right:5px}
+.role-admin{border-color:rgb(211,47,47);color:rgb(211,47,47)}
+.role-user{border-color:rgb(46,125,50);color:rgb(46,125,50)}
+.role-readonly{border-color:rgb(2,136,209);color:rgb(2,136,209)}
+/* TabItem className="tab-item" (old encoder/captions pages): padding now comes from the tabs panel rule above */
+.tab-item{color:inherit}
+.streamTag{border-spacing:0 8px!important;line-height:1.43;font-size:.8125rem;display:inline-flex;align-items:center;justify-content:center;border:0;padding-left:8px;padding-right:9px;vertical-align:middle;box-sizing:border-box;height:24px;font-weight:600;background-color:rgba(244,130,32,.2);border-radius:8px;color:var(--nc-orange)}
+/* analytics badges (Infima's own .badge keeps working; these extend it) */
+.badge{display:inline-block;padding:4px 10px;background-color:var(--nc-orange);color:#fff;border-radius:12px;font-weight:bold;font-size:16px;margin-left:5px;margin-right:5px}
+.badge-heading{font-size:18px}
+.badge-inText{display:inline-block;padding:6px 8px;background-color:var(--nc-orange);color:#fff;border-radius:10px;font-weight:bold;font-size:16px;margin-left:5px;margin-right:1px;transition:background-color .5s}
+.badge-inText:hover{color:#fff;background-color:var(--nc-orange);text-decoration:none}
+.badge-noStreamgroup{display:inline-block;padding:2px 6px;border-radius:15px;font-size:16px;margin-left:5px;margin-right:5px;border:1px solid gray;color:gray;font-weight:600}
+.badge-streamgroup{display:inline-block;padding:2px 6px;border-radius:15px;font-size:16px;margin-left:5px;margin-right:5px;border:1px solid var(--nc-orange);color:var(--nc-orange);font-weight:600}
+.badge-criticalAlert{background-color:#D22315}
+.badge-moderateAlert{background-color:#ef5350}
+.badge-minorAlert{background-color:#ef9a9a}
+.badge-adviceAlert{background-color:#03a9f4}
+.analytics-alertHeading-general::after{content:' General Alerts'}
+.analytics-alertHeading-stability::after{content:' Stability Alerts'}
+.analytics-alertHeading-performance::after{content:' Performance Alerts'}
+.analytics-alertHeading-infrastructure::after{content:' Infrastructure Alerts'}
 
-/* source-sans-pro-700 - latin */
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal;
-  font-weight: 700;
-  src: local('Source Sans Pro'),
-    url('../../static/fonts/source-sans-pro-v21-latin-700.ttf') format('truetype'),
-    url('../../static/fonts/source-sans-pro-v21-latin-700.woff2') format('woff2'),
-    url('../../static/fonts/source-sans-pro-v21-latin-700.woff') format('woff');
-}
+/* Page version stamp in the footer (brand standard) */
+.footer .page-version{display:flex;justify-content:center;gap:.5rem;margin-top:.6rem;font-size:.75rem;line-height:1.2;letter-spacing:.02em;color:rgba(255,255,255,.75)}
 
-/* source-sans-pro-900 - latin */
-@font-face {
-  font-family: 'Source Sans Pro';
-  font-style: normal;
-  font-weight: 900;
-  src: local('Source Sans Pro'),
-    url('../../static/fonts/source-sans-pro-v21-latin-900.ttf') format('truetype'),
-    url('../../static/fonts/source-sans-pro-v21-latin-900.woff2') format('woff2'),
-    url('../../static/fonts/source-sans-pro-v21-latin-900.woff') format('woff');
-}
+/* "Start for Free" in the navbar: the orange gradient pill */
+.navbar .navbar-cta{color:#fff;font-weight:600;border-radius:100px;padding:6px 18px;margin-left:8px;background-color:#F48220;background-image:linear-gradient(180deg,#F79A4A 0%,#F48220 15%,#CC6005 100%);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.navbar .navbar-cta:hover{color:#fff;background-image:linear-gradient(180deg,#F8A258 0%,#F58C32 15%,#D06C19 100%)}
+.navbar .navbar-cta svg{display:none}
 
-/* Montserrat Thin */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-Thin.ttf') format('truetype');
-  font-weight: 100;
-  font-style: normal;
-}
-
-/* Montserrat ExtraLight */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-ExtraLight.ttf') format('truetype');
-  font-weight: 200;
-  font-style: normal;
-}
-
-/* Montserrat Light */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-Light.ttf') format('truetype');
-  font-weight: 300;
-  font-style: normal;
-}
-
-/* Montserrat Regular */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Montserrat Medium */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-}
-
-/* Montserrat SemiBold */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-}
-
-/* Montserrat Bold */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-}
-
-/* Montserrat ExtraBold */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-ExtraBold.ttf') format('truetype');
-  font-weight: 800;
-  font-style: normal;
-}
-
-/* Montserrat Black */
-@font-face {
-  font-family: "Montserrat";
-  src: url('../../static/fonts/Montserrat-Black.ttf') format('truetype');
-  font-weight: 900;
-  font-style: normal;
-}
-
-
-:root {
-  --ifm-color-primary: #ed7d0e;
-  --ifm-color-primary-dark: #d5710d;
-  --ifm-color-primary-darker: #c96a0c;
-  --ifm-color-primary-darkest: #a6580a;
-  --ifm-color-primary-light: #f28a22;
-  --ifm-color-primary-lighter: #f3902e;
-  --ifm-color-primary-lightest: #f5a352;
-  /* --ifm-background-color: #020305; */
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-font-family-base: "Source Sans Pro", sans-serif;
-  --ifm-font-family-heading: 'Montserrat', sans-serif;
-}
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #ed7d0e;
-  --ifm-color-primary-dark: #d5710d;
-  --ifm-color-primary-darker: #c96a0c;
-  --ifm-color-primary-darkest: #a6580a;
-  --ifm-color-primary-light: #f28a22;
-  --ifm-color-primary-lighter: #f3902e;
-  --ifm-background-color: #020305;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-}
-
-.cardContainer_Uewx {
-  --ifm-link-color: var(--ifm-color-emphasis-800);
-  --ifm-link-hover-color: var(--ifm-color-emphasis-700);
-  --ifm-link-hover-decoration: none;
-  border: 1px solid var(--ifm-color-emphasis-200);
-  box-shadow: 0 1.5px 3px 0 rgba(0, 0, 0, .15);
-  transition: all var(--ifm-transition-fast) ease;
-  transition-property: border, box-shadow;
-}
-
-/* Set your aspect ratio */
-.video-container {
-  position: relative;
-  overflow: hidden;
-  height: 0;
-  padding-bottom: 56.25%;
-  /* creates a 16:9 aspect ratio */
-  border: 4px solid;
-  border-color: #d28130;
-}
-
-.video-container iframe,
-.video-container embed {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-}
-
-/* And set the max-width of the parent element */
-.video-wrap {
-  width: 100%;
-  max-width: 1200px;
-}
-
-/* BEGINN GENERAL --> These classes were designed for a general purpose to be used across. */
-.add-margin-bottom {
-  display: flex;
-  margin-bottom: 20px;
-}
-
-/* math inside div containers */
-.inline-math {
-  text-align: center;
-  display: inline-block;
-  font-family: monaco;
-  background-color: rgba(241, 241, 241, 0.1);
-  padding: 5px;
-  border-radius: 4px;
-}
-
-/* same as above but with centering */
-.inline-math-center {
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  font-family: monaco;
-  background-color: rgba(241, 241, 241, 0.1);
-  padding: 5px;
-  border-radius: 4px;
-}
-
-.text-normal {
-  font-size: 12px;
-}
-
-/* END GENERAL */
-
-/* BEGINNING OF CLOUD CSS EXTRA */
-
-.role {
-  display: inline-block;
-  padding: 0px 5px;
-  border-radius: 25px;
-  border-color: #000;
-  border: 1px solid;
-  font-size: 16px;
-  margin-left: 5px;
-  margin-right: 5px;
-}
-
-.role-admin {
-  border-color: rgb(211, 47, 47);
-  color: rgb(211, 47, 47);
-}
-
-.role-user {
-  border-color: rgb(46, 125, 50);
-  color: rgb(46, 125, 50);
-}
-
-.role-readonly {
-  border-color: rgb(2, 136, 209);
-  color: rgb(2, 136, 209);
-
-}
-
-.tabs {
-  background-color: #00486C !important;
-  color: #fff;
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
-}
-
-.tabs-container {
-  background-color: #f5f5f5;
-  border-top-left-radius: 15px;
-  border-top-right-radius: 15px;
-  border-bottom-left-radius: 15px;
-  border-bottom-right-radius: 15px;
-}
-
-.tab-item {
-  border-bottom-left-radius: 15px;
-  border-bottom-right-radius: 15px;
-  padding-bottom: 20px;
-  background-color: #f5f5f5;
-  padding-right: 20px;
-  padding-left: 20px;
-  color: #1c1e21;
-}
-
-.tabs div {
-  margin-top: 0 !important;
-}
-
-.streamTag {
-  border-spacing: 0 8px !important;
-  line-height: 1.43;
-  font-size: 0.8125rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  padding-left: 8px;
-  padding-right: 9px;
-  vertical-align: middle;
-  box-sizing: border-box;
-  height: 24px;
-  font-weight: 600;
-  background-color: rgba(240, 151, 62, 0.2);
-  border-radius: 8px;
-  color: #ed7d0e;
-}
-
-/* BEGINN ANALYTICS --> These classes were designed for the analytics sections. */
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  background-color: #ed7d0e;
-  color: #fff;
-  border-radius: 12px;
-  font-weight: bold;
-  font-size: 16px;
-  margin-left: 5px;
-  margin-right: 5px;
-}
-
-.badge-heading {
-  font-size: 18px;
-}
-
-.badge-inText {
-  display: inline-block;
-  padding: 6px 8px;
-  background-color: #ed7d0e;
-  color: #fff;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 16px;
-  margin-left: 5px;
-  margin-right: 1px;
-  transition: color 0.5s;
-  transition: background-color 0.5s;
-}
-
-.badge-inText:hover {
-  color: #fff;
-  background-color: #ed7d0e;
-  text-decoration: none;
-}
-
-.badge-noStreamgroup {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 15px;
-  font-weight: bold;
-  font-size: 16px;
-  margin-left: 5px;
-  margin-right: 5px;
-  border: 1px solid gray;
-  color: gray;
-  font-weight: 600;
-}
-
-.badge-streamgroup {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 15px;
-  font-weight: bold;
-  font-size: 16px;
-  margin-left: 5px;
-  margin-right: 5px;
-  border: 1px solid #ed7d0e;
-  color: #ed7d0e;
-  font-weight: 600;
-}
-
-.badge-criticalAlert {
-  background-color: #D22315;
-}
-
-.badge-moderateAlert {
-  background-color: #ef5350;
-}
-
-.badge-minorAlert {
-  background-color: #ef9a9a;
-}
-
-.badge-adviceAlert {
-  background-color: #03a9f4;
-}
-
-.analytics-alertHeading-general::after {
-  content: ' General Alerts'
-}
-
-.analytics-alertHeading-stability::after {
-  content: ' Stability Alerts'
-}
-
-.analytics-alertHeading-performance::after {
-  content: ' Performance Alerts'
-}
-
-.analytics-alertHeading-infrastructure::after {
-  content: ' Infrastructure Alerts'
-}
-
-/* END ANALYTICS */
-
-/* Navbar: keep multi-word labels ("nanoStream Cloud", "Real-Time API", ...) on one line.
-   With 10 top-level items the bar wraps between the mobile breakpoint (996px) and ~1200px,
-   so tighten spacing and type progressively in that range. */
-.navbar__item.navbar__link {
-  white-space: nowrap;
-}
-
-.navbar__brand {
-  flex-shrink: 0;
-}
-
-@media (min-width: 997px) and (max-width: 1400px) {
-  .navbar__item {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-  }
-  .navbar__brand {
-    margin-right: 0.5rem;
-  }
-}
-
-@media (min-width: 997px) and (max-width: 1200px) {
-  .navbar__item.navbar__link {
-    font-size: 0.9375rem;
-  }
-  .navbar__item {
-    padding-left: 0.35rem;
-    padding-right: 0.35rem;
-  }
-  /* icon-only search button to free up room */
-  .navbar .DocSearch-Button-Placeholder,
-  .navbar .DocSearch-Button-Keys {
-    display: none;
-  }
-}
+/* Builder Hub sidebar: tools documented on their feature pages open there on the Builder Hub tab */
+.menu .sidebar-hub-tool .menu__link::after{content:"↗";margin-left:auto;padding-left:8px;font-size:.8em;opacity:.55}
+.menu .sidebar-hub-tool .menu__link svg{display:none}

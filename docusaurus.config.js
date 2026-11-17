@@ -5,9 +5,12 @@
 const getConfig = require('./environment.setup');
 const { targetUrl, baseUrl, projectName, cname } = getConfig();
 
-const lightCodeTheme = require('prism-react-renderer').themes.github;
-const darkCodeTheme = require('prism-react-renderer').themes.dracula;
+// Dark code blocks in both colour modes, as in the brand design
+const lightCodeTheme = require('prism-react-renderer').themes.oneDark;
+const darkCodeTheme = require('prism-react-renderer').themes.oneDark;
 
+// Old docs URLs -> new pages (generated from docs-v2/help/docs-changes, the "old URL -> new page" table)
+const redirectsV2 = require('./src/data/redirects-v2.json');
 
 console.log('targetUrl: ' + targetUrl);
 console.log('baseUrl: ' + baseUrl);
@@ -17,28 +20,28 @@ console.log('cname: ' + cname);
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'nanocosmos Docs',
-  tagline: 'nanocosmos Official Documentation',
+  tagline: 'Documentation for the nanocosmos real-time video platform: nanoStream and nanoStudio.',
   favicon: 'img/favicon.ico',
 
   // Set the production url of your site here
   url: targetUrl,
 
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: baseUrl,
 
-  // GitHub pages deployment config.
-  //
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'nanocosmos', // Usually your GitHub org/user name.
-  projectName: projectName, // Usually your repo name. should be documentation or documentation-net
+  organizationName: 'nanocosmos',
+  projectName: projectName, // should be documentation or documentation-net
 
-  // deploymentBranch: 'gh-pages', // default
-  trailingSlash: false, //
-  onBrokenLinks: 'log',
-  // Even if you don't use internalization, you can use this field to set useful
-  // metadata like html lang. For example, if your site is Chinese, you may want
-  // to replace "en" with "zh-Hans".
+  trailingSlash: false,
+  // Broken links are reported at build time. The docs (docs-v2) should have none; the legacy docs
+  // still contain old absolute /docs/... links that now resolve through redirects.
+  onBrokenLinks: 'warn',
+
+  // DOCS_REVIEW=1 builds show the VERIFY open questions (see src/plugins/remark-verify.js)
+  customFields: {
+    docsReview: process.env.DOCS_REVIEW === '1',
+  },
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -46,14 +49,10 @@ const config = {
 
   staticDirectories: ['static', 'docs/assets/analytics/public'],
 
-//  future: {
-//    experimental_faster: true,
-//  },
-
   markdown: {
     format: 'mdx',
     hooks: {
-      onBrokenMarkdownLinks: 'log',
+      onBrokenMarkdownLinks: 'warn',
     },
   },
 
@@ -62,13 +61,18 @@ const config = {
       'classic',
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
+        // The docs: source of truth is docs-v2/, served at /docs/<section>/<page>.
+        // Writing guide: DOCS-WRITING-GUIDE.md in the repo root.
         docs: {
-          sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          // editUrl: 'https://github.com/nanocosmos/docs/tree/master/docs/',
+          path: 'docs-v2',
+          routeBasePath: 'docs',
+          sidebarPath: require.resolve('./sidebars-v2.js'),
           showLastUpdateTime: true,
+          // Passing the flag as an option also keeps review and production builds in separate build caches
+          remarkPlugins: [[require('./src/plugins/remark-verify'), {review: process.env.DOCS_REVIEW === '1'}]],
         },
+        // The template blog was never used
+        blog: false,
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
@@ -98,172 +102,83 @@ const config = {
       },
       // Social Card
       image: 'img/social-card.jpeg?v=2',
-      // Navbar
+      docs: {
+        sidebar: {hideable: true},
+      },
+      // Navbar: what the platform does (nanoStream, nanoStudio) and how you use it (Builder Hub & Dashboard, APIs & SDKs)
       navbar: {
         style: 'primary',
-        // title: 'nanocosmos Documentation',
+        title: 'Docs',
         logo: {
-          alt: 'nanocosmos Logo',
-          src: 'img/logo.svg',
-          // srcDark: 'img/logo_dark.svg',
-          href: targetUrl, // replace with variable
+          alt: 'nanocosmos',
+          src: 'img/v2/nanocosmos-logo-on-dark.webp',
+          href: '/',
           target: '_self',
         },
-        // Navigation Items
         items: [
+          {type: 'docSidebar', sidebarId: 'start', position: 'left', label: 'Get Started'},
+          {type: 'docSidebar', sidebarId: 'nanostream', position: 'left', label: 'nanoStream'},
+          {type: 'docSidebar', sidebarId: 'nanostudio', position: 'left', label: 'nanoStudio'},
+          {type: 'docSidebar', sidebarId: 'apps', position: 'left', label: 'Builder Hub & Dashboard'},
+          {type: 'docSidebar', sidebarId: 'apis', position: 'left', label: 'APIs & SDKs'},
+          {to: '/videos', position: 'left', label: 'Video Hub'},
+          {type: 'docSidebar', sidebarId: 'help', position: 'left', label: 'Help'},
           {
-            type: 'doc',
-            docId: 'cloud/cloud_overview',
-            sidebarid: "nanoStream Cloud",
-            position: 'left',
-            label: "nanoStream Cloud",
-          },
-          {
-            type: 'doc',
-            docId: 'dashboard/overview',
-            sidebarid: "nanoStream Cloud Dashboard",
-            position: 'left',
-            label: "Dashboard",
-          },
-          {
-            type: 'doc',
-            docId: 'nanoplayer/nanoplayer_introduction',
-            sidebarid: "H5Live Player",
-            position: 'left',
-            label: "Player",
-          }, {
-            type: 'doc',
-            docId: 'webrtc/nanostream_webrtc_introduction',
-            sidebarid: "Webcaster",
-            position: 'left',
-            label: "Webcaster",
-          }, {
-            type: 'doc',
-            docId: 'cloud/analytics-introduction',
-            sidebarid: "Analytics",
-            position: 'left',
-            label: "Analytics",
-          }, {
-            type: 'doc',
-            docId: 'nanostudio/nanostudio_overview',
-            sidebarid: "nanoStudio",
-            position: 'left',
-            label: "nanoStudio",
-          }, {
-            type: 'doc',
-            docId: 'realtime-api/realtime_api_introduction',
-            sidebarid: "nanoStream Real-Time API",
-            position: 'left',
-            label: "Real-Time API",
-          }, {
-            type: 'doc',
-            docId: 'builder-hub/builder_hub_overview',
-            sidebarid: "Builder Hub",
-            position: 'left',
-            label: "Builder Hub",
-          }, {
-            type: 'doc',
-            docId: 'faq/faq',
-            sidebarid: "FAQ",
-            position: 'left',
-            label: "FAQ",
-          }, {
-            type: 'doc',
-            docId: 'samples/samples',
-            sidebarid: "Samples",
-            position: 'left',
-            label: "Samples",
+            href: 'https://builder.nanocosmos.net',
+            position: 'right',
+            label: 'Start for Free',
+            className: 'navbar-cta',
           },
         ],
       },
-      // Footer Items
+      // Footer
       footer: {
         style: 'dark',
         logo: {
-          alt: 'nanocosmos Logo',
-          src: 'img/nanostream.png',
-          href: 'https://www.nanocosmos.de/',
-          width: 160,
-          target: '_self',
+          alt: 'nanocosmos',
+          src: 'img/v2/nanocosmos-logo-on-orange.png',
+          href: 'https://www.nanocosmos.net',
+          width: 110,
         },
         links: [
           {
-            title: 'nanoStream Cloud',
+            title: 'Platform',
             items: [
-              {
-                label: 'Dashboard',
-                href: 'https://dashboard.nanostream.cloud/'
-              },
-              {
-                label: 'Overview',
-                href: 'https://info.nanocosmos.de/',
-              },
-              {
-                label: 'Use Cases',
-                href: 'https://info.nanocosmos.de/interactivelivestreaming/',
-              },
-              {
-                label: 'Pricing',
-                href: 'https://www.nanocosmos.de/buy',
-              },
-              {
-                label: 'Free Trial',
-                href: 'https://info.nanocosmos.de/free-trial/',
-              },
-              {
-                label: 'Career',
-                href: 'https://www.nanocosmos.de/blog/jobs/',
-              },
+              {label: 'Builder Hub', href: 'https://builder.nanocosmos.net'},
+              {label: 'nanoStream Dashboard', href: 'https://dashboard.nanostream.cloud/'},
+              {label: 'Platform overview', href: 'https://www.nanocosmos.net/platform/'},
+              {label: 'Pricing', href: 'https://www.nanocosmos.net/pricing/'},
+            ],
+          },
+          {
+            title: 'Docs',
+            items: [
+              {label: 'Get started', to: '/docs/gs/welcome'},
+              {label: 'Video Hub', to: '/videos'},
+              {label: 'Release notes', to: '/docs/help/releases'},
+              {label: 'Legacy docs', to: '/legacy/cloud/cloud_overview'},
             ],
           },
           {
             title: 'Resources',
             items: [
-              {
-                label: 'Blog',
-                href: 'https://www.nanocosmos.de/blog/',
-              },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/nanocosmos/docs',
-              },
-              {
-                label: 'LinkedIn',
-                href: 'https://www.linkedin.com/company/nanocosmos-gmbh/',
-              },
-              {
-                label: 'Instagram',
-                href: 'https://www.instagram.com/nanovideo',
-              },
-              {
-                label: 'YouTube',
-                href: 'https://www.youtube.com/@nanocosmos',
-              },
+              {label: 'Blog', href: 'https://www.nanocosmos.net/blog/'},
+              {label: 'Agent Skills on GitHub', href: 'https://github.com/nanocosmos/nanocosmos-skills'},
+              {label: 'YouTube', href: 'https://www.youtube.com/@nanocosmos'},
+              {label: 'LinkedIn', href: 'https://www.linkedin.com/company/nanocosmos-gmbh/'},
             ],
           },
           {
             title: 'Contact',
             items: [
-              {
-                label: 'Website',
-                href: 'https://info.nanocosmos.de/',
-              },
-              {
-                label: 'Contact',
-                href: 'https://www.nanocosmos.de/contact',
-              },
-              {
-                label: 'Support',
-                href: 'https://www.nanocosmos.de/support',
-              },
-              {
-                label: 'Imprint',
-                href: 'https://www.nanocosmos.de/terms',
-              },
+              {label: 'Get Free Streaming Advice', href: 'https://www.nanocosmos.net/contact/'},
+              {label: 'Support', to: '/docs/help/support'},
+              {label: 'nanocosmos.net', href: 'https://www.nanocosmos.net'},
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()}. nanocosmos GmbH`,
+        // Page version stamp (brand standard): bump the version with every docs release
+        copyright: `© ${new Date().getFullYear()} nanocosmos GmbH<div class="page-version" aria-label="Page version"><span>v<!-- version -->2.0.0<!-- /version --></span><span aria-hidden="true">·</span><span>Updated <!-- updated -->2026-11-17<!-- /updated --></span></div>`,
       },
       prism: {
         theme: lightCodeTheme,
@@ -274,30 +189,29 @@ const config = {
         defaultMode: 'light',
         respectPrefersColorScheme: true,
       },
-      // Announcement Bar
-      // announcementBar: {
-      //   id: 'announcement_bar',
-      //   content:
-      //     'Hey, this is a test announcement',
-      //   backgroundColor: '#fafbfc',
-      //   textColor: '#091E42',
-      //   isCloseable: false,
-      // },
-      metadata: [{ name: 'keywords', content: 'live streaming, video live streaming, streaming, docs, developer docs' }],
+      metadata: [{ name: 'keywords', content: 'real-time video, live streaming, ultra-low latency, MOQ, nanoStream, nanoStudio, docs, developer docs' }],
     }),
   plugins: [
+    // The previous documentation, kept read-only at /legacy/... (old URLs redirect to the new pages)
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'legacy',
+        path: 'docs',
+        routeBasePath: 'legacy',
+        sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],
     [
       '@docusaurus/plugin-client-redirects',
       {
-        redirects: [
-          // Define your redirects here
-          {
-            to: '/docs/analytics/alerting', // New URI
-            from: ['/docs/cloud/alerting'], // Old URIs to be redirected
-          },
-        ],
+        redirects: redirectsV2,
       },
     ],
+    // Review builds only: /docs-review/open-questions lists every VERIFY item
+    [require.resolve('./src/plugins/docs-review'), {path: 'docs-v2'}],
+    // llms.txt and llms-full.txt for AI assistants
+    [require.resolve('./src/plugins/llms-txt'), {path: 'docs-v2', sidebarPath: 'sidebars-v2.js', routeBasePath: 'docs'}],
   ],
 };
 
