@@ -12,6 +12,10 @@ const darkCodeTheme = require('prism-react-renderer').themes.oneDark;
 // Old docs URLs -> new pages (generated from docs-v2/help/docs-changes, the "old URL -> new page" table)
 const redirectsV2 = require('./src/data/redirects-v2.json');
 
+// Only the production build (main) may be indexed by search engines and AI assistants.
+// Every other branch is built with DOCS_REVIEW=1 (see .gitlab-ci.yml) and gets noindex.
+const isReviewBuild = process.env.DOCS_REVIEW === '1';
+
 console.log('targetUrl: ' + targetUrl);
 console.log('baseUrl: ' + baseUrl);
 console.log('projectName: ' + projectName);
@@ -37,9 +41,12 @@ const config = {
   // still contain old absolute /docs/... links that now resolve through redirects.
   onBrokenLinks: 'warn',
 
+  // Review builds: <meta name="robots" content="noindex, nofollow"> on every page and no sitemap
+  noIndex: isReviewBuild,
+
   // DOCS_REVIEW=1 builds show the VERIFY open questions (see src/plugins/remark-verify.js)
   customFields: {
-    docsReview: process.env.DOCS_REVIEW === '1',
+    docsReview: isReviewBuild,
   },
 
   i18n: {
@@ -220,6 +227,8 @@ const config = {
     [require.resolve('./src/plugins/docs-review'), {path: 'docs-v2'}],
     // llms.txt and llms-full.txt for AI assistants
     [require.resolve('./src/plugins/llms-txt'), {path: 'docs-v2', sidebarPath: 'sidebars-v2.js', routeBasePath: 'docs'}],
+    // robots.txt: open on production, closed on review builds
+    [require.resolve('./src/plugins/robots-txt'), {review: isReviewBuild}],
   ],
 };
 
