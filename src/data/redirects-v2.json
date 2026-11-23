@@ -27,7 +27,8 @@
    "/docs/analytics/dashboard/moq",
    "/docs/analytics/dashboard/troubleshooting",
    "/docs/analytics/dashboard/webcaster",
-   "/docs/analytics/dashboard/worldmap"
+   "/docs/analytics/dashboard/worldmap",
+   "/docs/cloud/worldmap"
   ]
  },
  {
@@ -47,7 +48,9 @@
   "from": [
    "/docs/analytics/api",
    "/docs/analytics/api-docs",
-   "/docs/analytics/api-error-codes"
+   "/docs/analytics/api-error-codes",
+   "/docs/analytics/features/api",
+   "/docs/cloud/analytics-api"
   ]
  },
  {
@@ -144,6 +147,7 @@
    "/docs/faq/faq_adv_codec_config",
    "/docs/faq/faq_devices_support",
    "/docs/faq/faq_h5live_player_adjust_style",
+   "/docs/faq/faq_h5live_player_bintu",
    "/docs/faq/faq_h5live_player_general",
    "/docs/faq/faq_purchase_and_license",
    "/docs/faq/faq_streaming",
@@ -154,7 +158,9 @@
  {
   "to": "/docs/help/legacy",
   "from": [
-   "/docs/dashboard/changes_v4_v5"
+   "/docs/dashboard/changes_v4_v5",
+   "/docs/nanostream/android/nanostream-android-sdk",
+   "/docs/nanostream/ios/bintu_ios_sdk"
   ]
  },
  {
@@ -293,6 +299,7 @@
    "/docs/nanoplayer/nanoplayer_feature_reconnect_timeouts",
    "/docs/nanoplayer/nanoplayer_feature_stream_switching",
    "/docs/nanoplayer/nanoplayer_feature_video_access_and_processing",
+   "/docs/nanoplayer/nanoplayer_feature_video_processing",
    "/docs/nanoplayer/nanoplayer_iframe",
    "/docs/nanoplayer/nanoplayer_update_source",
    "/docs/nanoplayer/nanoplayer_webview"
@@ -382,6 +389,7 @@
    "/docs/cloud-frontend-v3/Dashboard_Secure",
    "/docs/cloud-frontend/cloud-playback-tokens",
    "/docs/dashboard/secure_playback",
+   "/docs/nanoplayer/nanoplayer_feature_security_jwt",
    "/docs/nanoplayer/nanoplayer_feature_security_sts",
    "/docs/nanoplayer/nanoplayer_security_jwt",
    "/docs/nanoplayer/nanoplayer_token_security",
