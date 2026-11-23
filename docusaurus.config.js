@@ -235,6 +235,8 @@ const config = {
     [require.resolve('./src/plugins/llms-txt'), {path: 'docs-v2', sidebarPath: 'sidebars-v2.js', routeBasePath: 'docs'}],
     // robots.txt: open on production, closed on review builds
     [require.resolve('./src/plugins/robots-txt'), {review: isReviewBuild}],
+    // /docs-review/redirect-check: checks every old URL on the host it is served from (SEO-URLS.md)
+    [require.resolve('./src/plugins/redirect-check'), {redirects: redirectsV2, anchorAliases}],
   ],
 };
 
