@@ -12,6 +12,7 @@
    "/docs/analytics/email-notification",
    "/docs/analytics/monitoring",
    "/docs/cloud-frontend-v3/Dashboard_Alerting",
+   "/docs/cloud/alerting",
    "/docs/dashboard/alerts_and_advices"
   ]
  },
@@ -121,9 +122,16 @@
   ]
  },
  {
+  "to": "/docs/gs/quickstart",
+  "from": [
+   "/docs/tutorial/getting_started"
+  ]
+ },
+ {
   "to": "/docs/gs/welcome",
   "from": [
    "/docs",
+   "/docs/cloud",
    "/docs/cloud/cloud_overview"
   ]
  },
@@ -300,6 +308,8 @@
  {
   "to": "/docs/player/overview",
   "from": [
+   "/docs/nanoplayer",
+   "/docs/nanoplayer/nanoplayer_blogposts",
    "/docs/nanoplayer/nanoplayer_getting_started",
    "/docs/nanoplayer/nanoplayer_introduction"
   ]

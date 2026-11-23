@@ -1,0 +1,47 @@
+{
+ "/docs/player/events-errors": {
+  "player-errors": "player-errors-1xxx",
+  "startup-errors": "player-errors-1xxx",
+  "1005-playback-must-be-initialized-by-user-gesture": "player-errors-1xxx",
+  "1009-playback-failed-because-the-player-was-in-visibility-state-hidden-at-load-start": "player-errors-1xxx",
+  "stream-errors": "stream-errors-2xxx",
+  "media-errors": "media-errors-3xxx",
+  "network-errors": "network-errors-40xx45xx",
+  "security-errors": "security-errors-49xx",
+  "setup-errors": "setup-errors-5xxx"
+ },
+ "/docs/player/config": {
+  "NanoPlayer": "config-structure",
+  "nanoplayerconfig--codeobjectcode": "config-structure",
+  "onwarning": "events",
+  "onactivevideoelementchange": "events",
+  "onmetadata": "events",
+  "applying-a-custom-h5live-server-domain": "source",
+  "using-source-defaults-with-standard-nanostream-cloud": "source"
+ },
+ "/docs/api/analytics": {
+  "api-status-codes": "error-codes"
+ },
+ "/docs/tools/users-roles": {
+  "user-roles-in-nanostream-cloud": "the-three-roles",
+  "high-level-permission-overview": "permissions-by-role",
+  "playback--monitoring": "permissions-by-role"
+ },
+ "/docs/analytics/alerts": {
+  "alert-definitions": "alert-codes",
+  "advice-codes": "advices",
+  "how-to-use": "handle-an-alert",
+  "-24000---24999": "infrastructure-2400024999",
+  "-23000---23999": "performance-2300023999",
+  "-22000---22999": "stability-2200022999",
+  "-21000---21999": "general-2100021999"
+ },
+ "/docs/process/live-processing": {
+  "live-replay": "recording-on-demand-recording-and-live-replay",
+  "replay": "recording-on-demand-recording-and-live-replay",
+  "recording": "recording-on-demand-recording-and-live-replay",
+  "thumbnail": "the-processes",
+  "motion-clip": "the-processes",
+  "thumbnails-andor-motion-clips": "the-processes"
+ }
+}
