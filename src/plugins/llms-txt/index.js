@@ -52,7 +52,9 @@ module.exports = function llmsTxtPlugin(context, options) {
         const src = fs.readFileSync(file, 'utf8');
         const title = (/^title:\s*"?(.*?)"?\s*$/m.exec(src) || [])[1] || id;
         const desc = (/^description:\s*"?(.*?)"?\s*$/m.exec(src) || [])[1] || '';
-        const url = `${base}/${id}`;
+        // A page with a `slug:` (SEO alternative B: it keeps its old URL) is served there, not at its id
+        const slug = (src.match(/^---\n[\s\S]*?^slug:\s*["']?([^"'\n]+)["']?\s*$[\s\S]*?^---/m) || [])[1];
+        const url = slug ? `${base}${slug === '/' ? '' : slug}` : `${base}/${id}`;
         index.push(`- [${title}](${url}): ${desc}`);
         full.push('', '---', '', `# ${title}`, '', `Source: ${url}`, '', desc, '', toPlainMarkdown(src));
       }
