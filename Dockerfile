@@ -17,12 +17,17 @@ RUN yarn
 # RUN yarn build
 # production "dev" build
 RUN docusaurus build --dev
+# Server-side 301s for the old docs URLs (nginx map + CSV), from the same map as the client redirects
+RUN node scripts/seo/nginx-redirects.js --out /app/nginx-seo
+# Fail the image build if any old docs URL would answer 404
+RUN node scripts/seo/check-old-urls.js build --nginx-map /app/nginx-seo/redirects-map.conf
 
 # stage 2 - build the final image and copy the react build files
 FROM nginx:stable
 COPY --from=build /app/build /usr/share/nginx/html
 RUN rm /etc/nginx/conf.d/default.conf
 COPY dockerfile-setup/nginx.conf /etc/nginx/conf.d
+COPY --from=build /app/nginx-seo/ /etc/nginx/docs/
 # Review images (DOCS_REVIEW=1, every branch except main) send X-Robots-Tag: noindex on every response,
 # including llms.txt, sitemap and images. Production images send nothing. See SEO-URLS.md.
 ARG DOCS_REVIEW=0
