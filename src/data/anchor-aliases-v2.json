@@ -17,7 +17,8 @@
   "onactivevideoelementchange": "events",
   "onmetadata": "events",
   "applying-a-custom-h5live-server-domain": "source",
-  "using-source-defaults-with-standard-nanostream-cloud": "source"
+  "using-source-defaults-with-standard-nanostream-cloud": "source",
+  "onready": "events"
  },
  "/docs/api/analytics": {
   "api-status-codes": "error-codes"

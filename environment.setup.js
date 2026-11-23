@@ -52,6 +52,19 @@ function getEnvironmentConfig() {
     };
   }
 
+  // docs.nanocosmos.de serves a full copy of the docs (GitHub repo nanocosmos/documentation). Search
+  // engines index it as a duplicate, and many links on GitHub point there. Its canonical tags, sitemap
+  // and llms.txt point to docs.nanocosmos.net, so the two hosts count as one site; the .de custom
+  // domain (CNAME) stays. See SEO-URLS.md.
+  if (deployTarget === 'gh-pages-de') {
+    return {
+      targetUrl: targetUrlMap['gh-pages-net'],
+      baseUrl: baseUrlMap[deployTarget],
+      projectName,
+      cname,
+    };
+  }
+
   return {
     targetUrl: targetUrlMap[deployTarget],
     baseUrl: baseUrlMap[deployTarget],

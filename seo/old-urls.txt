@@ -204,3 +204,14 @@
 /docs/cloud
 /docs/cloud/alerting
 /docs/nanoplayer
+
+# Not live today (404), but indexed by search engines or linked from public GitHub repos
+# (web research 2026-11-23, see SEO-URLS.md). Cheap to catch with a redirect.
+/docs/analytics/features/api
+/docs/cloud/analytics-api
+/docs/cloud/worldmap
+/docs/faq/faq_h5live_player_bintu
+/docs/nanoplayer/nanoplayer_feature_security_jwt
+/docs/nanoplayer/nanoplayer_feature_video_processing
+/docs/nanostream/android/nanostream-android-sdk
+/docs/nanostream/ios/bintu_ios_sdk
