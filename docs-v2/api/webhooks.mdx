@@ -13,14 +13,14 @@ The webhook is **synchronous and blocking**: the platform waits for your answer 
 
 1. An encoder starts publishing to a stream of your organisation.
 2. The platform sends an HTTP `POST` to your webhook URL with the publish details.
-3. Your endpoint answers `200 OK` to allow, or `403 Forbidden` to deny.
+3. Your endpoint answers `200 OK` to allow, or `403 Forbidden` to deny. Only `200` allows: any other status, including `201` or `204`, denies.
 4. While the stream is live, the platform sends periodic update calls. When the ingest ends, it sends a final call with byte counts.
 
 | HTTP response from your endpoint | Result |
 |---|---|
 | `200 OK` | Publish allowed |
 | `403 Forbidden` | Publish denied |
-| Any other status | Publish rejected |
+| Any other status (also `201`, `204`) | Publish rejected |
 
 :::warning
 
@@ -141,12 +141,9 @@ app.listen(8080);
 
 :::info
 
-Answer `200` to `update_publish` and `publish_done` too. Only `200` counts as success.
+Answer `200` to `update_publish` and `publish_done` too. Only `200` counts as success. If your endpoint answers an `update_publish` call with anything else, the platform disconnects the running stream.
 
 :::
-
-
-{/* VERIFY: Confirm what happens when the endpoint returns non-200 to update_publish (does the platform stop a running ingest?). The source only states the publish decision. */}
 
 
 ## Troubleshooting

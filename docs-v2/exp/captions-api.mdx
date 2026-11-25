@@ -213,7 +213,7 @@ Place the overlay inside the element that holds your player, so `position: absol
 ```js
 document.addEventListener("DOMContentLoaded", function () {
   const messenger = new NanoMessenger(
-    "bintu-nmessenger.nanostream.cloud", // caption server
+    "nmessenger.nanostream.cloud",       // caption server
     443,                                 // secure WebSocket port
     { overlayDiv: "caption-text" }       // ID of your overlay element
   );
@@ -231,12 +231,9 @@ document.addEventListener("DOMContentLoaded", function () {
 ```
 
 
-{/* VERIFY: the old page shows two server hosts — `bintu-nmessenger.nanostream.cloud` in the code and an internal (non-public) host in the parameter table. The public host is used here; confirm it is the production caption server. */}
-
-
 | Parameter | Where | Description |
 |---|---|---|
-| server | `new NanoMessenger(server, port, options)` | Caption server host |
+| server | `new NanoMessenger(server, port, options)` | Caption server host: `nmessenger.nanostream.cloud` |
 | port | `new NanoMessenger(...)` | `443` (always secure WebSocket) |
 | `overlayDiv` | `options` | ID of the element that receives the captions. It must exist in the DOM before you create the client. |
 | token | `messenger.connect(token, ...)` | Playback token for secure streams, `null` for non-secure streams |

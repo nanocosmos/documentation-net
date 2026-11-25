@@ -198,12 +198,9 @@ Every stream has a `state`:
 |---|---|
 | `created` | The stream exists but has never been live. |
 | `live` | An encoder is publishing to the stream right now. |
-| `ended` | The stream was live and is no longer receiving a signal. |
-| `locked` | The stream has been locked and can't be used until it is unlocked. |
+| `ended` | The stream was live and is no longer receiving a signal. Publishing again to the same stream name makes it live. |
+| `locked` | Ingest was stopped through the API (`PUT /stream/{id}/stop`). New publishes are rejected until you call `PUT /stream/{id}/unlock`, which sets the stream to `ended`. A stream locked by nanocosmos can only be unlocked by nanocosmos support. |
 | `deleted` | The stream has been deleted. Deleted streams don't appear in the regular stream list; the Dashboard shows them only when you filter for this state. |
-
-
-{/* VERIFY: "locked" — old docs say "The stream was live and has been locked". Confirm who can lock/unlock (admin role) and whether a locked stream rejects ingest, playback or both; confirm "ended" streams accept a new ingest under the same name. */}
 
 
 :::note

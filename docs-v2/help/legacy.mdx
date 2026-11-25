@@ -68,7 +68,7 @@ Move to v6 with [Webcaster API reference & v5 → v6 migration](../webcaster/api
 The old "Live Recording and VOD" feature recorded a stream when the encoder published to the `/rec` ingest path instead of `/live`. It's replaced by recording in [Live Processing](../process/live-processing.mdx), which you switch on per stream. To start and stop recordings yourself while live, use [On-Demand Recording](../exp/recording.mdx).
 
 
-{/* VERIFY: the support skill says `/rec` is still accepted as an RTMP ingest path on bintu-stream and bintu-vtrans. Confirm whether `/rec` still triggers recording or is just an alias, and state it here. */}
+The `/rec` path is deprecated. Don't use it for new setups: publish to `/live` and switch on recording in [Live Processing](../process/live-processing.mdx).
 
 
 ### Old Analytics API host

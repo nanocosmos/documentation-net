@@ -130,9 +130,7 @@ Encoder-side AMF metadata (`onFI`) is an RTMP feature and is not available over 
 
 ## Encryption
 
-SRT encrypts the transport. Together with RTMPS and WHIP over HTTPS, it is one of the encrypted ingest options described on [Ingest security](../ingest/security.mdx).
-
-{/* VERIFY: docs call SRT ingest "encrypted", but no passphrase/pbkeylen parameter is documented. Confirm whether SRT passphrase encryption is supported and how to configure it. */}
+SRT ingest is encrypted on the transport, similar to TLS. You don't set a passphrase or key length in your encoder. Together with RTMPS and WHIP over HTTPS, it is one of the encrypted ingest options described on [Ingest security](../ingest/security.mdx).
 
 
 ## Check playback

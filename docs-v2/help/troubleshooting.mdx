@@ -63,7 +63,7 @@ The encoder reports "connection refused", "publish failed" or a similar error, a
    | WebRTC | `bintu-webrtc.nanocosmos.de` | 443 (TCP) |
 
    RTMP and RTMPS ports are not interchangeable. The Dashboard may show a configuration-specific `bintu-vtrans` subdomain for transcoded streams; use exactly what it shows.
-4. **Check encoder settings.** Send H.264 video and AAC audio, keep the bitrate at or below 6 Mbps, and disable B-frames.
+4. **Check encoder settings.** Send H.264 video and AAC audio.
 5. **Check the network path.** From the encoder's network, test that the ingest port is reachable. SRT needs outbound UDP on port 5000, which many firewalls block. See [Network diagnostics](../help/network.mdx).
 6. **For RTMPS certificate errors,** make sure your encoder supports RTMPS and TLS 1.2 or later, and that the system certificates are current.
 
@@ -71,7 +71,7 @@ The encoder reports "connection refused", "publish failed" or a similar error, a
 |---|---|---|
 | "Connection refused" | Wrong host or port | Copy the ingest URL from the Dashboard |
 | "Invalid stream key" | Wrong stream name | Copy the stream name exactly |
-| Connects, then drops at once | Bitrate too high or unsupported codec | H.264 + AAC, at most 6 Mbps |
+| Connects, then drops at once | Unsupported codec, e.g. H.265 | Send H.264 video and AAC audio |
 | SRT fails, RTMP works | UDP port 5000 blocked | Open UDP 5000 or use RTMP |
 | RTMPS fails, RTMP works | TLS not supported by the encoder | Update the encoder |
 | Encoder connects, stream stays `created` | Publishing to a different stream name | Check the stream name |

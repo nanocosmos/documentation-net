@@ -27,18 +27,12 @@ These settings work for single-bitrate streams and for ABR. Using them on every 
 | Video codec | H.264 |
 | Audio codec | AAC (LC) |
 | Keyframe interval (GOP) | 2 seconds: 50 frames at 25 fps, 60 frames at 30 fps |
-| B-frames | Off |
+| B-frames | Off, for the lowest latency. B-frames are accepted, but add delay. |
 | Rate control | CBR (constant bitrate) |
 | Frame rate | 25 or 30 fps, not 60 |
 | Resolution | Up to 1080p. Prefer 720p for the lowest latency. Keep it constant during the stream. |
-| Video bitrate | As low as possible, as high as necessary. Stay at or below 6 Mbps. |
+| Video bitrate | As low as possible, as high as necessary. There is no fixed upper limit; your viewers' bandwidth sets the practical one. |
 | Tracks | One video track and one audio track |
-
-{/* VERIFY: B-frames. The support reference says B-frames must be disabled (and lists them as a cause of rejection); the old codec FAQ discusses B-frames for efficiency, and the SRT page recommends baseline profile. Wrote "Off". Confirm whether B-frames are rejected or only add latency. */}
-
-
-{/* VERIFY: "Stay at or below 6 Mbps" comes from the support reference ("bitrate must be ≤ 6 Mbps — higher values are rejected"). Public docs only say 4K "≤ 6 MBit/s". Confirm the hard limit. */}
-
 
 ### Bitrate by resolution
 
@@ -136,7 +130,7 @@ For example, on an **Osprey Talon**:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Connects, then drops at once | Bitrate too high, unsupported codec (H.265), or B-frames | H.264 + AAC, bitrate ≤ 6 Mbps, B-frames off |
+| Connects, then drops at once | Unsupported codec, e.g. H.265 | Send H.264 video and AAC audio |
 | High latency | Long keyframe interval or B-frames | Keyframe every 2 s, B-frames off |
 | Buffering for viewers | Bitrate higher than viewers' connections carry | Lower the bitrate or turn on [ABR](../process/abr.mdx) |
 | Lower bitrate than configured | Camera delivers fewer frames than reported (often in low light or under CPU load) | Check the real frame rate of the source |

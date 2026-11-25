@@ -51,7 +51,7 @@ The webhook is synchronous and blocking. For each event, nanoStream sends an HTT
 |---|---|
 | `200 OK` | Publish allowed |
 | `403 Forbidden` | Publish denied |
-| Any other status | Request rejected |
+| Any other status (also `201`, `204`) | Request rejected. For `update_publish`, the running stream is disconnected. |
 
 | Event | When it fires | `call` value |
 |---|---|---|
@@ -148,7 +148,7 @@ Only nanoAdmin users can see the organisation's API key and change the webhook. 
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| No stream can start; encoders report a publish error | Webhook endpoint down, unreachable or returning non-2xx | Check that it is running, publicly reachable over HTTPS and returns `200` |
+| No stream can start, or live streams drop; encoders report a publish error | Webhook endpoint down, unreachable or returning anything other than `200` | Check that it is running, publicly reachable over HTTPS and returns `200` |
 | Stream starts slowly | Webhook answers slowly | Answer within 100–300 ms |
 | `passcode` missing in the webhook body | Parameter added to the server URL instead of the stream name, or not URL-encoded for SRT/WHIP | Append it to the stream name; encode where needed |
 | ffmpeg: `Publishing denyed by notify event handler` | Publish rejected (unknown stream name, or your webhook said no) | Check the stream name and your webhook's decision |

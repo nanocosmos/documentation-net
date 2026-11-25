@@ -150,11 +150,11 @@ The same token value works in all three if it carries the right audiences.
 | API | Limit |
 |---|---|
 | Analytics API | 1 request per second, with bursts of up to 30 requests per second processed immediately. Above that you get HTTP `502` or `504`. |
-| nanoStream REST API | Not published. |
-| nanoStream Real-Time API | Not published. |
+| nanoStream REST API | No rate limit. |
+| nanoStream Real-Time API | No rate limit. |
 
 
-{/* VERIFY: No rate limit is documented for the bintu REST API or the Real-Time API. The support playbook mentions "check whether rate limits have been exceeded" for bintu; confirm the actual limits before publishing a number. */}
+There is still no need to poll tightly: use [webhooks](../api/webhooks.mdx) to learn when a stream starts or stops.
 
 
 ## Full API references
