@@ -82,12 +82,9 @@ The same response has a `playout` object with ready-made playback URLs.
 
 :::info
 
-Want a replay with captions and downloadable transcripts after the stream? Add Live Processing to the stream when you create it, or later with `POST /stream/{id}/processing`. Without it, live captions still work, but there is no replay and no caption files. See [Live Processing](../process/live-processing.mdx).
+Transcripts are created for every captioned stream. To watch the stream with its captions afterwards, add the `replay` job in Live Processing when you create the stream, or later with `PUT /stream/{id}/processing`. See [Live Processing](../process/live-processing.mdx).
 
 :::
-
-
-{/* VERIFY: the API guide says "include processing entries for recording"; the replay URL (/vod/replay/) suggests the `replay` job. Confirm which Live Processing job(s) produce the transcript files. */}
 
 
 ## 3. Configure captions

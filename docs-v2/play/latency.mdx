@@ -11,12 +11,9 @@ nanocosmos delivers live streams with ultra-low latency from your encoder to eve
 
 Latency here means end-to-end ("glass-to-glass") delay: the time from the camera capturing a frame to that frame appearing on the viewer's screen.
 
-| Path | Documented figure | Source conditions |
-|---|---|---|
-| H5Live playback via the nanocosmos CDN | Around 1 second end-to-end (glass-to-glass) | No test conditions stated {/* VERIFY: "around 1 second end-to-end, glass-to-glass" comes from the old H5Live introduction page; it gives no encoder, network or region conditions. Add test conditions or a current MOQ figure if engineering has one. */} |
-| MOQ playback | Lower latency than WebSocket/MSE playback, especially on unstable networks | Qualitative only; no figure published {/* VERIFY: no MOQ latency number in current sources */} |
+With MOQ playback, latency is typically sub-second: under 500 ms in good networks, or even lower.
 
-Your actual latency depends on your encoder settings, both network legs and the latency control mode. To see the real values for your streams, measure them (see [Measure latency](#measure-latency)).
+It depends on the whole end-to-end workflow, including your encoder configuration, both network legs and the latency control mode. To see the real values for your streams, measure them (see [Measure latency](#measure-latency)). [Contact us](https://www.nanocosmos.net/contact/) to fine-tune the latency for your workflow.
 
 ## What affects latency
 
