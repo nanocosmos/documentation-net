@@ -104,14 +104,11 @@ Tools are under **Build** in the menu, in four groups. Names below are exactly a
 | Go Live Workflow, Record on demand, AI Captions/Translations, Set up multi-camera | No: marked **Sign in**, or opens the matching demo | Yes | Yes, when the feature is on your account |
 | View analytics | Sign-in prompt, or the sample data demo | Your own data | Your own data |
 | Manage tokens | Token revocation on our demo stream; creating tokens needs an account | Yes | Yes |
+| Upload video | No: marked **Sign in** | Yes | Yes |
 | Set up chroma key, Watch branded outputs | The sample content | Yes | Yes |
 | Demos | Every demo | Every demo | Demos for features not yet on your account |
 
 When a production account doesn't have a feature, its tool stays in the menu marked off, and the bar above the page reads *&lt;Feature> is not on your account yet.* with **Upgrade**, which emails our sales team with your organisation filled in.
-
-
-{/* VERIFY: availability table built from the live hub's AUDIENCE map (v1.55.8) and the 2026-10-29 Builder Hub docs; "Upload video" is listed for guests in the map but is an external tool, so it is left out of the table. */}
-
 
 ## Demos
 
@@ -138,14 +135,6 @@ Every demo page has **Learn how it works**, which sums up what to look for. As a
 ## Account page and account menu
 
 Click your organisation's name (or **Guest**) in the header. The account menu says which account type you're on and offers **Change industry**, **Contact support**, packages, and **Sign out** (**Leave guest mode** as a guest). Signed in, the account page shows your login and role, your organisation and its hash, this month's traffic and viewers, your features, and the users of your organisation. To invite users or change roles, use the [nanoStream Dashboard](../tools/users-roles.mdx).
-
-## Developer mode
-
-Developer mode shows the API calls behind a hub page, in order, in TypeScript, cURL, JavaScript, Python, Go or PHP, with the roles allowed to make each call and an example response. The code is filled in with your selected stream but never with your credentials: keys come from environment variables such as `BINTU_API_KEY` and `NANO_API_TOKEN`.
-
-
-{/* VERIFY: the live hub (v1.55.8) hides Developer mode since 2026-10-29 (DEV_MODE = false: no toggle, no search result). Keep this section only if it is switched back on at launch; otherwise remove it or mark it as coming back. */}
-
 
 ## Secure playback in the hub
 

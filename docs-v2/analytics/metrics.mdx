@@ -35,10 +35,6 @@ var config = {
 
 `accountId` and `accountKey` are a different credential from your dashboard login. They are not shown in any settings page: request them from nanocosmos support or sales if you don't have them yet. See [Player configuration reference](../player/config.mdx).
 
-
-{/* VERIFY: optional `serverDomain` (white-label metrics domain, default glog1.nanocosmos.de, since 4.31.0) exists in the old Player Metrics page; left out here as niche. The old sample was also missing a comma after customField1 (fixed). */}
-
-
 Player metrics start on the day the player was instrumented. Before comparing months, check the daily playtime for zero days: a jump can be nothing but instrumentation coverage.
 
 ## Viewers and playback
@@ -83,10 +79,6 @@ Higher buffering ratios are expected in regions with many mobile and unstable co
 ### Quality ratings in the Builder Hub
 
 Three Builder Hub panels rate the median of the range on screen:
-
-
-{/* VERIFY: rating labels copied from the Builder Hub "Boards & Custom Query" docs. They are measurement bands, not latency promises; check with the brief owner that quoting "under 500 ms" here is acceptable given the "no <500ms claims" rule, or move to play/latency. */}
-
 
 | Panel | Ratings |
 |---|---|

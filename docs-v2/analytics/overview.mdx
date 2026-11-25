@@ -121,11 +121,7 @@ If a view is empty, there was no traffic in the time range: widen the range, or 
 
 - Every account can sign in to nanoStream Analytics, and the Troubleshooting page is available to every customer.
 - Player-side metrics (playtime, latency, startup time, buffering, error codes) need the player to send metrics with your metrics account. See [Metrics explained](../analytics/metrics.mdx#player-metrics).
-- Some metric widgets and API routes depend on your plan. On lower plans the API answers `403` with error code `E5002`; the dashboard hides or locks the widget. A free account includes nanoStream Analytics; for package details see [nanocosmos pricing](https://www.nanocosmos.net/pricing/).
-
-
-{/* VERIFY: the old Analytics dashboard page says advanced widgets (e.g. "Buffering Play Ratio", "Average and median of played time") need the level "premium". Confirm current plan gating and its name. */}
-
+- Some widgets and API routes, for example Adaptive Bitrate and breakdown metrics, need a full Analytics plan. Otherwise the API answers `403` with error code `E5002`, and the dashboard hides or locks the widget. A free account includes nanoStream Analytics; for package details see [nanocosmos pricing](https://www.nanocosmos.net/pricing/).
 
 ## Next steps
 

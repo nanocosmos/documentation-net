@@ -34,13 +34,9 @@ While you wait for the email, **Explore while you wait** lets you look around as
 
 ## Go in as a guest
 
-On the entry page, click **Skip, just start streaming**. You don't need to write anything. You can also click **Continue** and then **Just have a look**.
+On the entry page, click **Skip, just start streaming**. You don't need to write anything. The hub opens as a guest on **Home**; from there, open **Instant Live Stream**. If no guest session can be created, the hub opens the free sign-up instead. You can also click **Continue** and then **Just have a look**.
 
 As a guest, your test streams run on a shared demo account: anyone who knows a stream's name can watch it, so don't stream anything private. Tools that work on your own streams are marked **Sign in** in the menu.
-
-
-{/* VERIFY: where "Skip, just start streaming" lands. tools/builder-hub says it opens Instant Live Stream; the live hub code (openDoor('guest')) opens the guest workspace (Home). If no guest session can be created, the hub opens the free sign-up instead. */}
-
 
 ## Sign in as an existing customer
 
@@ -55,12 +51,8 @@ You see your own organisation's streams and the features on your contract. The D
 Signed in with a free account, a bar above every page shows:
 
 - **Traffic this month**, with a bar against the 50 GB. Traffic counts ingest and playout since the 1st of the month (UTC).
-- **Concurrent viewers this month**, against the free account's viewer limit.
+- **Concurrent viewers this month**, for example *Concurrent viewers this month: 3 of max. 10*.
 - **See packages**, which turns into **Choose a package** once you near a limit.
-
-
-{/* VERIFY: the live hub (v1.55.x) shows "Concurrent viewers this month: N of max. 10" (FREE_LIMITS.viewers = 10). The brief only allows "every feature, 50 GB, no credit card" for the free account; confirm whether the 10-viewer number may be printed in docs. */}
-
 
 Once you've used more than half of a limit, the bar shows a warning and **Choose a package**. Production accounts see their traffic and peak viewers in the same place, without limits.
 

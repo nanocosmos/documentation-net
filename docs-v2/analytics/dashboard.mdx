@@ -159,10 +159,6 @@ In the [Builder Hub](https://builder.nanocosmos.net), **Build › Analytics › 
 
 The board you're on is part of the hub's address, so a link opens the same board.
 
-
-{/* VERIFY: signed in, View analytics frames the nanoStream Analytics dashboard at analytics-dashboard.nanostream.cloud (tabs /my-board, /usage, /performance, /health, /audience, /custom-widget). Its board and control labels were taken from the sample page, which says it copies dashboard 0.3.3 word for word; check them against the dashboard itself. Older drafts described "My Page", "Custom query" and "API reference" tabs from the older hub boards. */}
-
-
 ### Boards
 
 | Board | Answers |
@@ -173,17 +169,17 @@ The board you're on is part of the hub's address, so a link opens the same board
 | Audience | Who watched and from where: peak concurrent viewers, countries, browser and OS, referrers, caption languages |
 | Health | What needs attention: current ingest alerts and advices, playback start success, start errors, stop reasons, player error codes |
 
-The sample adds **Troubleshooting** and **Guardian** boards. Click **New Tab** to make a board of your own; in the sample, boards and tabs are saved in your browser.
+**Troubleshooting**, **Guardian** and **Alerts** boards appear when they are enabled for your organisation. Click **New Tab** to make a board of your own; in the sample, boards and tabs are saved in your browser.
 
 ### Filters
 
 The **Filters** bar applies to every panel that accepts them, and is shared by all boards.
 
-- **Time range:** Last 24h, Last 7 days, Last 30 days, Last month, or a custom From/To in UTC.
+- **Time range:** Last 15 minutes, Last hour, Last 12 hours, Last 24 hours, Last 7 days, Last 30 days, Today, Yesterday, This week, Last week, This month, Last month, or a custom From/To in UTC.
 - **Interval:** minute, hour, day, week, month or year.
 - **Streams**, **Tags**, **Countries**, **Events:** only the filters the board's panels accept are shown.
 
-On the right: **Add a widget**, **Auto-refresh** (30s, 1m, 5m or off), **Refresh**, and **Reset board**.
+On the right: **Add a metric**, **Auto-refresh** (off, 30s, 1m, 5m, 15m, 30m or 1h), **Refresh**, and **Reset board to default**.
 
 ### Panels
 
@@ -200,10 +196,6 @@ Click any point, bar, slice or country to **drill down**: the same request per s
 ### Add metrics
 
 Add metrics to a board with **Add a metric…**, or build your own with **Custom widget** at the end of that list. To pull the same numbers into your own systems, use the [Analytics API](../api/analytics.mdx).
-
-
-{/* VERIFY: the Filters and Panels sections above describe the older hub boards; check their labels against the embedded dashboard and the sample page. */}
-
 
 ## Next steps
 

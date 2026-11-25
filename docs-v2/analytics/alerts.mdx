@@ -58,16 +58,12 @@ Alerts currently cover the first mile: from your encoder, through your internet 
 
 ### Performance: 23000–23999
 
-Raised from the [stream time ratio](../analytics/metrics.mdx#ingest-health) (STR): when the average STR is 0.9 or lower, at least five values are classified.
+Raised from the [stream time ratio](../analytics/metrics.mdx#ingest-health) (STR). Each STR value is checked on its own, with no averaging. A value counts as deviating when it is outside 0.93–1.07, and as critical when it is outside 0.86–1.14. An STR that is too high triggers too. The check starts once the stream has run for 5 minutes.
 
 | Code | Type | Condition | Meaning | What to do |
 |---|---|---|---|---|
-| 23001 | Suboptimal performance | 0.93 ≥ STR > 0.86 | Ingest isn't optimal; apps that rely on ultra-low latency may be affected | Restart the stream, then run a bandwidth speed test |
-| 23002 | Poor performance | STR ≤ 0.86 | Ingest is malfunctioning | Restart the stream, then run a bandwidth speed test |
-
-
-{/* VERIFY: thresholds copied from the old Alerting page. The trigger says "average ≤ 0.9" while the Suboptimal band starts at 0.93 — confirm the exact rule. */}
-
+| 23001 | Suboptimal performance | At least 5 STR values outside 0.93–1.07, none of them outside 0.86–1.14 | Ingest isn't optimal; apps that rely on ultra-low latency may be affected | Restart the stream, then run a bandwidth speed test |
+| 23002 | Poor performance | At least 5 STR values outside 0.93–1.07, at least one of them outside 0.86–1.14 | Ingest is malfunctioning | Restart the stream, then run a bandwidth speed test |
 
 ### Infrastructure: 24000–24999
 
@@ -114,11 +110,7 @@ Each email contains:
 | Stream | Stream name, stream tags, stream group ID, transcoded streams |
 | Links | Troubleshooting page, test playback page with live quality metrics, email subscription management |
 
-To add or remove recipients, open the subscription management page from the link in any alert email, or in the nanoStream Analytics dashboard. Up to two recipients can be configured; to reach more people, forward from one of them with a rule in your email client.
-
-
-{/* VERIFY: recipient limit (2) and the subscription page URL come from the support reference (metrics.nanocosmos.cloud/alertConfig/email, which returned 404 on 2026-11-17); the docs page does not mention either. Confirm the URL and limit. */}
-
+To add or remove recipients, open the subscription management page from the link in any alert email, or in the nanoStream Analytics dashboard at metrics.nanostream.cloud. Up to two recipients can be configured; to reach more people, forward from one of them with a rule in your email client.
 
 ## Alerts in your own monitoring
 

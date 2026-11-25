@@ -75,21 +75,18 @@ The skills read credentials from environment variables or an environment file, n
 
 | Variable | Used by | What it is |
 |---|---|---|
-| `BINTU_API_KEY` | nanoStream Development, nanoStream Diagnostics, nanoStudio | Your organisation's API key (`nanoAdmin` only). See [APIs & SDKs overview](../api/overview.mdx). |
-| `NANO_API_TOKEN` | nanoStream Analytics | An expiring access token for the Analytics API (recommended) |
+| `BINTU_API_KEY` | nanoStream Development, nanoStream Diagnostics, nanoStudio (in its examples) | Your organisation's API key (`nanoAdmin` only). See [APIs & SDKs overview](../api/overview.mdx). |
+| `NANO_API_TOKEN` | nanoStream Analytics, nanoStream Diagnostics, nanoStream Development | An expiring access token (recommended). For Analytics it needs `metrics` in its `aud` claim. |
 | `ANALYTICS_EMAIL`, `ANALYTICS_PASSWORD` | nanoStream Analytics | Your Analytics login, as an alternative to the token |
+| `NANOSTREAM_EMAIL`, `NANOSTREAM_PASSWORD` | nanoStream Diagnostics (optional) | Your Dashboard login |
 
-Each skill's README names the variables it needs and where it looks for the file. You can create an expiring access token in the Builder Hub under **Build › Security › Manage tokens** (**Create an access token**), or mint one yourself: see [Access tokens](../api/overview.mdx#access-tokens).
+All skills share one file, `~/.config/nanocosmos/.env`. The `init_env.sh` script creates it; the repository README describes the first steps. You can create an expiring access token in the Builder Hub under **Build › Security › Manage tokens** (**Create an access token**), or mint one yourself: see [Access tokens](../api/overview.mdx#access-tokens).
 
 :::warning
 
 Never paste an API key, password or token into the chat with your assistant. Put it in the environment file the skill's instructions describe. Prefer an expiring access token over the API key where the skill supports one.
 
 :::
-
-
-{/* VERIFY: exact variable per skill (nanoStudio and nanoStream Development may use other names) against the README of github.com/nanocosmos/nanocosmos-skills. */}
-
 
 ## Example prompts
 

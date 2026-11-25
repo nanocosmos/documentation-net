@@ -43,10 +43,6 @@ Your free account has every feature, with 50 GB of traffic free every month and 
 
 A new stream is created as soon as you choose. Two badges at the top show **Ultra-Low Latency** and whether your browser plays the stream over MOQ (Media over QUIC). If it doesn't, the stream still plays with ultra-low latency over H5Live.
 
-
-{/* VERIFY: "This browser", "Allow mic & camera", "Get RTMP settings", "Start Streaming", "Change input" and the Watch live fields are taken from the Builder Hub docs of 2026-10-29; Instant Live Stream runs in a frame, so check the labels against the live tool. */}
-
-
 ## Step 3: Go live
 
 ### From your browser
@@ -93,11 +89,7 @@ Instant Live Stream is built for trying things out. What it creates depends on h
 | Features | Instant Live Stream and Set up Adaptive Bitrate | Every feature of your account |
 | Counts against your traffic | No | Yes |
 
-Signed in, Instant Live Stream creates its streams on your account, but it makes a **new** stream each time you choose a source. It never sends to the stream on your Home card. For a stream you keep and embed on your own site, use the stream card on Home (its **Stream name**, **RTMP server** and **Stream key**) or create one as shown in [Stream from your own encoder and embed the player](../gs/first-stream.mdx).
-
-
-{/* VERIFY: older Builder Hub docs said "Create a stream makes a test stream every time, whether you're a guest or signed in"; the live hub (v1.55.8) says "Signed in, this test creates its streams on your account." This page follows the live hub. Confirm with the hub team. */}
-
+Instant Live Stream makes a **new** test stream on every run. As a guest it lands on the shared demo account. Signed in, it is created on your account and shows up in your stream list. It never sends to the stream on your Home card. For a stream you keep and embed on your own site, use the stream card on Home (its **Stream name**, **RTMP server** and **Stream key**) or create one as shown in [Stream from your own encoder and embed the player](../gs/first-stream.mdx).
 
 ## What can go wrong
 
