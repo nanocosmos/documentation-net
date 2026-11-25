@@ -142,7 +142,9 @@ Trade-offs:
 
 ## Combining A and B
 
-The branches can be merged: B's slugs, plus A's nginx map built from B's translated redirects. The 54 key pages then don't move at all, and the other 155 old URLs get real 301s wherever nginx (or a CDN) serves the docs. That needs one change: the nginx script should read the translated redirects (export them from `docusaurus.config.js`) instead of the raw JSON.
+`main-v2` uses both. B gives the URLs: the 54 key pages keep their old address, so nothing moves on GitHub Pages. A adds real 301s for the other 155 old URLs (and 410 for the 13 gone template pages) wherever nginx serves the docs: the GitLab review deploys now, production once it moves off GitHub Pages. On GitHub Pages the nginx part is simply not used, and the client redirects stay as the fallback.
+
+Both read the same list, `scripts/seo/redirects.js`: the raw map (`src/data/redirects-v2.json`) translated for B's old-URL slugs. Without that translation nginx would send a key page at its old URL (`/docs/cloud/srt_ingest`) to the new path, which B redirects back. Checked on the merged branch: `check-old-urls.js --nginx-map` reports 209 old URLs, 54 unchanged pages, 155 × 301, 0 missing, and no 301 points at another redirect.
 
 ## URLs to take care of first
 
