@@ -55,10 +55,10 @@ curl -X POST https://bintu.nanocosmos.de/stream \
 |---|---|
 | Create a stream with tags | `POST /stream` with `tags` |
 | Replace the tags of a stream | `PUT /stream/{id}/tag` |
-| List all tags of your organisation | Tag collection; see [nanoStream REST API](../api/rest.mdx) |
+| List all tags of your organisation | `GET /tag` (recently used tags: `GET /tag/recently_used`) |
+| Filter the stream list by tag | `GET /stream?tags[]=event2026&tags[]=location:berlin` |
 
-{/* VERIFY: request body of PUT /stream/{id}/tag, the exact path of the tag-collection call, and the query parameter for filtering the stream list by tag. The old docs link only to the API reference (internal host) for these. */}
-
+The `PUT` body is the same as on creation: `{ "tags": ["event2026", "location:berlin"] }`. It replaces all tags of the stream. To filter by several tags, repeat `tags[]`; a stream must have all of them to match. In curl, URL-encode the brackets as `tags%5B%5D=`.
 
 Stream info responses include each stream's `tags`, so you can filter and route in your own backend.
 
@@ -83,11 +83,8 @@ In the Dashboard, click **Add timecode** when you create a stream, and set the i
 | Setting | Value |
 |---|---|
 | Interval | 500 ms to 3,600,000 ms (1 hour) |
-| Default | 2,000 ms |
+| Default | 2,000 ms (the Dashboard's default) |
 | Recommended | 1,000–5,000 ms; use a shorter interval for finer sync |
-
-{/* VERIFY: Dashboard docs say default 2000 ms, recommended 1000–5000 ms; the support reference says "1000ms (default); reduce to 500ms for sub-second precision". Wrote the Dashboard values. */}
-
 
 Restart the stream after enabling timecode.
 

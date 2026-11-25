@@ -113,16 +113,12 @@ In this URL, `latency` and `timeout` are in **microseconds**, as OBS expects the
 
 1. Open **Settings → Stream** and set **Service** to **Custom**.
 2. Paste the full SRT URL from above into **Server**.
-3. Leave **Stream Key** empty; the stream ID is already part of the URL.
+3. Leave **Stream Key** empty; the stream ID is already part of the URL. OBS would otherwise send the key as the SRT stream ID.
 4. Apply the [recommended encoder settings](../ingest/encoders.mdx): H.264, AAC, keyframe every 2 seconds.
 5. Click **Start Streaming** and check that the stream is live in the Builder Hub or Dashboard.
 
 
 <Figure src={"/img/v2/docs/obs-srt-eu.png"} alt={"OBS Studio Stream settings with Service set to Custom and a full SRT URL in the Server field"} caption={"OBS with an SRT URL: the stream ID is part of the URL, so the Stream Key field stays empty."} />
-
-
-{/* VERIFY: "leave Stream Key empty" — standard OBS behaviour for SRT, but not stated in nanocosmos sources (they show only screenshots of the Server field). */}
-
 
 ## Timecode and metadata
 

@@ -11,10 +11,7 @@ Restreaming forwards your live stream from nanoStream to another platform, such 
 - Each stream has **one** push URL. nanoStream forwards the stream to it whenever the stream is live.
 - The push URL is an RTMP URL that includes the destination's stream key.
 - For a [stream group](../process/stream-groups.mdx), set the push URL on the **last transcode** of the group, not on the passthrough. A push URL on the passthrough or a middle member does not produce the restream.
-- You set the push URL with the nanoStream REST API, also called the bintu API (hostnames and headers keep the bintu name).
-
-{/* VERIFY: brief says the Dashboard manages "push targets". No source documents a Dashboard UI for push URLs; only the API is documented here. Add Dashboard steps if the UI exists. */}
-
+- You set the push URL in the nanoStream Dashboard or with the nanoStream REST API, also called the bintu API (hostnames and headers keep the bintu name).
 
 :::info
 
@@ -23,6 +20,16 @@ The API call takes the **stream ID** (a UUID), not the stream name (`XXXXX-YYYYY
 :::
 
 ## Set a push URL
+
+**In the Dashboard:**
+
+1. Open the stream in the [nanoStream Dashboard](../tools/dashboard.mdx).
+2. Under **Stream details**, click **Edit** next to **Push Url**.
+3. Paste the destination's RTMP URL with the stream key, and save. **Remove pushUrl** clears it.
+
+For a stream group, the **Push Url** row isn't on the group. Use **Edit** on the last transcode instead.
+
+**With the API:**
 
 ```bash
 curl -X PUT https://bintu.nanocosmos.de/stream/YOUR_BINTU_STREAM_ID/push_url \
@@ -61,10 +68,7 @@ Get the stream key from Facebook's live streaming setup. Pushing directly to Fac
 
 ## Other platforms
 
-Any destination that accepts RTMP can work the same way: set its full RTMP URL including the stream key as the push URL. Test it before a live event.
-
-{/* VERIFY: only YouTube and Facebook are documented. The support reference says to confirm the generic mechanism for other platforms; RTMPS destinations other than Facebook are not covered. */}
-
+Any destination that accepts RTMP works the same way: set its full RTMP URL including the stream key as the push URL. The push URL must start with `rtmp://`; other protocols aren't accepted. Facebook's RTMPS works only through the relay address above. Test the destination before a live event.
 
 ## YouTube and Facebook at the same time
 

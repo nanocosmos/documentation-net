@@ -67,10 +67,12 @@ Traffic grows with the bitrate you send and the bitrate every viewer receives: `
 6. Open **Settings → Video** and set the output resolution and frame rate (25 or 30 fps).
 7. Click **Start Streaming**, then check the stream page in the Builder Hub or Dashboard to confirm the stream is live.
 
-OBS also lists nanoStream as a built-in service (`nanoStream Cloud / bintu`). The built-in entry uses the default ingest; for transcoding streams, use **Custom** with the server the Dashboard gives you.
+OBS also lists nanoStream as a built-in service. Set **Service** to **nanoStream Cloud / bintu** and pick a server:
 
-{/* VERIFY: exact label of the OBS built-in service entry (old docs: "Other… → nanoStream Cloud/bintu") and which server it uses. */}
+- **bintu-stream global ingest (rtmp)**, the default, for streams without transcoding.
+- **bintu-vtrans global ingest with transcoding/ABR** for streams with transcoding (Adaptive Bitrate).
 
+The list also has RTMPS variants on port 1937 and regional servers. Put your stream name in **Stream Key**. If the Dashboard shows a specific server for your stream, use **Custom** with that server instead.
 
 ## vMix and Wirecast
 
@@ -83,9 +85,6 @@ vMix and Wirecast both support custom RTMP destinations. In the encoder's stream
 | Username / password | Leave empty. nanoStream does not use RTMP logins; protect ingest with a [webhook](../ingest/security.mdx) instead. |
 
 Then apply the [recommended settings](../ingest/encoders.mdx#recommended-settings): H.264, AAC, keyframe every 2 seconds, CBR. vMix can also send SRT; see [SRT ingest](../ingest/srt.mdx).
-
-{/* VERIFY: no nanocosmos source documents vMix or Wirecast menus. Kept to generic field names on purpose. */}
-
 
 ## ffmpeg
 

@@ -57,7 +57,11 @@ export BINTU_API_KEY="<YOUR_API_KEY>"
 | Access token | `POST /user/validate` | Mint an access token from a Dashboard login. See [APIs & SDKs overview](../api/overview.mdx). |
 
 
-{/* VERIFY: GET /transcoding_profiles is taken from the public support scripts, not from a docs page. Confirm path and response before publishing. */}
+`GET /transcoding_profiles` returns an array of profiles. Use the `name` as `transcodes[].profile` when you create a stream:
+
+```json
+[{ "id": "…", "name": "vtrans-2000x25", "vtrans": { "bitrate": 2000, "codec": "h264", "fps": 25, "width": 0, "height": 0 } }]
+```
 
 
 ## List your latest streams
@@ -85,7 +89,7 @@ const streams = await res.json();
 ### Single stream
 
 
-{/* VERIFY: The docs only show POST /stream with a transcodes body. Confirm that an empty body (or a body with only top-level "tags") creates a plain passthrough stream, and that top-level "tags" is the field name. */}
+The request body is optional. An empty body `{}`, or a body with only `tags` (an array of strings), creates a single passthrough stream. Add `transcodes` only for a stream group.
 
 
 ```bash
@@ -199,7 +203,8 @@ Every stream has a `state`:
 | `created` | The stream exists but has never been live. |
 | `live` | An encoder is publishing to the stream right now. |
 | `ended` | The stream was live and is no longer receiving a signal. Publishing again to the same stream name makes it live. |
-| `locked` | Ingest was stopped through the API (`PUT /stream/{id}/stop`). New publishes are rejected until you call `PUT /stream/{id}/unlock`, which sets the stream to `ended`. A stream locked by nanocosmos can only be unlocked by nanocosmos support. |
+| `locked` | Ingest was stopped through the API (`PUT /stream/{id}/stop`). New publishes are rejected until you call `PUT /stream/{id}/unlock`, which sets the stream to `ended`. |
+| `locked by admin` | The stream was locked by nanocosmos. Only nanocosmos support can unlock it. |
 | `deleted` | The stream has been deleted. Deleted streams don't appear in the regular stream list; the Dashboard shows them only when you filter for this state. |
 
 
@@ -220,7 +225,14 @@ Tags are free-form labels for grouping, filtering and automation, for example `c
 | List all tags | `GET /tag` |
 
 
-{/* VERIFY: Request body shape for PUT /stream/{id}/tag is not shown in any source; confirm before adding a curl example. */}
+`PUT /stream/<id>/tag` replaces all tags of the stream and returns the stream object. The roles `nanoAdmin` and `nanoUser` can call it:
+
+```bash
+curl -s -X PUT "https://bintu.nanocosmos.de/stream/STREAM_ID/tag" \
+  -H "content-type: application/json" \
+  -H "X-BINTU-APIKEY: $BINTU_API_KEY" \
+  --data-raw '{ "tags": ["foo", "bar"] }'
+```
 
 
 See [Stream tags & metadata](../process/tags.mdx) for naming conventions and Dashboard filtering.

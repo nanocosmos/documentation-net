@@ -110,7 +110,10 @@ curl -X POST "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/options" \
         },
         {
           "streamId": "<BRAND_2_STREAM_ID>",
-          "background": "brand_2_1080.jpg"
+          "background": "brand_2_1080.jpg",
+          "foreground": "brand_2_logo.png",
+          "foreground_position": "x=40:y=40",
+          "foreground_size": "320:120"
         }
       ]
     }
@@ -141,13 +144,9 @@ curl "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/options?name=chroma_
 
 :::note
 
-In the setup tool overlays are all or none: an overlay only appears if every output has one. When you script a setup, give every target a `foreground` or none of them.
+Overlays are all or none. The platform applies an overlay only when every target has one. An overlay on just one target is ignored. Give every target a `foreground` (the images may differ per target) or none of them.
 
 :::
-
-
-{/* VERIFY: The tool docs say "an overlay only appears if every output has one", but the API source example sets `foreground` on target 1 only. Confirm whether the all-or-none rule is enforced by the processing pipeline or only by the tool UI, and fix the step 4 example if needed. */}
-
 
 ## 5. Tune the key while live
 
@@ -158,11 +157,16 @@ curl -X PATCH "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/filter" \
   -d '{"processName":"chroma_key","filterOptions":{"chromakey":{"similarity":0.3,"blend":0.05}}}'
 ```
 
+`filterOptions` takes one object per filter. Send only the filters you change:
+
+| Key | Fields |
+|---|---|
+| `chromakey` | `color` (key colour as `0xRRGGBB`), `similarity`, `blend` |
+| `overlay@fore1`, `overlay@fore2`, … | `x`, `y`: overlay position for brand output 1, 2, … |
+| `eq` | `brightness`, `contrast`, `saturation`, `gamma` |
+| `despill` | `type` (`0` green, `1` blue), `mix`, `expand`, `blue`, `red`, `green`, `brightness`, `alpha` (`0` or `1`) |
+
 The change applies to the running key at once, on every brand, but it is **not saved**. When the ingest restarts, the saved values come back. Save the values you settle on with step 6.
-
-
-{/* VERIFY: The source documents only similarity and blend in filterOptions.chromakey. The setup tool also changes key colour, despill, EQ and overlay position live; their filterOptions keys are not documented, so they are not listed here. */}
-
 
 ## 6. Save the setup, add or drop a brand
 

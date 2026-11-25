@@ -101,20 +101,31 @@ curl -X POST https://bintu.nanocosmos.de/stream \
   -d '{
     "tags": ["foo", "bar"],
     "processing": [
-      [
-        { "id": "replay", "duration": 30 },
-        { "id": "thumbs", "interval": 45 },
-        { "id": "rec", "duration": null },
-        { "id": "motionclip", "duration": 5, "interval": 30 }
-      ]
+      { "id": "replay", "duration": 30 },
+      { "id": "thumbs", "interval": 45 },
+      { "id": "rec", "duration": null },
+      { "id": "motionclip", "duration": 5, "interval": 30 }
     ]
   }'
 ```
 
-{/* VERIFY: create-stream body shape. The Getting Started docs nest processing in an array of arrays (presumably one inner array per group member); the Builder Hub developer mode sends a flat array, e.g. "processing": [{ "id": "rec" }], for create and for PUT /stream/{id}/processing. Confirm both forms and what the nesting means. */}
+`processing` is a flat array of objects, both here and in `PUT /stream/{id}/processing`.
 
+For a stream group, you can set processing for every member in one `POST /stream`. The top-level `processing` applies to the passthrough; each transcode takes its own `processing`:
 
-For a stream group, make one call per member (the passthrough and each transcode). There is no single group-level call.
+```bash
+curl -X POST https://bintu.nanocosmos.de/stream \
+  -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
+  -H 'content-type: application/json' \
+  -d '{
+    "processing": [{ "id": "rec", "duration": null }],
+    "transcodes": [
+      { "profile": "vtrans2-852x480x800x25", "processing": [{ "id": "rec", "duration": null }] }
+    ]
+  }'
+```
+
+After creation, change processing with one `PUT /stream/{id}/processing` per member (the passthrough and each transcode).
 
 ## Get the assets
 
@@ -146,10 +157,7 @@ You can also open, preview and download every asset in the Dashboard's **Live Pr
 - **Thumbnails and motion clips keep only the latest file** per quality.
 - **Trimming** (in and out points) works on replay (Clip & Share), not on MP4 recordings.
 - **ABR recordings** come as one file per quality. There is no single master playlist that switches between them.
-- Secure access control (playback tokens) does not apply to these assets.
-
-{/* VERIFY: "secure access control is not available for these features" is from the 2025 cloud-frontend-v3 page. Confirm it still applies to recordings/replay/thumbnails today. */}
-
+- Recording, replay and thumbnail URLs aren't protected by playback tokens. Anyone with the URL can open them, so share them only with trusted parties.
 
 ## Overlay and delay streams
 

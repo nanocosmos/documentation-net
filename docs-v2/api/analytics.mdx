@@ -42,10 +42,6 @@ Use this for services, CI jobs and dashboards. See [APIs & SDKs overview](../api
 
 Your Analytics login is your nanoStream Dashboard login (one shared user database). `POST /authenticate` returns a token that is valid for 24 hours. The lifetime is fixed: expiry fields in the request are ignored.
 
-
-{/* VERIFY: Request body field names for POST https://metrics-api.nanostream.cloud/authenticate are not shown in any source. "email"/"password" assumed from the shared bintu login; confirm in the OpenAPI spec. */}
-
-
 ```bash
 curl -X POST "https://metrics-api.nanostream.cloud/authenticate" \
   -H "content-type: application/json" \

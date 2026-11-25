@@ -178,10 +178,7 @@ Include exactly one scope field (`groupid`, `streams` or `orgawide`). Everything
 | `ip` | string or array | One IPv4 address or CIDR range (`"198.51.100.0/24"`), or an array of up to 10 addresses and ranges, mixed. |
 | `user` | string | User ID, name or alias for traceability. |
 | `tag` | string | Free-text tag, e.g. an event or table. |
-
-
-{/* VERIFY: the revocation page lists an optional `cust` field "that works the same" as the other fields, but no source documents what it does. Left out of the table. */}
-
+| `cust` | string, up to 100 characters | Optional custom text stored in the token, for your own reference. It doesn't restrict playback. |
 
 ### Response codes
 
@@ -199,7 +196,7 @@ If your organisation doesn't have secure playback, the token service answers wit
 |---|---|---|
 | Non-revocable (default) | 365 days | No |
 | Revocable (`"revocable": true`) | 24 hours | Yes |
-| Created in the Builder Hub | The **Valid for** you pick: 1 hour to 30 days | See note {/* VERIFY: whether hub playback tokens are created as revocable; revocable tokens are capped at 24 hours, yet the hub offers 7 and 30 days. */} |
+| Created in the Builder Hub | The **Valid for** you pick: 1 hour to 30 days | Yes for 1 hour and 24 hours; no for 7 and 30 days |
 
 Only the revocation demo on **Revoke playback tokens** uses 5-minute tokens, on nanocosmos's demo stream.
 
@@ -229,15 +226,14 @@ The token service signs the token. When you decode a token (for example in the D
 |---|---|
 | `aud` | Audience. `splay` for playback tokens. |
 | `iss` | Issuer: `nanocosmos`. |
+| `sub` | Your organisation ID. |
 | `jti` | Unique token ID. Use it to find the token in the Guardian view of nanoStream Analytics. |
 | `iat`, `nbf`, `exp` | Issued at, not before, expires (UNIX seconds). |
-| `streams` / group / organisation scope | What the token may play. |
+| `streams` | Array of stream names the token may play. |
+| `groupid` | Stream group ID, for a group token. |
+| `orgahash` | Your organisation's hash, for an organisation-wide token (`orgawide: true`). |
 | `forceDisconnect`, `revocable` | Session and revocation behaviour. |
-| `domain`, `ip`, `user`, `tag` | Restrictions and tracking fields, if set. |
-
-
-{/* VERIFY: claim names beyond aud/iss/jti/iat/nbf/exp/streams/forceDisconnect/sub were not observed in a decoded sample; confirm how groupid, orgawide, domain, ip and revocable appear in the payload. */}
-
+| `tag` | Your tag, if set. |
 
 You can check a token with the verify endpoint (no authentication header needed):
 

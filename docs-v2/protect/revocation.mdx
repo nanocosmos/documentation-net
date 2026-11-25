@@ -47,10 +47,7 @@ Revoking takes two steps: create the token as revocable, then revoke it when you
 
 The demo uses 5-minute tokens.
 
-
-{/* VERIFY: whether Builder Hub playback tokens are created as revocable. The hub's Create a playback token sends no "revocable" flag (bintu /v1/token with groupid, exp, tag; or the token service /api/v1/splay) and offers up to 30 days, while revocable tokens are capped at 24 hours. An earlier draft said hub tokens are always revocable. Confirm the default before stating either way. The revocation demo runs in an embedded page; its label (Revoke Token) comes from the old hub docs. */}
-
-
+Playback tokens you create under **Manage tokens** can be revoked when **Valid for** is 1 hour or 24 hours. Tokens valid for 7 or 30 days can't be revoked.
 
 </TabItem>
 
@@ -115,13 +112,9 @@ On success the service returns `204 No Content` with no body. The revocation pro
 | HTTP | Error code | Message | Cause |
 |---|---|---|---|
 | `400` | `2011` | The token is not allowed for revocation | The token wasn't created with `"revocable": true`. |
-| `400` | `2012` | The provided token doesn't belong to your organisation | The token belongs to a different organisation. |
 | `400` | `2004` | Malformed JWT | The token string is invalid or corrupted. |
-| `403` | `1001` | Provided APIKey is not valid | Wrong or invalid credential. |
-
-
-{/* VERIFY: HTTP status for error codes 2012 and 2004 is not stated in sources; assumed 400 like 2011. */}
-
+| `401` | `13` | API key is invalid | Wrong or invalid credential. |
+| `403` | `2012` | The provided token doesn't belong to your organisation | The token belongs to a different organisation. |
 
 ## What revocation does
 

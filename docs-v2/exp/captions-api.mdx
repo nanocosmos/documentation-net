@@ -95,12 +95,10 @@ Captions are a stream option group named `captions`.
 |---|---|
 | `POST /stream/{id}/options` | Turns captions on |
 | `GET /stream/{id}/options` | Reads the current setup, for example to show the active languages in your UI |
-| `PUT /stream/{id}/options` | Changes the languages of a stream that already has captions |
-| `DELETE /stream/{id}/options?group=captions` | Turns captions off |
+| `PUT /stream/{id}/options` | Changes the languages of a stream that already has captions. Send `name`, `group` and `options`. |
+| `DELETE /stream/{id}/options?group=captions-1` | Turns captions off |
 
-
-{/* VERIFY: DELETE takes `?group={group}` in the API guide; the group value is assumed to be the option name `captions`. */}
-
+`group` is the `optionGroup` from the create or read response, usually `captions-1`. It is not the option name `captions`.
 
 ### Request body
 

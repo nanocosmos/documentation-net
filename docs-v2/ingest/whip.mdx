@@ -26,7 +26,7 @@ Add these query parameters. Both are required:
 | Parameter | Value |
 |---|---|
 | `stream_name` | Your stream name, e.g. `XXXXX-YYYYY` |
-| `stream_url` | The RTMP ingest the stream is forwarded to, e.g. `rtmp://bintu-stream.nanocosmos.de/live` |
+| `stream_url` | The RTMP ingest the stream is forwarded to, e.g. `rtmp://bintu-stream.nanocosmos.de/live`. For streams with transcoding (Adaptive Bitrate) or Live Processing, use `rtmp://bintu-vtrans.nanocosmos.de/live`. |
 
 A full request looks like this:
 
@@ -37,10 +37,9 @@ Content-Type: application/sdp
 <SDP offer>
 ```
 
+The default `bintu-stream` host is passthrough only. If the Dashboard shows a specific ingest server for your stream, use that one.
+
 The endpoint does not require a bearer token. Control who can publish with an [ingest webhook](../ingest/security.mdx).
-
-{/* VERIFY: for streams with live transcoding or Live Processing, should stream_url point to rtmp://bintu-vtrans.nanocosmos.de/live (or the stream-specific vtrans host)? The WHIP doc only shows bintu-stream; the webhook doc shows bintu-vtrans for RTMP. */}
-
 
 {/* VERIFY: Content-Type header. The source says the SDP offer goes in the body but doesn't name the header; application/sdp is what the WHIP spec requires. */}
 

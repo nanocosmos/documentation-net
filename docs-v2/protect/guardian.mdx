@@ -39,7 +39,7 @@ Guardian is reactive: it removes who shouldn't be there. Playback tokens are pre
 
 :::note
 
-Use CIDR ranges (for example `/24` or `/20`) against VPNs, data centres and proxy networks. Blocking a single IP isn't enough when an attacker rotates addresses within the same network.
+Use CIDR ranges against VPNs, data centres and proxy networks. Blocking a single IP isn't enough when an attacker rotates addresses within the same network. You can set ranges from `/24` to `/30` yourself. For a wider range, such as a `/20`, contact [support](../help/support.mdx).
 
 :::
 
@@ -50,10 +50,6 @@ To block an entire network or data centre (for example all of one cloud provider
 ### Country restrictions
 
 Restricting playback to or from specific countries isn't a self-service Guardian rule. If you need territory-based restrictions (rights windows, market exclusivity, VPN handling), [contact us](https://www.nanocosmos.net/contact/) with the territories and your requirements.
-
-
-{/* VERIFY: internal sources disagree whether Guardian offers geographic restrictions. Public docs list only IP, CIDR, referrer and (via support) ASN rules. Page title in the IA says "geo restrictions"; confirm current capability before stating more. */}
-
 
 ## Use Guardian in nanoStream Analytics
 
@@ -201,13 +197,9 @@ curl -X DELETE 'https://guardian.nanostream.cloud/referer' \
 
 For IPs, send `{"ip": "203.0.113.1", "type": "deny"}` to `DELETE /ip`.
 
-### Ingest IP allow list
+### Restrict who can publish
 
-The Guardian API also has `/ingest` endpoints to maintain an allow list of IPs that may publish streams. See [Ingest security](../ingest/security.mdx).
-
-
-{/* VERIFY: /ingest (POST/PUT/DELETE/GET, "Add an Ingest IP to your organisation to restrict access for ingest") is in the Guardian OpenAPI spec 1.4.2 but not in any docs page; support references describe ingest IP restriction as a support-run webhook service. Confirm it is customer-usable before documenting further. */}
-
+Guardian rules apply to playback only. To restrict which IPs may publish, use an [ingest webhook](../ingest/security.mdx) on your own server, or send [support](../help/support.mdx) the IPs or ranges and we run the webhook for you.
 
 ## Best practices
 

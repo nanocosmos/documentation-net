@@ -119,7 +119,7 @@ Replay is switched on per stream, before you go live. Changes apply the next tim
 
 **Who can use it:** anyone with an API key of an organisation that has Live Processing on. The nanoStream REST API is also called the bintu API; hostnames and headers keep the bintu name.
 
-Add the `replay` job to the stream's processing. The list you send replaces the stream's processing; `duration` is 1 s up to the entire stream (`null`):
+Add the `replay` job to the stream's processing. Use `PUT`; the route doesn't accept `POST`. The list you send replaces the stream's processing; `duration` is 1 s up to the entire stream (`null`):
 
 ```bash
 curl -X PUT https://bintu.nanocosmos.de/stream/STREAM_ID/processing \
@@ -127,9 +127,6 @@ curl -X PUT https://bintu.nanocosmos.de/stream/STREAM_ID/processing \
   -H 'content-type: application/json' \
   -d '{ "processing": [ { "id": "replay", "duration": null } ] }'
 ```
-
-{/* VERIFY: HTTP method. This page previously said `POST /stream/{id}/processing` (from the AI Live Captions API guide); process/live-processing uses `PUT /stream/{id}/processing`. PUT is used here to match process/live-processing; confirm. */}
-
 
 **What you get:** replay for the stream from its next ingest. For a stream group, make one call per member. Setting it at stream creation and fetching replay assets is on [Live Processing](../process/live-processing.mdx).
 

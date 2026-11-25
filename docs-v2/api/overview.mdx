@@ -60,17 +60,13 @@ curl -s "https://bintu.nanocosmos.de/stream?quantity=1" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY"
 ```
 
-The organisation record also carries a **player key** (`playerKey`). It only allows stream discovery, so it is the safe choice when a public page needs to list your streams. Read it from the Dashboard or with `GET https://bintu.nanocosmos.de/organisation` and your API key.
+The organisation record also carries a **player key** (`playerKey`). It only allows stream discovery, so it is the safe choice when a public page needs to list your streams. Read it from the Dashboard (**Organisation › Overview › API Access**, rows **Api Key** and **Player Key**) or with `GET https://bintu.nanocosmos.de/organisation` and your API key.
 
 :::warning
 
-The API key never expires and grants full control of your organisation. Keep it out of browsers, mobile apps, tickets and repositories. If it leaks, contact support to rotate it. For anything that leaves your backend, use an access token.
+The API key never expires and grants full control of your organisation. Keep it out of browsers, mobile apps, tickets and repositories. If it leaks, contact support to rotate it; you can't rotate it yourself in the Dashboard. For anything that leaves your backend, use an access token.
 
 :::
-
-
-{/* VERIFY: Confirm whether customers can rotate the organisation API key themselves in the Dashboard, and the exact UI label of the API key field on the organisation overview page. */}
-
 
 ## Access tokens
 
