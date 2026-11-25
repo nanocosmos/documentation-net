@@ -29,7 +29,10 @@ A v4 config that doesn't set these keys behaves differently under v5:
 | `playback.automute` | `false` | `true` | Blocked unmuted autoplay now falls back to muted playback |
 | `playback.faststart` | `false` | `true` | Shorter time to first frame |
 | `source.startIndex` | `0` (highest quality) | `entries.length - 1` (lowest quality) | Multi-entry sources start on the lowest rendition |
-| `source.options.adaption.rule` | `"none"` | `"deviationOfMean2"` | ABR is on when more than one stream is available |
+| `source.options.adaption.rule` | `"none"` | `"deviationOfMean2"` for groups and for 3 or more entries; `"none"` for 2 entries | ABR is on for groups and for 3 or more entries |
+| `source.options.adaption.downStep` | `1` | `2` for 3 or more entries; `1` for 1 or 2 | ABR down-switches skip at least two steps |
+| `source.group.startQuality` | — | `"low"` | Groups start on the lowest rendition |
+| `source.options.switch.timeout` | — | `20` seconds (5–30) | Also applies to `updateSource()` |
 
 To keep v4 behaviour, set the old values explicitly:
 
@@ -50,13 +53,9 @@ var config = {
 
 :::note
 
-Sources describe the v5 ABR default in different ways. The v5 migration guide says the default changed to `deviationOfMean2`. In practice the default depends on the source: groups and lists of three or more entries use `deviationOfMean2`, while a list of exactly two entries uses `none` and doesn't switch automatically unless you set the rule. If you depend on a specific behaviour, set `options.adaption.rule` explicitly.
+The v5 ABR default depends on the source. Groups and lists of three or more entries use `deviationOfMean2`. A list of exactly two entries uses `none` and doesn't switch automatically unless you set the rule. If you depend on a specific behaviour, set `options.adaption.rule` explicitly.
 
 :::
-
-
-{/* VERIFY: Contradictory v5 defaults across sources. (1) adaption.rule: v5 API table default "deviationOfMean2", its description says "'none' (default)", the migration guide says "deviationOfMean2", the player skill (code check 5.0.13, Redmine #50132) says 2 entries → none, 3+ entries → deviationOfMean2 with downStep 2, group → deviationOfMean2. (2) automute: v5 API table default true, description says "(default: false)". (3) group.startQuality: table default "low", description says default index 0 ~ "high". (4) latencyControlMode and faststart: the feature pages (latency control modes, fast start) still call "classic" the default and say fast start is disabled by default — both are v4 statements. (5) switch.timeout: 20 s in the v5 config table, 10 s in the updateSource description and stream switching page. Ask the player team to confirm and fix the API page. */}
-
 
 ## New in v5
 

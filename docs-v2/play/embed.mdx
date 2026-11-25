@@ -19,7 +19,7 @@ For most sites, embedding the player directly in the page with the JavaScript AP
 
 :::tip
 
-You don't have to write the snippet from scratch. The nanoStream Dashboard shows ready-to-copy code snippets for every stream. {/* VERIFY: Builder Hub Developer mode (player code per stream) is hidden since 2026-10-29; mention it again if it returns. */}
+You don't have to write the snippet from scratch. The nanoStream Dashboard shows ready-to-copy code snippets for every stream. In the Builder Hub, **Share and embed** gives you an embed snippet too.
 
 :::
 
@@ -238,7 +238,7 @@ For a token-protected stream, the token parameter must match the source form: wi
 | Symptom | Cause and fix |
 |---|---|
 | Nothing appears, `NanoPlayer is not defined` | The script didn't load. Check the URL and that the `<script>` tag is closed. |
-| Player stays black or shows "connecting" | The stream isn't live, or the ID or name is wrong. Listen for `onStreamInfoError`. See [Events & error codes](../player/events-errors.mdx). |
+| Player stays black or shows "connecting" | The stream isn't live, or the ID or name is wrong. Watch `onError` for codes `2001` and `2002`, and `onPause` with reason `streamnotfound`. See [Events & error codes](../player/events-errors.mdx). |
 | No autoplay with sound on mobile | Browsers block autoplay with sound. Keep `automute: true` so the player starts muted. |
 | Secure stream doesn't play | Missing, expired or mis-scoped token, or the token param doesn't match the source form. See [Playback tokens](../protect/tokens.mdx). |
 | Player invisible in WordPress | Wrap `playerDiv` in a sized container. |

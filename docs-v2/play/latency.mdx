@@ -71,6 +71,8 @@ https://demo.nanocosmos.de/nanoplayer/embed/2.0.0/nanoplayer.html?group.id=<STRE
 
 ### Platform support
 
+This table applies to H5Live playback (WebSocket and HLS):
+
 | Platform | `classic` | `balancedadaptive` | `fastadaptive` |
 |---|---|---|---|
 | Desktop (Windows, macOS, Linux): Chrome, Edge, Firefox, Safari, Chromium-based | Yes | Yes | Yes |
@@ -79,9 +81,7 @@ https://demo.nanocosmos.de/nanoplayer/embed/2.0.0/nanoplayer.html?group.id=<STRE
 
 On platforms that don't support adaptive modes, the player falls back to `'classic'` automatically. You don't need browser-specific configuration.
 
-
-{/* VERIFY: platform table is from the latency-control-modes page (player 4.14–4.23); confirm it still applies to MOQ playback in player 5.x. */}
-
+With MOQ, all three modes apply on all platforms. They set how much the player buffers: `classic` the most, `fastadaptive` the least.
 
 ### Fast start
 

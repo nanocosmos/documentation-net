@@ -12,8 +12,8 @@ The nanoStream Player runs in all modern HTML5 browsers on desktop and mobile, w
 | Playback | Needs |
 |---|---|
 | MOQ (Media over QUIC) | WebTransport and WebCodecs. Chromium 110+ (Chrome, Edge, Opera, Brave, Samsung Internet), Firefox 130+ on Windows and macOS, Safari on macOS/iOS/iPadOS 26.4+ |
-| H5Live (WebSocket / MSE) | HTML5 video, WebSockets, Media Source Extensions, fMP4 with H.264 video and AAC audio |
-| H5Live low-latency HLS | Safari on iOS and iPadOS |
+| H5Live (WebSocket / MSE) | HTML5 video, WebSockets, Media Source Extensions (ManagedMediaSource on iOS 17.1+), fMP4 with H.264 video and AAC audio |
+| H5Live low-latency HLS | iOS and iPadOS before 17.1, and iOS WebViews without ManagedMediaSource |
 
 The player picks the technology automatically and falls back from MOQ to H5Live if needed.
 

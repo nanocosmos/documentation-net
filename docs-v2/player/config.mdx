@@ -40,14 +40,10 @@ All keys are read at setup. To change a `playback` or `style` option, destroy th
 | `source.group` | object | — | A stream group (stream plus ABR renditions). Recommended. See below. |
 | `source.entries` | array of entry | — | One or more streams, configured individually. See [Entry object](../player/config.mdx#entry-object). |
 | `source.startIndex` | number | `entries.length - 1` (lowest quality) | Index of the entry to start with, `0` to `entries.length - 1`. Entries only; ignored for groups. An invalid index also falls back to the lowest quality. |
-| `source.defaults.service` | string | — | `"bintu"`: fills in `h5live.server` and `h5live.rtmp.url` for every entry with the standard nanocosmos endpoints. Values you set explicitly in an entry win. |
+| `source.defaults.service` | string | — | `"bintu"`: fills in `h5live.server` and `h5live.rtmp.url` for every entry with the standard nanocosmos endpoints. Values you set explicitly in an entry win. Required for entries that give only a stream name: without it and without server URLs, setup fails with error 5007. Not needed for `source.group` or `bintu.streamid` entries, which get the servers from the REST API. |
 | `source.general.serverDomain` | string | — | Replaces the host of all H5Live server URLs, including explicit ones. Highest priority. A fully qualified domain name, for example `bintu-play-eu.nanocosmos.de`. |
 | `source.general.baseDomain` | string | — | Since 5.1.0. A root domain such as `example.com` (not a URL, not an FQDN). The player derives `play.example.com` (server), `https://api.example.com` (`group.apiurl`) and `telemetry.example.com` (`metrics.serverDomain`). Explicit lower-level values win. `nanocosmos.de` keeps the standard defaults. |
 | `source.options` | object | — | Switching and ABR options. See [source.options](../player/config.mdx#sourceoptions). |
-
-
-{/* VERIFY: The "Source defaults" page says `defaults.service` is obsolete in v5, but the v5 API reference and getting-started page still document and use it. */}
-
 
 ### source.group
 
@@ -55,12 +51,8 @@ All keys are read at setup. To change a `playback` or `style` option, destroy th
 |---|---|---|---|
 | `group.id` | string | — | Stream group ID (UUID) from the Dashboard or the REST API. The group's passthrough stream name also works. |
 | `group.apiurl` | string | `https://bintu.nanocosmos.de` | REST API URL the player uses to resolve the group. Only change it for a dedicated API host. |
-| `group.startQuality` | string | `low` | Start rendition: `high`, `medium-high`, `medium`, `medium-low`, `low`. Mapped to an index by group size (table below). Unknown values fall back to `low`. |
+| `group.startQuality` | string | `low` | Start rendition: `high`, `medium-high`, `medium`, `medium-low`, `low`. Mapped to an index by group size (table below). Unknown values fall back to `low`. `source.startIndex` is ignored for groups. |
 | `group.security.jwtoken` | string | — | Playback token (JWT) for secure playback. See [Playback tokens](../protect/tokens.mdx). |
-
-
-{/* VERIFY: The v5 API table lists `low` as the startQuality default, but its description says "if not set the general startIndex of the source will be used (default: 0 ~ 'high')". The player skill (code check of 5.0.13) confirms the group starts on the lowest rendition. Documented here as `low`. */}
-
 
 `startQuality` to start index (index `0` = highest quality):
 
@@ -97,42 +89,30 @@ Each item in `source.entries` describes one stream. Use either `h5live` or `bint
 | `bintu.streamid` | string | — | Stream ID; the player resolves the endpoints via the REST API |
 | `bintu.apiurl` | string | `https://bintu.nanocosmos.de` | REST API URL for `bintu.streamid` |
 
-
-{/* VERIFY: `h5live.security.jwtoken` and `h5live.server.webtransport` are missing from the entry table on the v5 API page, although JWT and MOQ docs use both. Ask the player team to add them. */}
-
-
 ### source.options
 
 `source.options.switch` controls how `updateSource()` and `switchStream()` switch; `source.options.adaption` controls automatic ABR.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `options.switch.method` | string | `"server"` | `"server"` or `"client"` |
+| `options.switch.method` | string | `"server"` (`"client"` in HLS mode) | `"server"` or `"client"` |
 | `options.switch.pauseOnError` | boolean | `false` | Stop playback if an error occurs during a switch |
 | `options.switch.forcePlay` | boolean | `true` | Start playback after the switch even if the player was paused |
-| `options.switch.timeout` | number | `20` | Seconds, 5–30. On expiry: error `4006` in `onUpdateSourceFail` / `onSwitchStreamFail`. |
+| `options.switch.timeout` | number | `20` | Seconds, 5–30, for setup and `updateSource()` alike. A value outside the range falls back to 20. On expiry: error `4006` in `onUpdateSourceFail` / `onSwitchStreamFail`. |
 | `options.switch.tag` | string | — | Your string, returned in all switch and update completion events |
-| `options.switch.fastStart` | boolean | `false` | Deprecated. Don't use. |
+| `options.switch.fastStart` | boolean | — | Deprecated. Don't set it. |
 | `options.adaption.rule` | string | see below | `"deviationOfMean2"` (ABR, recommended), `"deviationOfMean"` (ABR, earlier rule) or `"none"` (manual switching only) |
-| `options.adaption.downStep` | number | `1` | Minimum number of quality steps in an ABR down-switch, `1` to `entries.length - 1` |
+| `options.adaption.downStep` | number | see below | Minimum number of quality steps in an ABR down-switch, `1` to `entries.length - 1` |
 | `options.adaption.omitRenditions` | array | — | Renditions to leave out of ABR, as quality names (`"high"`, `"medium"`, …) or entry indexes (`0`, `1`, …). Manual switching still reaches them. |
-
-
-{/* VERIFY: switch.timeout default — the v5 config table says 20 s; the updateSource parameter description and the stream switching page say 10 s. Documented as 20. */}
-
 
 Default `adaption.rule` in player v5 depends on the source:
 
-| Source | Default rule |
-|---|---|
-| `source.group` | `deviationOfMean2` |
-| `source.entries` with 3 or more entries | `deviationOfMean2` |
-| `source.entries` with exactly 2 entries | `none`: the two entries don't auto-switch unless you set a rule |
-| `source.entries` with 1 entry | Nothing to switch; the rule is ignored |
-
-
-{/* VERIFY: The v5 API table shows default "deviationOfMean2" while its description says "'none' (default)"; the v5 migration guide says the default changed to deviationOfMean2. The per-count behaviour (2 entries → none, 3+ → deviationOfMean2 with downStep 2) comes from the player skill's code check of 5.0.13, not from a docs page. */}
-
+| Source | Default rule | Default `downStep` |
+|---|---|---|
+| `source.group` | `deviationOfMean2`, unless you set `none` or `deviationOfMean` | `2` with 3 or more renditions, otherwise `1` |
+| `source.entries` with 3 or more entries | `deviationOfMean2` | `2` |
+| `source.entries` with exactly 2 entries | `none`: the two entries don't auto-switch unless you set a rule | `1` |
+| `source.entries` with 1 entry | Nothing to switch; the rule is ignored | `1` |
 
 ## playback
 
@@ -162,10 +142,6 @@ Default `adaption.rule` in player v5 depends on the source:
 | `timeouts.connecting` | number | `5` | Seconds, 5–30, to establish the connection. Error `4106`. Must not exceed `timeouts.loading`. |
 | `timeouts.loading` | number | `20` | Seconds, 10–60, from `play` to playing. Error `2001`. |
 | `timeouts.buffering` | number | `20` | Seconds, 10–60, in buffering state. Error `2002`. |
-
-
-{/* VERIFY: playback.automute — the v5 API table lists default `true`, but its description still says "(default: false)". The v5 migration guide confirms true. */}
-
 
 :::tip
 
@@ -261,6 +237,8 @@ Add a `metrics` block to send player analytics to [nanoStream Analytics](../anal
 | `metrics.statsInterval` | No | Seconds between stats reports, minimum 5, default 10 |
 | `metrics.customField1` … `customField10` | No | Your own values |
 | `metrics.serverDomain` | No | Custom metrics server domain (FQDN). Since 4.31.0. |
+
+If `accountId` or `accountKey` is missing, setup fails with error 5208.
 
 
 {/* VERIFY: How customers get their metrics accountId/accountKey today (old docs: "provided by nanocosmos" / sign up; support skill: request from nanocosmos contact). The player skill states a shared nanocosmos-wide reporting key is valid for all organisations; confirm whether that may be documented publicly. */}

@@ -11,8 +11,8 @@ The nanoStream Player plays your live streams over one of several delivery techn
 | Technology | Transport | Where it's used | Rendering |
 |---|---|---|---|
 | **MOQ (Media over QUIC)** | QUIC / HTTP/3 via WebTransport, decoded with WebCodecs | Primary path on browsers that support WebTransport and WebCodecs | `<canvas>` |
-| **H5Live (WebSocket / MSE)** | fMP4 over secure WebSocket, played with Media Source Extensions | Fallback on desktop and Android browsers without MOQ | `<video>` |
-| **H5Live low-latency HLS** | HTTPS | iOS and iPadOS browsers where MOQ isn't available | `<video>` |
+| **H5Live (WebSocket / MSE)** | fMP4 over secure WebSocket, played with Media Source Extensions | Fallback on desktop and Android browsers without MOQ, and on iOS 17.1+ through ManagedMediaSource | `<video>` |
+| **H5Live low-latency HLS** | HTTPS | iOS and iPadOS before 17.1, and iOS WebViews without ManagedMediaSource | `<video>` |
 | **H5Live progressive MP4** | HTTPS | Set-top boxes, TV sets and other external players | Native |
 
 All of them deliver ultra-low latency over encrypted connections (HTTPS/TLS). For latency figures and tuning, see [Latency & latency control modes](../play/latency.mdx).
@@ -76,8 +76,8 @@ nanocosmos MOQ playback is intentionally not fully compliant with the IETF MOQT 
 
 H5Live is the nanocosmos client-server technology that the nanoStream Player has used since before MOQ. It works without plugins in every full-featured HTML5 browser and operates in several modes:
 
-- **fMP4 over WebSocket with Media Source Extensions (MSE)**: Chrome, Edge, Firefox and other desktop and Android browsers
-- **Low-latency HLS**: Safari and other browsers on iOS and iPadOS
+- **fMP4 over WebSocket with Media Source Extensions (MSE)**: Chrome, Edge, Firefox and other desktop and Android browsers, and iOS 17.1+ with ManagedMediaSource
+- **Low-latency HLS**: iOS and iPadOS before 17.1, and iOS WebViews without ManagedMediaSource
 - **Progressive MP4**: set-top boxes and TV sets
 
 You don't choose the mode. The player selects it.
@@ -95,7 +95,7 @@ Every time you call `player.setup(config)`, the player runs through these steps:
 1. If `enableMediaOverQuic` is `true` and the browser supports WebTransport and WebCodecs, the player probes the QUIC connection (if `enableQuicConnectionProbe` is on).
 2. If the probe succeeds, playback runs over MOQ.
 3. If MOQ isn't supported, is disabled, or the probe fails (for example because a firewall blocks QUIC), the player falls back to H5Live over WebSocket/MSE.
-4. On iOS and iPadOS without MOQ support, the player uses H5Live low-latency HLS.
+4. On iOS and iPadOS without MOQ support, the player uses H5Live over WebSocket with ManagedMediaSource (iOS 17.1+). Only where ManagedMediaSource isn't usable, on older iOS and in some WebViews, it uses H5Live low-latency HLS.
 
 Your viewers always get the stream. Only the transport changes.
 
@@ -113,17 +113,13 @@ This is the browser and device matrix for the nanoStream Player 5.x. MOQ needs t
 |---|---|---|---|
 | Windows, macOS, Linux | Chrome, Edge and other Chromium-based browsers (Opera, Brave …) | Chromium 60+ | Chromium 110+ |
 | Windows, macOS | Firefox | 55+ | 130+ |
-| Linux | Firefox | 55+ | Not supported, uses H5Live |
+| Linux | Firefox | 55+ | Not tested. Used if the browser offers WebTransport and WebCodecs, otherwise H5Live. |
 | macOS | Safari | 11+ | macOS 26.4+ |
 | Android | Chrome, Samsung Internet and other Chromium-based browsers | Chromium 60+ | Chromium 110+ |
-| Android | Firefox | 55+ | Not supported, uses H5Live {/* VERIFY: MOQ support list names Firefox 130+ "on Windows and macOS" only; Android/Linux Firefox assumed to fall back */} |
-| iOS, iPadOS | Safari, Chrome, Firefox and other iOS browsers, WebViews | iOS 11+ (H5Live low-latency HLS) | iOS / iPadOS 26.4+ |
+| Android | Firefox | 55+ | Not tested. Used if the browser offers WebTransport and WebCodecs, otherwise H5Live. |
+| iOS, iPadOS | Safari, Chrome, Firefox and other iOS browsers, WebViews | iOS 17.1+: H5Live with ManagedMediaSource. Older iOS and WebViews without ManagedMediaSource: H5Live low-latency HLS. | iOS / iPadOS 26.4+ |
 | Windows | Legacy Microsoft Edge (EdgeHTML) | 15+ | Not supported |
 | Windows | Internet Explorer 11 | Not supported in 5.x (supported up to player 4.x) | Not supported |
-
-
-{/* VERIFY: matrix combines the v5 migration guide (base versions), the MOQ feature page (MOQ versions) and the older supported-browsers page (iOS uses H5Live HLS). Confirm whether iOS < 26.4 still uses H5Live low-latency HLS in player 5.x or MSE/ManagedMediaSource on newer iOS. */}
-
 
 Browser support evolves. If a browser isn't listed, the player's `setup()` call rejects with an error that explains which technology is missing, so you can show your own message:
 

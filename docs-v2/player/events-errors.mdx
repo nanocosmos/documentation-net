@@ -127,7 +127,7 @@ Switch and update events carry `data.source`, `data.entry`, `data.rule`, `data.o
 | `state.error` | ms since load start when the error occurred |
 
 
-{/* VERIFY: The player skill and support playbook recommend handling an `onStreamInfoError` event ("stream not found / offline"), but it is not documented on the v5 API page. Confirm whether it exists before documenting it. */}
+There is no separate event for an offline or unknown stream. It arrives in `onError`: `2001` (stream not found), `2002` (media not available) or `2003` (not enough data), or a network error in the 4000 range. `onPause` then fires with reason `streamnotfound` for the loading timeout.
 
 
 ## Player states
@@ -274,7 +274,7 @@ See [Playback tokens](../protect/tokens.mdx).
 | Code | Message | What to do |
 |---|---|---|
 | 5001 | An exception was thrown during setup | Usually an `undefined` error in your own code inside the setup promise or an event handler |
-| 5002 | This browser does not fully support HTML5 and H5Live | Unsupported browser. See [Supported browsers & devices](../player/browsers.mdx). |
+| 5002 | This browser does not fully support HTML5 and H5Live | The browser lacks a required playback technology. The message text lists older browser versions; ignore them. See [Supported browsers & devices](../player/browsers.mdx). |
 | 5003 | A forced tech is not supported by your browser | Remove the forced playback technology |
 | 5004 | The players source configuration is malformed or missing | Check `source`, `group.id` or `rtmp.streamname` |
 | 5005 | The rtmp configuration is missing or incomplete | Add the RTMP URL and stream name, or use `defaults.service` |
@@ -287,10 +287,6 @@ See [Playback tokens](../protect/tokens.mdx).
 | 5102 | No bintu stream id passed | Add `bintu.streamid` or `group.id` |
 | 5103 | Bintu service rejected | Check the ID and the API URL |
 | 5201–5208 | Metrics configuration errors | Fix the `metrics` block (missing object, wrong type, empty, credentials missing, `customField` index outside 1–10, invalid property) |
-
-
-{/* VERIFY: The 5002 message on the v5 API page still lists v4-era browsers (Chrome >=54, Firefox >=48, IE 11), which contradicts the v5 migration guide (IE no longer supported; Chromium 60+, Firefox 55+, Safari 11+). */}
-
 
 ## Handle errors and retry
 
@@ -342,7 +338,7 @@ config.events = {
 ```
 
 
-{/* VERIFY: The official example treats all of 4001–4999 as "do not replay", while the support playbook recommends replaying 4001/4002/4003/4006 and 45xx with a longer backoff after internal reconnect has given up. Documented here per the official example. */}
+The example treats all of 4001–4999 as "don't replay" to stay simple. Some of these codes only arrive after the player's own reconnect attempts have given up: `4001`, `4002`, `4003`, `4005`, `4006`, `4101`–`4115`, `4201`, `4500` and `4503`. You can replay those after a longer backoff. Don't replay `4400`, `4401` or `4900`–`4904`: they are security errors, so get a new token first.
 
 
 ## Next steps

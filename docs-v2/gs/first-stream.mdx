@@ -155,8 +155,10 @@ Use the JavaScript player when you want to handle events, change streams or buil
         latencyControlMode: 'balancedadaptive'
       },
       events: {
-        onStreamInfoError: function () { console.warn('Stream not found or not live yet'); },
-        onError: function (e) { console.error(e.data.message || e.data.code); }
+        onError: function (e) {
+          if (e.data.code === 2001 || e.data.code === 2002) console.warn('Stream not found or not live yet');
+          else console.error(e.data.message || e.data.code);
+        }
       }
     };
 
@@ -194,11 +196,11 @@ Open your page in a few browsers or devices and let it play for a few minutes. T
 2. Filter by your stream, and look at concurrent viewers, latency, startup time and buffering.
 3. Home in the Builder Hub also shows four key numbers: traffic this month, peak viewers, playback start success and latency.
 
-Viewer numbers arrive a few minutes after they happen, so the last minutes fill in shortly. See the [Analytics dashboard tour](../analytics/dashboard.mdx) and [Metrics explained](../analytics/metrics.mdx).
+Viewer numbers arrive a few minutes after they happen, so the last minutes fill in shortly.
 
+The snippet above sends no player metrics. Startup time, buffering ratio, playtime and playback start success only appear when the player config has a `metrics` block with `accountId` and `accountKey`. You get these values from nanocosmos support or sales; the Dashboard doesn't show them. See [Player configuration › metrics](../player/config.mdx#metrics). Ingest monitoring works without it.
 
-{/* VERIFY: the nanostream skill notes that client-side metrics (startup time, buffering ratio, playtime) are only reported when the player config carries a `metrics` block; the public player docs don't show one. Confirm which metrics a plain snippet like the one above reports, and document the `metrics` config on player/config if needed. */}
-
+See the [Analytics dashboard tour](../analytics/dashboard.mdx) and [Metrics explained](../analytics/metrics.mdx).
 
 ## What can go wrong
 

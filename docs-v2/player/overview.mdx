@@ -14,8 +14,8 @@ The player chooses the playback technology automatically. You don't need to conf
 | Technology | Used on |
 |---|---|
 | MOQ (Media over QUIC) | Browsers with WebTransport and WebCodecs support. The primary technology. |
-| H5Live over WebSocket / Media Source Extensions | All other desktop and Android browsers. The fallback. |
-| H5Live low-latency HLS | Safari on iOS, and Safari on macOS if you enable `playback.allowSafariHlsFallback` |
+| H5Live over WebSocket / Media Source Extensions | All other desktop and Android browsers, and iOS 17.1+ through ManagedMediaSource. The fallback. |
+| H5Live low-latency HLS | iOS before 17.1 and iOS WebViews without ManagedMediaSource, and Safari on macOS if you enable `playback.allowSafariHlsFallback` |
 
 If MOQ isn't available or its connection probe fails, the player falls back to H5Live by itself. See [Playback technologies](../play/technologies.mdx) for the full matrix.
 
@@ -100,11 +100,7 @@ You don't need `source.options` for a group: the player applies ABR automaticall
 
 ### Option 2: stream name
 
-Play one stream by name. `defaults.service: "bintu"` fills in all server URLs for you.
-
-
-{/* VERIFY: The "Source defaults" docs page says `defaults.service` is "obsolete in nanoStream H5Live Player Version 5 and higher", while the v5 getting-started page, the v5 API reference and the player skill all use it. Confirm whether v5 fills in bintu defaults without it, and whether the docs should keep or drop it. */}
-
+Play one stream by name. `defaults.service: "bintu"` fills in all server URLs for you. You need it here: without it, a stream name without server URLs fails setup with error 5007.
 
 ```js
 var config = {
