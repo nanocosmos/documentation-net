@@ -10,10 +10,28 @@ const lightCodeTheme = require('prism-react-renderer').themes.oneDark;
 const darkCodeTheme = require('prism-react-renderer').themes.oneDark;
 
 // Old docs URLs -> new pages (generated from docs-v2/help/docs-changes, the "old URL -> new page" table)
-const redirectsV2 = require('./src/data/redirects-v2.json');
+const redirectsMap = require('./src/data/redirects-v2.json');
+// Old heading ids -> new heading ids per page, so old deep links (#media-errors) still find their section
+const anchorAliasesMap = require('./src/data/anchor-aliases-v2.json');
+
+// SEO alternative B (see SEO-URLS.md): each new page that replaces an old one keeps that old URL as its
+// own address (frontmatter `slug:`, written by scripts/seo/apply-old-slugs.js from this file).
+// The redirect map and the anchor aliases are written against the new paths (/docs/ingest/srt), so
+// they are translated here: redirects point to the page's real URL, an old URL that is now the page
+// itself is dropped, and the new path redirects to the old URL (review links, hand-written links).
+const oldUrlSlugs = require('./src/data/old-url-slugs.json');
+const pageUrl = Object.fromEntries(Object.entries(oldUrlSlugs).map(([id, url]) => ['/docs/' + id, url]));
+const realUrl = (p) => pageUrl[p] || p;
+const redirectsV2 = redirectsMap
+  .map((r) => ({
+    to: realUrl(r.to),
+    from: [...new Set([...[].concat(r.from), ...(pageUrl[r.to] ? [r.to] : [])])].filter((f) => f !== realUrl(r.to)),
+  }))
+  .filter((r) => r.from.length);
+const anchorAliases = Object.fromEntries(Object.entries(anchorAliasesMap).map(([p, a]) => [realUrl(p), a]));
 
 // Only the production build (main) may be indexed by search engines and AI assistants.
-// Every other branch is built with DOCS_REVIEW=1 (see .gitlab-ci.yml) and gets noindex.
+// Every other branch is built with DOCS_REVIEW=1 (see .gitlab-ci.yml) and gets noindex. See SEO-URLS.md.
 const isReviewBuild = process.env.DOCS_REVIEW === '1';
 
 console.log('targetUrl: ' + targetUrl);
@@ -47,7 +65,11 @@ const config = {
   // DOCS_REVIEW=1 builds show the VERIFY open questions (see src/plugins/remark-verify.js)
   customFields: {
     docsReview: isReviewBuild,
+    anchorAliases,
   },
+
+  // Resolves old heading ids in deep links (src/clientModules/anchor-aliases.js)
+  clientModules: [require.resolve('./src/clientModules/anchor-aliases.js')],
 
   i18n: {
     defaultLocale: 'en',
@@ -168,7 +190,7 @@ const config = {
           {
             title: 'Docs',
             items: [
-              {label: 'Get started', to: '/docs/gs/welcome'},
+              {label: 'Get started', to: realUrl('/docs/gs/welcome')},
               {label: 'Video Hub', to: '/videos'},
               {label: 'Release notes', to: '/docs/help/releases'},
               {label: 'Legacy docs', to: '/legacy/cloud/cloud_overview'},
@@ -187,7 +209,7 @@ const config = {
             title: 'Contact',
             items: [
               {label: 'Get Free Streaming Advice', href: 'https://www.nanocosmos.net/contact/'},
-              {label: 'Support', to: '/docs/help/support'},
+              {label: 'Support', to: realUrl('/docs/help/support')},
               {label: 'nanocosmos.net', href: 'https://www.nanocosmos.net'},
             ],
           },
@@ -229,6 +251,8 @@ const config = {
     [require.resolve('./src/plugins/llms-txt'), {path: 'docs-v2', sidebarPath: 'sidebars-v2.js', routeBasePath: 'docs'}],
     // robots.txt: open on production, closed on review builds
     [require.resolve('./src/plugins/robots-txt'), {review: isReviewBuild}],
+    // /docs-review/redirect-check: checks every old URL on the host it is served from (SEO-URLS.md)
+    [require.resolve('./src/plugins/redirect-check'), {redirects: redirectsV2, anchorAliases}],
   ],
 };
 

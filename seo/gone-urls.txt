@@ -1,0 +1,15 @@
+# Old URLs that intentionally have no successor: unused Docusaurus template pages.
+# They answer 404 (GitHub Pages) or 410 Gone (nginx, branch feature/docs-v2a-seo-301-redirects).
+/blog
+/blog/archive
+/blog/authors
+/blog/first-blog-post
+/blog/long-blog-post
+/blog/mdx-blog-post
+/blog/tags
+/blog/tags/docusaurus
+/blog/tags/facebook
+/blog/tags/hello
+/blog/tags/hola
+/blog/welcome
+/empty-markdown-page

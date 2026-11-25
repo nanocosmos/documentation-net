@@ -24,7 +24,7 @@ COPY --from=build /app/build /usr/share/nginx/html
 RUN rm /etc/nginx/conf.d/default.conf
 COPY dockerfile-setup/nginx.conf /etc/nginx/conf.d
 # Review images (DOCS_REVIEW=1, every branch except main) send X-Robots-Tag: noindex on every response,
-# including llms.txt, sitemap and images. Production images send nothing.
+# including llms.txt, sitemap and images. Production images send nothing. See SEO-URLS.md.
 ARG DOCS_REVIEW=0
 RUN mkdir -p /etc/nginx/docs && \
     if [ "$DOCS_REVIEW" = "1" ]; then \

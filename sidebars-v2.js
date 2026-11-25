@@ -1,7 +1,7 @@
 // Sidebars for the docs (docs-v2/). One sidebar per top-level navbar section.
 // @ts-check
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
-module.exports = {
+const sidebars = {
   "start": [
     {
       "type": "category",
@@ -302,3 +302,20 @@ module.exports = {
     }
   ]
 };
+
+// SEO alternative B (SEO-URLS.md): pages that took over an old URL are served there. Hand-written
+// hrefs above use the new paths (/docs/process/abr?way=builder-hub); point them at the real URL so
+// the sidebar never links through a redirect.
+const oldUrlSlugs = require('./src/data/old-url-slugs.json');
+function useRealUrls(item) {
+  if (Array.isArray(item)) return item.map(useRealUrls);
+  if (!item || typeof item !== 'object') return item;
+  const out = {...item};
+  if (typeof out.href === 'string') {
+    const m = out.href.match(/^\/docs\/([^?#]+)(.*)$/);
+    if (m && oldUrlSlugs[m[1]]) out.href = oldUrlSlugs[m[1]] + m[2];
+  }
+  if (out.items) out.items = useRealUrls(out.items);
+  return out;
+}
+module.exports = Object.fromEntries(Object.entries(sidebars).map(([k, v]) => [k, useRealUrls(v)]));
