@@ -30,7 +30,7 @@ Base URL: `https://bintu.nanocosmos.de`. Authenticate with your API key in the `
 | Create stream | ✓ | ✓ | ✗ |
 | Create, read, change, delete caption options | ✓ | ✓ | ✗ |
 
-AI Live Captions must be enabled for your organisation. If it isn't, the caption option calls return `403` with `LiveCaptioningNotEnabled`. See [Availability and billing](../exp/captions.mdx).
+Since November 2026, AI Live Captions is enabled for all organisations. If a caption option call returns `403` with `LiveCaptioningNotEnabled`, AI Live Captions isn't available for your organisation: [contact support](../help/support.mdx). See [Availability and billing](../exp/captions.mdx#availability-and-billing).
 
 ## 1. Sign in
 
@@ -283,7 +283,7 @@ To play the replay with captions, use the [Live replay](../exp/replay.mdx) playe
 |---|---|---|
 | `400` | Invalid language setup, e.g. the source language in `targetLanguages` | Fix the request body |
 | `401` | Missing or invalid API key or token | Check the `X-BINTU-APIKEY` header |
-| `403 LiveCaptioningNotEnabled` | AI Live Captions is not enabled for the organisation | [Contact us](https://www.nanocosmos.net/contact/) |
+| `403 LiveCaptioningNotEnabled` | AI Live Captions isn't available for the organisation | [Contact support](../help/support.mdx) |
 | `403` | Your role is nanoReadOnly | Use a nanoAdmin or nanoUser account |
 | `404` on a transcript URL | Files not ready, or wrong name or language pair | Wait a minute, then check the URL parts |
 | `NanoMessenger is not defined` | The library isn't loaded yet | Create the client inside `DOMContentLoaded` |

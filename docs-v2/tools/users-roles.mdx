@@ -45,10 +45,6 @@ The Builder Hub shows the same roles as **Admin**, **User** and **Read-only**. G
 
 Watching a stream needs no role. On an organisation with secure playback, every viewer, logged in or not, needs a valid playback token. See [Playback tokens](../protect/tokens.mdx).
 
-
-{/* VERIFY: "Create playback tokens" for nanoUser. The RBAC page (cloud/user_roles) says nanoUser ✓, but the Builder Hub docs say nanoUser "can't create playback tokens with the Cloud Token Service", and cloud_getting_started says the token "can only be created in the dashboard or API by an nanoAdmin". Confirm with the bintu/token-service team. */}
-
-
 :::note
 
 Users who existed before roles were introduced (bintu API v1.23.0.0, Q3 2024) kept their permissions as `nanoAdmin`. Review them and lower roles where you can.

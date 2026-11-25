@@ -205,11 +205,7 @@ Only the revocation demo on **Revoke playback tokens** uses 5-minute tokens, on 
 
 Always set `exp` yourself. Don't rely on the default lifetime.
 
-
-{/* VERIFY: default lifetime when exp is omitted is contradictory. Old Dashboard v2/v3 pages and the Token Best Practices page say 2 weeks (non-revocable); the Token Revocation page table says 24 hours for both types. Revocable default = 24 h is consistent. */}
-
-
-Recommended lifetimes: 5–30 minutes for high-security use cases, at most 24 hours. Longer-lived organisation-wide tokens are fine for development, not for production.
+We recommend a lifetime of **24 hours or less** in general, and 5–30 minutes for high-security use cases. Longer non-revocable tokens can be acceptable for test pages and environments with lower security requirements. The 24-hour maximum for revocable tokens may change in the future.
 
 ### What happens when a token expires
 

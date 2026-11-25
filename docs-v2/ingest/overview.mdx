@@ -16,7 +16,7 @@ Ingest is how your live video gets into nanoStream. You send one stream from an 
 | **WebRTC / WHIP** | Your encoder or camera speaks WHIP, or you build your own WebRTC sender. | H.264 / Opus | WHIP-capable encoders, e.g. Osprey Talon |
 | **Browser (nanoStream Webcaster)** | You want to go live from a browser with no software to install. | H.264 / Opus | Builder Hub, nanoStream Dashboard, your own web app |
 
-Whatever you send, viewers watch with the nanoStream Player over MOQ (Media over QUIC) or H5Live. SRT and WHIP are ingest-only protocols.
+Whatever you send, viewers watch with the nanoStream Player over MOQ (Media over QUIC) or H5Live. SRT and WHIP are ingest-only protocols. SRT ingest is always enabled for every organisation; no activation is needed.
 
 :::note
 
@@ -24,7 +24,7 @@ H.265/HEVC ingest is not part of the standard setup. Send H.264. If you need H.2
 
 :::
 
-{/* VERIFY: live_encoding lists "H.265, SRT, RTSP: On Request"; the support reference says "H.265/HEVC is not supported". Wrote "not standard, ask us". Also SRT is listed "on request" there but is fully documented elsewhere — treated SRT as standard. */}
+{/* VERIFY: live_encoding lists "H.265, RTSP: On Request"; the support reference says "H.265/HEVC is not supported". Wrote "not standard, ask us". */}
 
 
 ## Ingest endpoints
