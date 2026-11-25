@@ -17,11 +17,7 @@ The nanoStream Player runs in all modern HTML5 browsers on desktop and mobile, w
 
 The player picks the technology automatically and falls back from MOQ to H5Live if needed.
 
-Player v5 minimum versions (from the v5 migration guide): Chromium 60+, Firefox 55+, Safari 11+, Edge (legacy) 15+. Internet Explorer is no longer supported; IE 11 only works with the legacy v4 player.
-
-
-{/* VERIFY: The "Supported Browsers" docs page and the 5002 error message still list v4-era minimums (Safari 10+, Chrome 54+, Firefox 48+, IE 11 on Windows 8.1 with Flash fallback on Windows 7). The v5 migration guide lists Chromium 60+, Firefox 55+, Safari 11+, Edge 15+, no IE. Documented here per the v5 guide; play/technologies should use the same numbers. */}
-
+Minimum browser versions for nanoStream Player 5: Chromium 60+ (Chrome, Opera, Samsung Internet and others), Firefox 55+, Safari 11+, Microsoft Edge 15+. Internet Explorer is not supported.
 
 If a browser lacks a required technology, `setup()` rejects with error `5002`. Handle it and show a message:
 

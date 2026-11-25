@@ -119,7 +119,7 @@ This is the browser and device matrix for the nanoStream Player 5.x. MOQ needs t
 | Android | Firefox | 55+ | Not tested. Used if the browser offers WebTransport and WebCodecs, otherwise H5Live. |
 | iOS, iPadOS | Safari, Chrome, Firefox and other iOS browsers, WebViews | iOS 17.1+: H5Live with ManagedMediaSource. Older iOS and WebViews without ManagedMediaSource: H5Live low-latency HLS. | iOS / iPadOS 26.4+ |
 | Windows | Legacy Microsoft Edge (EdgeHTML) | 15+ | Not supported |
-| Windows | Internet Explorer 11 | Not supported in 5.x (supported up to player 4.x) | Not supported |
+| Windows | Internet Explorer | Not supported | Not supported |
 
 Browser support evolves. If a browser isn't listed, the player's `setup()` call rejects with an error that explains which technology is missing, so you can show your own message:
 

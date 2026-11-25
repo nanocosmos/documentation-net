@@ -225,11 +225,7 @@ To build captions into your own player, see [Show captions in your own player](.
 
 ### Secure and non-secure streams
 
-
-{/* VERIFY: the Dashboard captions page says "Live captions are only available for secure playback", and the support reference says secure playback must be enabled for the organisation. The newer Live Captions overview and the "Retrieve captions" page document non-secure streams (iframe without tokens, `null` token for the Messenger). This page follows the newer pages. Confirm with product. */}
-
-
-AI Live Captions work with secure and non-secure streams. For a secure stream, the caption channel needs a valid playback token, just like the video. For a non-secure stream, leave the tokens out.
+AI Live Captions work on non-secure streams too: you don't need secure playback and you don't need a token. Leave `caption.token` and `group.security.jwtoken` out (or pass `null` as the token to the Messenger library). For a secure stream, pass a valid playback token for the captions, the same one you use for the video.
 
 ## Availability and billing
 

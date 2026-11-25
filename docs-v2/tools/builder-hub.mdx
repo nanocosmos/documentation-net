@@ -136,6 +136,17 @@ Every demo page has **Learn how it works**, which sums up what to look for. As a
 
 Click your organisation's name (or **Guest**) in the header. The account menu says which account type you're on and offers **Change industry**, **Contact support**, packages, and **Sign out** (**Leave guest mode** as a guest). Signed in, the account page shows your login and role, your organisation and its hash, this month's traffic and viewers, your features, and the users of your organisation. To invite users or change roles, use the [nanoStream Dashboard](../tools/users-roles.mdx).
 
+## Developer mode
+
+Everything the hub does goes through the same public APIs you can use from your own application. **Developer mode** shows those calls behind a tool or demo page, in order, so you can build the same thing yourself.
+
+1. Open any tool or demo page (Developer mode isn't on Home or the entry page).
+2. Switch on **Developer mode** at the top right of the page. The developer panel opens above the page and stays on as you move between pages, until you switch it off.
+
+For each call the panel shows its name and route (for example *Create the stream*, **POST** bintu.nanocosmos.de/stream), the roles allowed to make it (**nanoAdmin**, **nanoUser**, **nanoReadOnly**), the full request ready to copy, and an example response. Pick **TypeScript**, **cURL**, **JavaScript**, **Python**, **Go** or **PHP** at the top of the panel; every call on the page switches together. Pages that play a stream end with the player code for your web page.
+
+The code is filled in with your selected stream but never with your credentials: keys and tokens come from environment variables such as `BINTU_API_KEY` and `NANO_API_TOKEN`. Keep API keys and playback tokens on your server, never in a web page.
+
 ## Secure playback in the hub
 
 If your organisation has secure playback switched on, the players in the hub (Home preview, Live wall, branded outputs) create the playback token for you. While that happens the player shows *Starting secure playback…*. If no token can be created, sign out and sign in again with an admin login of your organisation.
