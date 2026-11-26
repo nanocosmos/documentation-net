@@ -35,7 +35,7 @@ Alerts currently cover the first mile: from your encoder, through your internet 
 
 ## How detection works
 
-- Every minute, the system analyses the last 5 minutes of ingest logs: four RTMP stat events per minute, 20 in total.
+- Every minute, the system analyses the last 5 minutes of ingest logs: four RTMP stat events per minute, 20 in total. These events contain the stream time ratio and the max frame delay.
 - Detection runs about 3–4 minutes behind real time. Allow up to 9 minutes from a problem to its alert.
 - Each alert has a category and a unique code.
 
@@ -58,12 +58,28 @@ Alerts currently cover the first mile: from your encoder, through your internet 
 
 ### Performance: 23000–23999
 
-Raised from the [stream time ratio](../analytics/metrics.mdx#ingest-health) (STR). Each STR value is checked on its own, with no averaging. A value counts as deviating when it is outside 0.93–1.07, and as critical when it is outside 0.86–1.14. An STR that is too high triggers too. The check starts once the stream has run for 5 minutes.
+Raised from two [ingest health](../analytics/metrics.mdx#ingest-health) metrics: the stream time ratio (STR) and the max frame delay (MFD).
+
+#### Stream time ratio
+
+Each STR value is checked on its own, with no averaging. A value counts as deviating when it is outside 0.93–1.07, and as critical when it is outside 0.86–1.14. An STR that is too high triggers too. The check starts once the stream has run for 5 minutes.
 
 | Code | Type | Condition | Meaning | What to do |
 |---|---|---|---|---|
 | 23001 | Suboptimal performance | At least 5 STR values outside 0.93–1.07, none of them outside 0.86–1.14 | Ingest isn't optimal; apps that rely on ultra-low latency may be affected | Restart the stream, then run a bandwidth speed test |
 | 23002 | Poor performance | At least 5 STR values outside 0.93–1.07, at least one of them outside 0.86–1.14 | Ingest is malfunctioning | Restart the stream, then run a bandwidth speed test |
+
+#### Max frame delay
+
+The MFD is the highest frame buffering delay at the ingest server, measured separately for the audio and the video track. A delay that stays high increases the latency for all viewers. Frequent short stalls interrupt playback, also when the typical delay is acceptable.
+
+The three codes show different effects, not severity levels. A stream gets only one of them at a time. If more than one condition applies, the alert with the widest effect on viewers wins.
+
+| Code | Type | Meaning | What to do |
+|---|---|---|---|
+| 23011 | Persistently elevated frame delay (ultra-low latency) | The frame delay is moderately high. Regular playback isn't affected, but apps that rely on ultra-low latency may be. | Nothing, unless you rely on ultra-low latency playback. Then reduce the encoder's output buffer and make sure the upload bandwidth is well above the configured bitrate. |
+| 23012 | Persistently high frame delay | The typical frame delay of the ingest is high. End-to-end latency increases for all viewers, in every playback mode. | Check the encoder for a too large output buffer or a too long keyframe interval, and check the upload bandwidth. Then restart the stream. |
+| 23013 | Recurring ingest stalls | The ingest stalls often but briefly. Viewers may see short interruptions, while the typical frame delay stays acceptable. The cause is usually the network, not the encoder. | Check the network between encoder and ingest server for packet loss, bandwidth drops or an unstable upload. A restart only helps if the encoder causes the stalls. |
 
 ### Infrastructure: 24000–24999
 
