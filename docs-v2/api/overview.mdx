@@ -10,10 +10,10 @@ The nanocosmos platform exposes everything you can do in the nanoStream Dashboar
 
 | API / SDK | What you do with it | Base URL | Reference |
 |---|---|---|---|
-| nanoStream REST API | Create and manage streams, tags, transcoding, organisation settings, webhooks | `https://bintu.nanocosmos.de` | [nanoStream REST API](../api/rest.mdx) |
+| nanoStream REST API | Create and manage streams, tags, transcoding, organisation settings, webhooks | `https://bintu.nanocosmos.de` | [nanoStream REST API](../api/rest.mdx), [full reference](https://api.nanostream.cloud/docs/bintu/) |
 | nanoStream Real-Time API | Start and stop On-Demand Recording, switch Multi-Camera angles while a stream is live | `https://real-time-api.nanostream.cloud` | [nanoStream Real-Time API](../api/realtime.mdx) |
 | Analytics API (v2) | Read viewer, playback, ingest, usage and alert metrics | `https://metrics-api.nanostream.cloud` | [Analytics API](../api/analytics.mdx) |
-| Cloud Token Service | Mint expiring access tokens from your API key | `https://token.nanostream.cloud` | [Access tokens](../api/overview.mdx#access-tokens) below |
+| Cloud Token Service | Mint expiring access tokens from your API key | `https://token.nanostream.cloud` | [Access tokens](../api/overview.mdx#access-tokens) below, [full reference](https://api.nanostream.cloud/docs/token/) |
 | nanoStream Player | Play streams in the browser (JavaScript) | `https://demo.nanocosmos.de/nanoplayer/api/release/nanoplayer.5.min.js` | [nanoStream Player](../player/overview.mdx) |
 | nanoStream Webcaster | Broadcast from the browser | — | [nanoStream Webcaster](../webcaster/overview.mdx) |
 | AI Live Captions API | Control live captions and translations | — | [AI Live Captions API](../exp/captions-api.mdx) |
@@ -159,11 +159,10 @@ There is still no need to poll tightly: use [webhooks](../api/webhooks.mdx) to l
 |---|---|
 | Analytics API v2 | https://api.nanostream.cloud/docs/analytics/v2/ (OpenAPI: https://api.nanostream.cloud/docs/analytics/v2/openapi_v2.json) |
 | nanoStream Real-Time API | https://real-time-api.nanostream.cloud/docs |
-| nanoStream REST API | See [nanoStream REST API](../api/rest.mdx) |
+| nanoStream REST API (bintu) | https://api.nanostream.cloud/docs/bintu/ (OpenAPI: https://api.nanostream.cloud/docs/bintu/openapi.json); guide: [nanoStream REST API](../api/rest.mdx) |
+| Cloud Token Service | https://api.nanostream.cloud/docs/token/ (OpenAPI: https://api.nanostream.cloud/docs/token/openapi.json) |
 | Player API | [Player configuration reference](../player/config.mdx), [Events & error codes](../player/events-errors.mdx) |
 
-
-{/* VERIFY: The complete bintu REST API reference and the Cloud Token Service reference are currently only hosted on an internal docs host. A public URL for both is needed before they can be linked here. */}
 
 
 ## Common errors
