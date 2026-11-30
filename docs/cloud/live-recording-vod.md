@@ -13,8 +13,8 @@ You're looking at a deprecated feature. Please use the new [live processing reco
 :::
 
 
-:::info Live Recording and VOD will require a business upgrade
-Please reach out to our dedicated sales team via the [contact form](https://www.nanocosmos.de/contact) or by sending an email to sales(at)nanocosmos.de
+:::info Included in every package
+Live Recording and VOD are part of Live Processing, which every account has, including free accounts. Processing is billed like all other traffic: it can create additional traffic, charged at the same rate.
 :::
 
 ## Overview

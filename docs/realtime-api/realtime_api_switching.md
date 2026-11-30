@@ -95,8 +95,8 @@ _Cut to wheel: the player follows, and the status line shows the sequence number
 
 The examples below call `https://real-time-api.nanostream.cloud`.
 
-:::info Business feature
-Multi-Camera Switching requires a business upgrade. Contact our sales team through the [contact form](https://www.nanocosmos.de/contact) or by email to sales(at)nanocosmos.de.
+:::info Included for everyone
+Multi-Camera Switching is available on every account during a promotional period. This may change in the future.
 :::
 
 ## Step 1: Set up a stream group

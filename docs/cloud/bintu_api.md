@@ -89,8 +89,8 @@ The Bintu REST API provides programmatic access to stream management.
 
 |  | URL |
 |--|--|
-| API Entry point | [https://bintu.nanostream.cloud](https://bintu.nanostream.cloud) |
-| Official Documentation | [https://api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu) |
+| API Entry point | [https://bintu.nanostream.cloud](https://bintu.nanostream.cloud/) (the former host `https://bintu.nanocosmos.de` still works) |
+| Official Documentation | [https://api.nanostream.cloud/docs/bintu/](https://api.nanostream.cloud/docs/bintu/) |
 
 ## API Examples
 

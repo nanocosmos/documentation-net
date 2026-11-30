@@ -46,7 +46,7 @@ These are part of the [nanoStream Real-Time API](../realtime-api/realtime_api_in
 
 ## How to get access
 
-nanoStudio features are enabled per organisation. To enable Chroma Key on your account, contact our sales team through the [contact form](https://www.nanocosmos.de/contact) or by email to sales(at)nanocosmos.de.
+nanoStudio is available on every account during a promotional period, including free accounts. This may change in the future. For larger setups, contact our sales team through the [contact form](https://www.nanocosmos.de/contact) or by email to sales(at)nanocosmos.de.
 
 ## Resources
 

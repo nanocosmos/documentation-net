@@ -1,0 +1,2 @@
+.verify{display:inline-block;margin:2px 0;padding:2px 8px;font-size:13px;line-height:1.4;font-family:var(--nc-font-body);background:var(--nc-verify-bg);color:var(--nc-verify);border:1px dashed var(--nc-verify);border-radius:4px}
+.verify b{font-weight:700}

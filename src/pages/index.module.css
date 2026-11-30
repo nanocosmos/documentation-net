@@ -1,68 +1,82 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
+/* Docs home: ported from the prototype home() (template.html, "---------- home ----------"). */
+.home{background:var(--nc-bg)}
 
-.heroBanner {
-  padding: 4rem 0;
-  min-height: 50vh;
-  text-align: center;
-  background-image: linear-gradient(to bottom, #07456B, rgb(8, 16, 23));
-  color: #ed7d0e;
-  position: relative;
-  padding-bottom: 4rem;
+/* ---------- hero ---------- */
+.hero{background-color:#0a3d5c;background-repeat:no-repeat;background-position:center center;background-size:cover;color:#fff;border-bottom:1px solid var(--nc-blue)}
+.heroIn{max-width:1180px;margin:0 auto;padding:56px 16px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.eyebrow{font-family:var(--nc-font-head);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9fd3ee;margin:0 0 12px}
+/* Signature tilted ribbon headline, as on the nanocosmos.net hero: Cocogoose, -7deg, button gradients. Do not alter the rotation. */
+.headline{display:inline-flex;flex-direction:column;align-items:center;margin:0 0 34px;max-width:100%}
+.headline .eyebrow{margin-bottom:40px}
+.ribbons{display:flex;flex-direction:column;align-items:center;gap:0;margin:0;width:max-content;max-width:100%;transform:rotate(-7deg);color:#fff;font-size:inherit}
+.ribbon{font-family:'Cocogoose','Lexend Deca',Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(1.5rem,3.4vw,2.8rem);line-height:1.08em;padding:.12em .44em;border-radius:8px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:#fff}
+.ribbonBlue{background-color:var(--nc-blue);background-image:var(--nc-grad-blue)}
+.ribbonOrange{background-color:var(--nc-orange);background-image:var(--nc-grad-orange);margin-top:-5px}
+.sub{font-size:19px;color:#d6e9f3;margin:0 0 26px;max-width:56ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ctas :global(.button){height:40px;display:inline-flex;align-items:center;padding:0 22px;font-size:15px}
+.ctas .btnLine{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.ctas .btnLine:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+
+/* "One platform, two cores" flow box */
+.flow{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:20px}
+.flowTitle{margin:0 0 14px;font-family:var(--nc-font-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#9fd3ee;font-weight:600}
+.flowLogos{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 16px}
+.flowLogos img{height:30px;width:auto;display:block}
+.flowList{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:f}
+.flowList li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:9px 10px;border-radius:6px;background:rgba(0,0,0,.18);margin:0}
+.flowList li::before{content:counter(f);display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background-color:var(--nc-orange);background-image:var(--nc-grad-orange);font-family:var(--nc-font-head);font-size:12px;font-weight:700;color:#fff}
+.flowList b{font-family:var(--nc-font-head);font-weight:600;font-size:15px;display:block}
+.flowList span{font-size:14px;color:#c4dcea}
+.coreTag{float:right;font-style:normal;font-size:11px;font-family:var(--nc-font-head);letter-spacing:.08em;text-transform:uppercase;color:#9fd3ee}
+
+/* ---------- body ---------- */
+.body{max-width:1180px;margin:0 auto;padding:48px 16px 80px}
+.body h2{font-family:var(--nc-font-head);font-weight:700;font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
+.h2sub{color:var(--nc-fg-muted);margin:0 0 22px}
+
+.aiBand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--nc-line);border-radius:10px;padding:28px;background:var(--nc-bg-soft);margin-bottom:56px}
+.aiBand h2{margin:0 0 6px}
+.aiBand p{color:var(--nc-fg-muted);margin:8px 0 14px}
+.aiBand pre{margin:0;background:var(--nc-pre-bg);color:var(--nc-pre-fg);border-radius:6px;padding:14px 16px;font-family:var(--nc-font-mono);font-size:13px;overflow-x:auto;line-height:1.7;white-space:pre}
+.aiBand :global(.button){height:40px;display:inline-flex;align-items:center;padding:0 22px;font-size:15px}
+.comment{color:#6f8796}
+
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:56px}
+.path{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--nc-line);border-radius:8px;background:var(--nc-panel);text-decoration:none;color:var(--nc-fg)}
+.path:hover{border-color:var(--nc-blue);text-decoration:none;color:var(--nc-fg)}
+.path .who{font-family:var(--nc-font-head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--nc-orange);font-weight:600}
+.path b{font-family:var(--nc-font-head);font-size:17px;font-weight:600}
+.path span:not(.who){font-size:15px;color:var(--nc-fg-muted)}
+.path i{font-style:normal;margin-top:auto;padding-top:8px;color:var(--nc-link);font-weight:600;font-size:15px}
+
+.sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sec{border:1px solid var(--nc-line);border-radius:8px;padding:18px 18px 12px;background:var(--nc-panel)}
+.sec h3{margin:0 0 2px;font-family:var(--nc-font-head);font-weight:700;font-size:18px}
+.core{font-size:12px;font-family:var(--nc-font-head);letter-spacing:.08em;text-transform:uppercase;color:var(--nc-fg-faint)}
+.sec p{margin:6px 0 10px;font-size:15px;color:var(--nc-fg-muted)}
+.sec ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--nc-line)}
+.sec li{margin:0}
+.sec li a{display:block;padding:7px 0;border-bottom:1px solid var(--nc-line);text-decoration:none;font-size:15px}
+.sec li:last-child a{border-bottom:0}
+
+/* ---------- responsive ---------- */
+/* ---------- platform band (workflow + world map) ---------- */
+.platform{background:#0a3d5c;color:#fff;border-bottom:1px solid var(--nc-blue)}
+.platformIn{max-width:1180px;margin:0 auto;padding:40px 16px 44px}
+.platformTitle{margin:0 0 24px;font-family:var(--nc-font-head);font-size:28px;color:#fff}
+.platformTitle span{color:var(--nc-orange)}
+.platformGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.platformGrid img{width:100%;height:auto;display:block;border-radius:10px}
+@media (max-width:900px){.platformGrid{grid-template-columns:1fr;gap:24px}}
+
+@media (max-width:900px){
+  .heroIn{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:36px}
+  .paths,.sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aiBand{grid-template-columns:minmax(0,1fr)}
 }
-
-.triangleOverlay {
-  width: 100%;
-  height: 10vh;
-  background-color: rgb(8, 16, 23);
-  clip-path: polygon(0 0, 0 50%, 100% 0);
-}
-
-
-.subtitle {
-  color: #fff;
-  line-height: 1.2;
-  font-weight: 700;
-}
-
-.heroBanner h1 {
-  line-height: .9;
-}
-
-
-.logo {
-  max-width: 100%;
-  width: 400px;
-  margin-bottom: 15px;
-}
-
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-    min-height: auto;
-  }
-
-  .logo {
-    max-width: 150px;
-  }
-}
-
-@media screen and (min-width: 1000px) {
-  .subtitle {
-    margin: auto;
-    width: 50%
-  }
-}
-
-.buttons {
-  margin-top: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.horizontalLine {
-  margin: 0 5%;
+@media (max-width:560px){
+  .ribbon{font-size:clamp(1.3rem,7vw,2rem)}
+  .paths,.sections{grid-template-columns:minmax(0,1fr)}
+  .aiBand{padding:18px}
 }

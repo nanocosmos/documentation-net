@@ -71,6 +71,6 @@ You can get a bintu token from the nanoStream Cloud Dashboard or the bintu API, 
 
 For every endpoint, request and response schema and error code, see the interactive [Real-Time API Reference](https://real-time-api.nanostream.cloud/docs).
 
-:::info Business feature
-The Real-Time API requires a business upgrade. Contact our sales team through the [contact form](https://www.nanocosmos.de/contact) or by email to sales(at)nanocosmos.de.
+:::info Included for everyone
+The Real-Time API is available on every account during a promotional period. This may change in the future.
 :::
