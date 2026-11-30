@@ -33,15 +33,15 @@ You can open Packages from several places:
 
 ## Compare the packages
 
-Packages shows one table with a column per package:
+Packages shows one table with a column per package, with the same packages and prices as [nanocosmos.net/pricing](https://www.nanocosmos.net/pricing/):
 
 | Package | Best for |
 |---|---|
 | **Free** | Trying the platform and building a first integration, before any audience watches |
-| **Basic** | Businesses that do not stream every day but a few times a year, for up to 2,500 viewers: corporate events, town halls, auctions, annual meetings |
-| **Starter** | Regular shows for up to 500 viewers: webinars, education sessions, small auctions, church and community streams |
-| **Medium** | Growing platforms with several streams at once: live casino tables, horse racing, corporate events and town halls, with adaptive bitrate included |
-| **Custom** | Large audiences and operators: iGaming and betting brands, sports, public safety and enterprise rollouts beyond 2,500 viewers or 10 streams |
+| **Basic** | Businesses that do not stream every day but a few times a year, for up to 100 viewers: corporate events, town halls, auctions, annual meetings |
+| **Starter** | Regular shows for up to 1,000 viewers: webinars, education sessions, small auctions, church and community streams |
+| **Pro** | Growing platforms with several streams at once: live casino tables, horse racing, corporate events and town halls, with Adaptive Bitrate Streaming included |
+| **Custom** | Large audiences and operators: iGaming and betting brands, sports, public safety and enterprise rollouts beyond 2,500 viewers or 25 streams |
 
 Click or hover over the **ⓘ** next to a package name to see who it's best for.
 
@@ -58,13 +58,15 @@ Each column shows the package's price and the rows that differ between packages:
 | **Traffic included** | The traffic that comes with the package |
 | **Extra traffic** | The price per GB above that |
 | **Live transcoding** | The live transcoding channels included, for Adaptive Bitrate Streaming |
-| **nanoStudio Chroma** | Chroma key backgrounds included |
-| **Live Captions** | Whether Live Captions are included |
-| **Support** | Free, Best-effort or Pro support |
+| **nanoStudio Chroma** | nanoStudio Chroma skins included |
+| **Live Captions** | Live Captions included, in hours per channel |
+| **Live Processing** | VOD, Live replay, thumbnails and motion clips, billed through traffic |
+| **Analytics & Metrics** | Included in every package |
+| **Support** | Email, Best-effort or Pro support |
 
 ### Monthly or yearly
 
-Use the **Monthly** / **Yearly** switch above the table. With **Yearly**, the table shows the price per year. The corner of the table shows which billing you're looking at, and that prices exclude VAT.
+Use the **Monthly** / **Yearly** switch above the table. With **Yearly**, the table shows the price per year: ten monthly payments instead of twelve. Each paid package also shows its price in US dollars. The corner of the table shows which billing you're looking at, and that prices exclude VAT.
 
 ![The Packages table with Yearly selected, showing prices per year](../assets/builder-hub/ui/pricing-yearly.webp)
 
@@ -77,8 +79,8 @@ Each column ends with its button:
 | Package | Button | What happens |
 |---|---|---|
 | **Free** | **Start For Free** (guests) | Opens the free sign-up. On a free account the column reads **Your plan**. |
-| **Basic, Starter, Medium** | **Book Basic**, **Book Starter**, **Book Medium** | Opens our secure checkout page in a new tab, for the billing you picked |
-| **Custom** | **Ask for a quote** | Opens an email to our sales team, with the billing and your organisation filled in, and lines for your peak viewers, streams at the same time and how often you stream |
+| **Basic, Starter, Pro** | **Book Basic**, **Book Starter**, **Book Pro** | Opens our secure checkout page in a new tab, for the billing you picked |
+| **Custom** | **Ask for a quote** | Opens the quote form on [nanocosmos.net/quote](https://www.nanocosmos.net/quote/) in a new tab |
 
 To book a package:
 
@@ -114,7 +116,7 @@ Two of the answers list what you get:
 **Which add-ons can I add, and on which package?** Every package can add:
 
 - More live transcoding channels
-- More nanoStudio Chroma backgrounds
+- More nanoStudio Chroma skins
 - Secure playback
 
 The other questions cover which package you need, yearly billing, extra traffic, what an ingest channel and a peak viewer are, the Free account and its limits, support, changing package, and how booking works.
