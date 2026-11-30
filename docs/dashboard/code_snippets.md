@@ -145,7 +145,7 @@ Below you can see the **H5Live JavaScript Snippet** HTML code snippet. Ideal for
     "source": {
         "group": {
             "id": "YOUR_STREAM_ID",
-            "apiurl": "https://bintu.nanocosmos.de",
+            "apiurl": "https://bintu.nanostream.cloud",
         },
         "options": {
             "adaption": {

@@ -20,7 +20,7 @@ Captions are configured with the nanoStream REST API, also called the bintu API 
 | 5. Show captions | Caption player embed or nanoStream Messenger library |
 | 6. Download replay and transcripts | Static files on the VOD CDN, no API call |
 
-Base URL: `https://bintu.nanocosmos.de`. Authenticate with your API key in the `X-BINTU-APIKEY` header. See [APIs & SDKs overview](../api/overview.mdx) for API keys and tokens.
+Base URL: `https://bintu.nanostream.cloud`. Authenticate with your API key in the `X-BINTU-APIKEY` header. See [APIs & SDKs overview](../api/overview.mdx) for API keys and tokens.
 
 ## Permissions
 
@@ -37,7 +37,7 @@ Since November 2026, AI Live Captions is enabled for all organisations. If a cap
 Validate the user's credentials. The response contains a token and, for nanoAdmin users, the organisation's API key.
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/user/validate \
+curl -X POST https://bintu.nanostream.cloud/user/validate \
   -H "content-type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -58,7 +58,7 @@ Building a sign-in UI? `POST /user/password` resets a password. It always return
 Create a new stream:
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/stream \
+curl -X POST https://bintu.nanostream.cloud/stream \
   -H "X-BINTU-APIKEY: YOUR_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -116,7 +116,7 @@ Captions are a stream option group named `captions`.
 Transcript plus German translation:
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
+curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   -H "X-BINTU-APIKEY: YOUR_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -132,7 +132,7 @@ curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
 Transcript only:
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
+curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   -H "X-BINTU-APIKEY: YOUR_API_KEY" \
   -H "content-type: application/json" \
   -d '{"name":"captions","options":{"engine":"deepgram","sourceLanguage":"en"}}'

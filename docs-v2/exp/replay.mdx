@@ -122,7 +122,7 @@ Replay is switched on per stream, before you go live. Changes apply the next tim
 Add the `replay` job to the stream's processing. Use `PUT`; the route doesn't accept `POST`. The list you send replaces the stream's processing; `duration` is 1 s up to the entire stream (`null`):
 
 ```bash
-curl -X PUT https://bintu.nanocosmos.de/stream/STREAM_ID/processing \
+curl -X PUT https://bintu.nanostream.cloud/stream/STREAM_ID/processing \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -H 'content-type: application/json' \
   -d '{ "processing": [ { "id": "replay", "duration": null } ] }'

@@ -74,7 +74,7 @@ With secure playback on, the player creates a playback token for every tile itse
 Every step of the setup tool is a REST call. The minimal start creates the ingest stream:
 
 ```bash
-curl -X POST "https://bintu.nanocosmos.de/stream" \
+curl -X POST "https://bintu.nanostream.cloud/stream" \
   -H "x-bintu-apikey: $BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{"tags":["ingestStream","multichroma","chroma"]}'

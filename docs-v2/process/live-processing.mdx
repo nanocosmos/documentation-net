@@ -79,7 +79,7 @@ The nanoStream REST API is also called the bintu API; hostnames and headers keep
 **Switch processes on for an existing stream.** The list you send replaces the stream's processing and applies from the next time the stream goes live:
 
 ```bash
-curl -X PUT https://bintu.nanocosmos.de/stream/STREAM_ID/processing \
+curl -X PUT https://bintu.nanostream.cloud/stream/STREAM_ID/processing \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -H 'content-type: application/json' \
   -d '{
@@ -95,7 +95,7 @@ curl -X PUT https://bintu.nanocosmos.de/stream/STREAM_ID/processing \
 **Or set them when you create the stream:**
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/stream \
+curl -X POST https://bintu.nanostream.cloud/stream \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -H 'content-type: application/json' \
   -d '{
@@ -114,7 +114,7 @@ curl -X POST https://bintu.nanocosmos.de/stream \
 For a stream group, you can set processing for every member in one `POST /stream`. The top-level `processing` applies to the passthrough; each transcode takes its own `processing`:
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/stream \
+curl -X POST https://bintu.nanostream.cloud/stream \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -H 'content-type: application/json' \
   -d '{
@@ -132,7 +132,7 @@ After creation, change processing with one `PUT /stream/{id}/processing` per mem
 Fetch the stream info. `asset_limit` sets how many assets are returned:
 
 ```bash
-curl "https://bintu.nanocosmos.de/stream/STREAM_ID?asset_limit=10" \
+curl "https://bintu.nanostream.cloud/stream/STREAM_ID?asset_limit=10" \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY'
 ```
 

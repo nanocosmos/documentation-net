@@ -141,7 +141,7 @@ After changing profiles, restart the stream in your encoder so the new ladder is
 1. List the qualities your account offers. The `name` is what you pass as a profile:
 
    ```bash
-   curl https://bintu.nanocosmos.de/transcoding_profiles \
+   curl https://bintu.nanostream.cloud/transcoding_profiles \
      -H 'x-bintu-apikey: YOUR_BINTU_API_KEY'
    ```
 
@@ -150,7 +150,7 @@ After changing profiles, restart the stream in your encoder so the new ladder is
 2. Create the stream with up to three transcodes:
 
    ```bash
-   curl -X POST https://bintu.nanocosmos.de/stream \
+   curl -X POST https://bintu.nanostream.cloud/stream \
      -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
      -H 'content-type: application/json' \
      -d '{
@@ -167,7 +167,7 @@ After changing profiles, restart the stream in your encoder so the new ladder is
 3. After going live, list every quality of the group:
 
    ```bash
-   curl https://bintu.nanocosmos.de/stream/STREAM_ID/group \
+   curl https://bintu.nanostream.cloud/stream/STREAM_ID/group \
      -H 'x-bintu-apikey: YOUR_BINTU_API_KEY'
    ```
 

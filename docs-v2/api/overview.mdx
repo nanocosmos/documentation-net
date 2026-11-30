@@ -10,7 +10,7 @@ The nanocosmos platform exposes everything you can do in the nanoStream Dashboar
 
 | API / SDK | What you do with it | Base URL | Reference |
 |---|---|---|---|
-| nanoStream REST API | Create and manage streams, tags, transcoding, organisation settings, webhooks | `https://bintu.nanocosmos.de` | [nanoStream REST API](../api/rest.mdx), [full reference](https://api.nanostream.cloud/docs/bintu/) |
+| nanoStream REST API | Create and manage streams, tags, transcoding, organisation settings, webhooks | `https://bintu.nanostream.cloud` | [nanoStream REST API](../api/rest.mdx), [full reference](https://api.nanostream.cloud/docs/bintu/) |
 | nanoStream Real-Time API | Start and stop On-Demand Recording, switch Multi-Camera angles while a stream is live | `https://real-time-api.nanostream.cloud` | [nanoStream Real-Time API](../api/realtime.mdx) |
 | Analytics API (v2) | Read viewer, playback, ingest, usage and alert metrics | `https://metrics-api.nanostream.cloud` | [Analytics API](../api/analytics.mdx) |
 | Cloud Token Service | Mint expiring access tokens from your API key | `https://token.nanostream.cloud` | [Access tokens](../api/overview.mdx#access-tokens) below, [full reference](https://api.nanostream.cloud/docs/token/) |
@@ -19,10 +19,9 @@ The nanocosmos platform exposes everything you can do in the nanoStream Dashboar
 | AI Live Captions API | Control live captions and translations | — | [AI Live Captions API](../exp/captions-api.mdx) |
 | nanoStudio Chroma API | Automate chroma keying and branded outputs | — | [nanoStudio Chroma API](../studio/chroma-api.mdx) |
 
-The nanoStream REST API is also called the **bintu API**. Hostnames, headers and config keys keep the bintu name (`bintu.nanocosmos.de`, `X-BINTU-APIKEY`, `source.group.apiurl`), so you see both names in code.
+The nanoStream REST API is also called the **bintu API**. Hostnames, headers and config keys keep the bintu name (`bintu.nanostream.cloud`, `X-BINTU-APIKEY`, `source.group.apiurl`), so you see both names in code.
 
-
-{/* VERIFY: The auth reference in the nanostream skill lists the bintu base URL as https://bintu.nanostream.cloud, while every current docs page and the player default use https://bintu.nanocosmos.de. Confirm whether both hosts are supported and which one to document as primary. */}
+The primary API host is `https://bintu.nanostream.cloud`. The former host `https://bintu.nanocosmos.de` still works and serves the same API, so existing integrations don't need to change; the nanoStream Player also still uses it as its default `apiurl`.
 
 
 All APIs operate on the same data. A stream you create with the REST API shows up in the Dashboard at once, and changes you make in the Dashboard are visible through the API.
@@ -55,12 +54,12 @@ The REST API, the Analytics API and the Cloud Token Service share one user datab
 Send the key in the `X-BINTU-APIKEY` header:
 
 ```bash
-curl -s "https://bintu.nanocosmos.de/stream?quantity=1" \
+curl -s "https://bintu.nanostream.cloud/stream?quantity=1" \
   -H "content-type: application/json" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY"
 ```
 
-The organisation record also carries a **player key** (`playerKey`). It only allows stream discovery, so it is the safe choice when a public page needs to list your streams. Read it from the Dashboard (**Organisation › Overview › API Access**, rows **Api Key** and **Player Key**) or with `GET https://bintu.nanocosmos.de/organisation` and your API key.
+The organisation record also carries a **player key** (`playerKey`). It only allows stream discovery, so it is the safe choice when a public page needs to list your streams. Read it from the Dashboard (**Organisation › Overview › API Access**, rows **Api Key** and **Player Key**) or with `GET https://bintu.nanostream.cloud/organisation` and your API key.
 
 :::warning
 
@@ -111,7 +110,7 @@ For anything client-facing, mint against a read-only user's ID (`iss`) and list 
 `POST /user/validate` mints a token that carries exactly the signed-in user's role. This is the safer default when a suitable read-only user exists, because no organisation key is involved.
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/user/validate \
+curl -X POST https://bintu.nanostream.cloud/user/validate \
   -H "content-type: application/json" \
   -d '{ "email": "<EMAIL>", "password": "<PASSWORD>", "exp": 1790271095 }'
 ```

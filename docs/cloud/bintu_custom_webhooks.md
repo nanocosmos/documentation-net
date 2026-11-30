@@ -99,7 +99,7 @@ You can configure your organization's webhook URL using the following API reques
 **cURL**
 ```js title="bintu/set_webhook.sh"
 curl -X PUT \
-  https://bintu.nanocosmos.de/organisation/webhook \
+  https://bintu.nanostream.cloud/organisation/webhook \
   -H 'content-type: application/json' \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -d '{

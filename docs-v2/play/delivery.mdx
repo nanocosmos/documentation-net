@@ -39,7 +39,7 @@ The second wildcard covers the nanoStream Dashboard, the token service and nanoS
 
 | Service | Domain | Port / protocol |
 |---|---|---|
-| nanoStream REST API (bintu API) | `bintu.nanocosmos.de` | 443 TCP (HTTPS) |
+| nanoStream REST API (bintu API) | `bintu.nanostream.cloud`, and `bintu.nanocosmos.de` (former host, still used by the player by default) | 443 TCP (HTTPS) |
 | H5Live / MOQ playback | `bintu-play.nanocosmos.de`, `bintu-h5live.nanocosmos.de`, `bintu-splay.nanocosmos.de` | 443 TCP (HTTPS, WSS) |
 | H5Live playback, token-protected | `bintu-h5live-secure.nanocosmos.de` | 443 TCP (HTTPS, WSS) |
 | MOQ (QUIC / WebTransport) | Playback domains above | 443 UDP {/* VERIFY: inferred from MOQ running over QUIC/HTTP3 via the https://...:443 webtransport URL; no source lists UDP 443 explicitly */} |

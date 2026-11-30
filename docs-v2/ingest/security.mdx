@@ -107,7 +107,7 @@ You need the nanoAdmin role and a publicly reachable HTTPS endpoint. The webhook
 **With the nanoStream REST API** (also called the bintu API — hostnames and headers keep the bintu name):
 
 ```bash
-curl -X PUT https://bintu.nanocosmos.de/organisation/webhook \
+curl -X PUT https://bintu.nanostream.cloud/organisation/webhook \
   -H 'content-type: application/json' \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -d '{ "webhook": "https://your-server.example.com/hook" }'

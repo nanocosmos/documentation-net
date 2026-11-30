@@ -47,7 +47,7 @@ The webhook protects **ingest**. To protect **playback**, use [Playback tokens](
 ### With the REST API
 
 ```bash
-curl -X PUT "https://bintu.nanocosmos.de/organisation/webhook" \
+curl -X PUT "https://bintu.nanostream.cloud/organisation/webhook" \
   -H "content-type: application/json" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY" \
   -d '{ "webhook": "https://your-server.example.com/hook" }'

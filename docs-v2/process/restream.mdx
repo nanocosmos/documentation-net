@@ -32,7 +32,7 @@ For a stream group, the **Push Url** row isn't on the group. Use **Edit** on the
 **With the API:**
 
 ```bash
-curl -X PUT https://bintu.nanocosmos.de/stream/YOUR_BINTU_STREAM_ID/push_url \
+curl -X PUT https://bintu.nanostream.cloud/stream/YOUR_BINTU_STREAM_ID/push_url \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -H 'content-type: application/json' \
   -d '{ "url": "<DESTINATION_RTMP_URL>" }'
@@ -58,7 +58,7 @@ nanoStream resolves the destination host to an IP address when you set the push 
 Facebook only accepts RTMPS. nanoStream handles the RTMPS connection for you through a local relay address. Instead of Facebook's own URL (`rtmps://live-api-s.facebook.com:443/rtmp/`), use `rtmp://127.0.0.1:8443/rtmp/` followed by your Facebook stream key:
 
 ```bash
-curl -X PUT https://bintu.nanocosmos.de/stream/YOUR_BINTU_STREAM_ID/push_url \
+curl -X PUT https://bintu.nanostream.cloud/stream/YOUR_BINTU_STREAM_ID/push_url \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
   -H 'content-type: application/json' \
   -d '{ "url": "rtmp://127.0.0.1:8443/rtmp/YOUR_FACEBOOK_STREAM_KEY" }'

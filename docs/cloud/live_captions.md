@@ -216,7 +216,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 
 ```html title="bintu/post_stream_options.sh"
 curl --request POST \
-  --url https://bintu.nanocosmos.de/stream/%7Bid%7D/options \
+  --url https://bintu.nanostream.cloud/stream/%7Bid%7D/options \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY' \
   --header 'content-type: application/json' \
   --data '{"name":"captions","options":{"engine":"deepgram","sourceLanguage":"en"}}'

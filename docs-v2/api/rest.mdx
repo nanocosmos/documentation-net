@@ -25,7 +25,7 @@ Both work on the same data. Most teams combine them: the Dashboard for visibilit
 
 | | Value |
 |---|---|
-| Base URL | `https://bintu.nanocosmos.de` |
+| Base URL | `https://bintu.nanostream.cloud` |
 | Auth header (API key) | `X-BINTU-APIKEY: <your API key>` |
 | Auth header (access token) | `X-BINTU-TOKEN: <your access token>` |
 | Full reference | [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/) (every endpoint, with try-it-out) |
@@ -68,7 +68,7 @@ export BINTU_API_KEY="<YOUR_API_KEY>"
 ## List your latest streams
 
 ```bash
-curl -s "https://bintu.nanocosmos.de/stream?quantity=1" \
+curl -s "https://bintu.nanostream.cloud/stream?quantity=1" \
   -H "content-type: application/json" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY"
 ```
@@ -78,7 +78,7 @@ curl -s "https://bintu.nanocosmos.de/stream?quantity=1" \
 The same call in JavaScript (Node.js, server side):
 
 ```js
-const res = await fetch("https://bintu.nanocosmos.de/stream?quantity=1", {
+const res = await fetch("https://bintu.nanostream.cloud/stream?quantity=1", {
   method: "GET",
   headers: { "X-BINTU-APIKEY": process.env.BINTU_API_KEY }
 });
@@ -94,7 +94,7 @@ The request body is optional. An empty body `{}`, or a body with only `tags` (an
 
 
 ```bash
-curl -s -X POST "https://bintu.nanocosmos.de/stream" \
+curl -s -X POST "https://bintu.nanostream.cloud/stream" \
   -H "content-type: application/json" \
   -H "accept: application/json" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY" \
@@ -106,7 +106,7 @@ curl -s -X POST "https://bintu.nanocosmos.de/stream" \
 Add `transcodes` to create a stream group: the original (passthrough) stream plus one transcoded rendition per profile. The player then switches between renditions to match each viewer's bandwidth. See [Adaptive Bitrate Streaming & live transcoding](../process/abr.mdx).
 
 ```bash
-curl -s -X POST "https://bintu.nanocosmos.de/stream" \
+curl -s -X POST "https://bintu.nanostream.cloud/stream" \
   -H "content-type: application/json" \
   -H "accept: application/json" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY" \
@@ -119,7 +119,7 @@ curl -s -X POST "https://bintu.nanocosmos.de/stream" \
 ```
 
 ```js
-await fetch("https://bintu.nanocosmos.de/stream", {
+await fetch("https://bintu.nanostream.cloud/stream", {
   method: "POST",
   headers: {
     "content-type": "application/json",
@@ -155,7 +155,7 @@ An ABR stream must be sent to the transcoding ingest host `bintu-vtrans.nanocosm
 ## Read a stream
 
 ```bash
-curl -s "https://bintu.nanocosmos.de/stream/<STREAM_ID_OR_NAME>" \
+curl -s "https://bintu.nanostream.cloud/stream/<STREAM_ID_OR_NAME>" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY"
 ```
 
@@ -229,7 +229,7 @@ Tags are free-form labels for grouping, filtering and automation, for example `c
 `PUT /stream/<id>/tag` replaces all tags of the stream and returns the stream object. The roles `nanoAdmin` and `nanoUser` can call it:
 
 ```bash
-curl -s -X PUT "https://bintu.nanocosmos.de/stream/STREAM_ID/tag" \
+curl -s -X PUT "https://bintu.nanostream.cloud/stream/STREAM_ID/tag" \
   -H "content-type: application/json" \
   -H "X-BINTU-APIKEY: $BINTU_API_KEY" \
   --data-raw '{ "tags": ["foo", "bar"] }'

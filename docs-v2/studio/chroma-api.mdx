@@ -23,13 +23,13 @@ Send your organisation API key in the `x-bintu-apikey` header, or the token a lo
 
 | Step | Method and path | Host |
 |---|---|---|
-| Create the ingest and brand streams | `POST /stream` | `https://bintu.nanocosmos.de` |
-| List transcoding profiles | `GET /transcoding_profiles` | `https://bintu.nanocosmos.de` |
+| Create the ingest and brand streams | `POST /stream` | `https://bintu.nanostream.cloud` |
+| List transcoding profiles | `GET /transcoding_profiles` | `https://bintu.nanostream.cloud` |
 | Upload a background or overlay | `POST /upload/chromakey/{ORG_HASH}` | `https://studio-api.nanostream.cloud` |
-| Switch the chroma key on | `POST /stream/{INGEST_STREAM_ID}/options` | `https://bintu.nanocosmos.de` |
-| Read the chroma configuration | `GET /stream/{INGEST_STREAM_ID}/options?name=chroma_key` | `https://bintu.nanocosmos.de` |
-| Tune the running key (not saved) | `PATCH /stream/{INGEST_STREAM_ID}/filter` | `https://bintu.nanocosmos.de` |
-| Save the setup, add or drop a brand | `PUT /stream/{INGEST_STREAM_ID}/options` | `https://bintu.nanocosmos.de` |
+| Switch the chroma key on | `POST /stream/{INGEST_STREAM_ID}/options` | `https://bintu.nanostream.cloud` |
+| Read the chroma configuration | `GET /stream/{INGEST_STREAM_ID}/options?name=chroma_key` | `https://bintu.nanostream.cloud` |
+| Tune the running key (not saved) | `PATCH /stream/{INGEST_STREAM_ID}/filter` | `https://bintu.nanostream.cloud` |
+| Save the setup, add or drop a brand | `PUT /stream/{INGEST_STREAM_ID}/options` | `https://bintu.nanostream.cloud` |
 
 The examples below read your key from an environment variable:
 
@@ -40,7 +40,7 @@ export BINTU_API_KEY='<YOUR_API_KEY>'
 ## 1. Create the ingest stream
 
 ```bash
-curl -X POST "https://bintu.nanocosmos.de/stream" \
+curl -X POST "https://bintu.nanostream.cloud/stream" \
   -H "x-bintu-apikey: $BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{"tags":["ingestStream","multichroma","chroma"]}'
@@ -58,7 +58,7 @@ Your encoder publishes to the **studio ingest server**, not to the `ingest.rtmp.
 ## 2. Create one stream per brand
 
 ```bash
-curl -X POST "https://bintu.nanocosmos.de/stream" \
+curl -X POST "https://bintu.nanostream.cloud/stream" \
   -H "x-bintu-apikey: $BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -90,7 +90,7 @@ curl -X POST "https://studio-api.nanostream.cloud/upload/chromakey/<ORG_HASH>" \
 ## 4. Switch the chroma key on
 
 ```bash
-curl -X POST "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/options" \
+curl -X POST "https://bintu.nanostream.cloud/stream/<INGEST_STREAM_ID>/options" \
   -H "x-bintu-apikey: $BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -138,7 +138,7 @@ curl -X POST "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/options" \
 The response contains the `optionGroup` (for example `chroma_key-1`). Keep it: you need it to save changes in step 6. You can read the configuration back at any time:
 
 ```bash
-curl "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/options?name=chroma_key" \
+curl "https://bintu.nanostream.cloud/stream/<INGEST_STREAM_ID>/options?name=chroma_key" \
   -H "x-bintu-apikey: $BINTU_API_KEY"
 ```
 
@@ -151,7 +151,7 @@ Overlays are all or none. The platform applies an overlay only when every target
 ## 5. Tune the key while live
 
 ```bash
-curl -X PATCH "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/filter" \
+curl -X PATCH "https://bintu.nanostream.cloud/stream/<INGEST_STREAM_ID>/filter" \
   -H "x-bintu-apikey: $BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{"processName":"chroma_key","filterOptions":{"chromakey":{"similarity":0.3,"blend":0.05}}}'
@@ -171,7 +171,7 @@ The change applies to the running key at once, on every brand, but it is **not s
 ## 6. Save the setup, add or drop a brand
 
 ```bash
-curl -X PUT "https://bintu.nanocosmos.de/stream/<INGEST_STREAM_ID>/options" \
+curl -X PUT "https://bintu.nanostream.cloud/stream/<INGEST_STREAM_ID>/options" \
   -H "x-bintu-apikey: $BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{

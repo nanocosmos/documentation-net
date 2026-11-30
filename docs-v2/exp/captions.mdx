@@ -149,7 +149,7 @@ To change or remove captions later, open the **Live Captions** tab of the stream
 Captions are a stream option. One call turns them on:
 
 ```bash
-curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
+curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   -H "X-BINTU-APIKEY: YOUR_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -203,7 +203,7 @@ The caption player is the nanoStream Player with captions as an overlay. Configu
 |---|---|---|
 | `group.id` | Stream name or stream ID | `XXXXX-YYYYY` |
 | `caption.channel` | Caption channel to show | `XXXXX-YYYYY-en-de` |
-| `group.apiurl` | Optional. Base URL of the nanoStream REST API | `https://bintu.nanocosmos.de` |
+| `group.apiurl` | Optional. Base URL of the nanoStream REST API | `https://bintu.nanostream.cloud` |
 | `caption.token` | Playback token for the captions. Secure streams only. | `<YOUR_JWT>` |
 | `group.security.jwtoken` | Playback token for the video. Secure streams only. | `<YOUR_JWT>` |
 
