@@ -145,6 +145,6 @@ Files usually appear within about a minute after a recording stops. `size` and `
 
 For full schemas, see the interactive [Real-Time API Reference](https://real-time-api.nanostream.cloud/docs).
 
-:::info Business feature
-On-Demand Recording requires a business upgrade. Contact our sales team through the [contact form](https://www.nanocosmos.de/contact) or by email to sales(at)nanocosmos.de.
+:::info Included in every package
+On-Demand Recording is part of Live Processing, which every account has, including free accounts. Processing is billed like all other traffic: it can create additional traffic, charged at the same rate.
 :::
