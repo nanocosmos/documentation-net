@@ -88,6 +88,25 @@ function Hero() {
   );
 }
 
+/* Below the hero: the platform workflow and the worldwide server map (EEGS 2026 keynote, slide 2). */
+function PlatformBand() {
+  const workflow = useBaseUrl('/img/v2/docs/platform-workflow.webp');
+  const map = useBaseUrl('/img/v2/docs/platform-worldmap.webp');
+  return (
+    <section className={styles.platform} aria-labelledby="platform-title">
+      <div className={styles.platformIn}>
+        <h2 id="platform-title" className={styles.platformTitle}>
+          A global <span>video platform</span>
+        </h2>
+        <div className={styles.platformGrid}>
+          <img src={workflow} alt="nanocosmos platform workflow: a live camera feed goes into nanoStream, which secures it, delivers it over the CDN, plays it in the nanoStream Player and measures it with nanoStream Analytics, and reaches a global audience" loading="lazy" />
+          <img src={map} alt="World map with nanocosmos server locations across North and South America, Europe, Africa, the Middle East, Asia and Australia, labelled 1,000+ servers worldwide" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AiBand() {
   return (
     <div className={styles.aiBand}>
@@ -120,6 +139,7 @@ export default function Home() {
       </Head>
       <main className={styles.home}>
         <Hero />
+        <PlatformBand />
         <div className={styles.body}>
           <AiBand />
 

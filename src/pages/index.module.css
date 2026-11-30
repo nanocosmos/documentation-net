@@ -61,6 +61,15 @@
 .sec li:last-child a{border-bottom:0}
 
 /* ---------- responsive ---------- */
+/* ---------- platform band (workflow + world map) ---------- */
+.platform{background:#0a3d5c;color:#fff;border-bottom:1px solid var(--nc-blue)}
+.platformIn{max-width:1180px;margin:0 auto;padding:40px 16px 44px}
+.platformTitle{margin:0 0 24px;font-family:var(--nc-font-head);font-size:28px;color:#fff}
+.platformTitle span{color:var(--nc-orange)}
+.platformGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.platformGrid img{width:100%;height:auto;display:block;border-radius:10px}
+@media (max-width:900px){.platformGrid{grid-template-columns:1fr;gap:24px}}
+
 @media (max-width:900px){
   .heroIn{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px;padding-bottom:36px}
   .paths,.sections{grid-template-columns:repeat(2,minmax(0,1fr))}
