@@ -54,6 +54,8 @@ All keys are read at setup. To change a `playback` or `style` option, destroy th
 | `group.startQuality` | string | `low` | Start rendition: `high`, `medium-high`, `medium`, `medium-low`, `low`. Mapped to an index by group size (table below). Unknown values fall back to `low`. `source.startIndex` is ignored for groups. |
 | `group.security.jwtoken` | string | — | Playback token (JWT) for secure playback. See [Playback tokens](../protect/tokens.mdx). |
 
+{/* VERIFY: player team: the primary bintu API host is now https://bintu.nanostream.cloud (docs, Builder Hub and skills use it since 2026-11-30), but the player's built-in default for `group.apiurl` and `bintu.apiurl` is still https://bintu.nanocosmos.de. Should the default change to bintu.nanostream.cloud in a coming player release (v5 and v4?), and in which version? Until then the docs keep the old host as the documented default; both hosts serve the same API. */}
+
 `startQuality` to start index (index `0` = highest quality):
 
 | Renditions | `high` | `medium-high` | `medium` | `medium-low` | `low` |
