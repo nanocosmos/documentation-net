@@ -107,9 +107,9 @@ On your own website, create one nanoStream Player per stream. Each player needs 
 
 To play a stream group with ABR in a tile, use `source: { group: { id: '<STREAM_GROUP_ID>' } }` instead of `entries`. For secure streams, add the playback token to each source (`security.jwtoken` on the entry, or `group.security.jwtoken` on a group). See [Playback tokens](../protect/tokens.mdx) and the [Player configuration reference](../player/config.mdx).
 
+### How many players on one page
 
-{/* VERIFY: no current docs page describes several NanoPlayer instances on one page or a recommended maximum. The Builder Hub Multi-Player and the multiplayer demo page (internal GitLab host, not linked here) play 1–10 streams by name, and pause off-screen tiles. Confirm a recommended number of simultaneous players and whether to publish the hosted multiplayer page on a public host. */}
-
+There is no technical limit to the number of players on one page. What limits it is the viewer's network bandwidth and CPU: every player receives and decodes its own stream. We recommend at most 10 players playing at the same time. The Builder Hub **Multi-Player** shows a working example.
 
 **What you get:** a grid of independent players on your page, one per stream.
 

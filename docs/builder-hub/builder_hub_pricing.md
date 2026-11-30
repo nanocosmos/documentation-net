@@ -26,7 +26,7 @@ The hub always shows the current prices. You can also find them on [nanocosmos.n
 You can open Packages from several places:
 
 - **Pricing › Packages** at the bottom of the menu
-- **See packages** in the plan line at the top of **Home** (*Free plan · … of 50 GB this month*)
+- **See packages** in the **Free account** banner at the top of the hub
 - **See packages** on the **Traffic this month** number on Home
 - **Upgrade: see packages** in the account menu
 - the **AI helper**, for example by typing *pricing* or *custom quote*

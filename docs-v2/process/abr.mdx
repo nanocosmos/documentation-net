@@ -125,10 +125,7 @@ The Builder Hub sets extra qualities only when it creates a stream: an existing 
 - A single stream shows the chip **Single Stream** under the stream overview header. Click the add-profile button at the bottom of the stream details to add a profile; the stream becomes a stream group.
 - A stream group shows **Streamgroup (n Playouts)**. In the **Adaptive Bitrate (ABR) Stream Overview**, switch between the passthrough and the profiles in tabs, click **Add Profile** to add one, or edit and remove profiles. Editing shows the current and new profile side by side and asks you to confirm.
 
-After changing profiles, restart the stream in your encoder so the new ladder is used.
-
-{/* VERIFY: whether profile edits on a live stream need a re-ingest. Documented for Live Processing changes; for transcoding profiles the docs don't say. */}
-
+Profile changes need a stop and start of the broadcast: you can't add or remove renditions while the stream is live. Stop the encoder, change the profiles, then start it again. (This may become smoother in the future.)
 
 **What you get:** a stream group with the original and its transcodes. Point your encoder at the `bintu-vtrans` ingest URL the Dashboard shows.
 

@@ -5,17 +5,13 @@ sidebar_label: "Playback tokens"
 slug: "/nanoplayer/nanoplayer_token_security"
 ---
 
-A playback token is a signed JSON Web Token (JWT) that lets a player watch specific streams for a limited time. When secure playback is enabled for your organisation, a player without a valid token can't play any of its streams. This page shows where to create tokens, every option a token can carry, and how to use it in the player.
+A playback token is a signed JSON Web Token (JWT) that lets a player watch specific streams for a limited time. When secure playback is enabled, a player without a valid token can't play the protected streams. This page shows where to create tokens, every option a token can carry, and how to use it in the player.
 
 ## Before you start
 
-- **Secure playback must be enabled for your organisation.** It's an organisation-wide setting: once it's on, every stream needs a token. Check it at https://dashboard.nanostream.cloud/organisation under **Enabled Packages** (**Secure**). If it shows **Upgrade needed**, [contact us](https://www.nanocosmos.net/contact/). The Builder Hub account menu also shows **Secure playback** as **On** or **Off**.
+- **Secure playback must be enabled,** for your whole organisation or for single streams. On for the organisation, every stream needs a token; on for a stream, only that stream does. To protect single streams, [contact us](https://www.nanocosmos.net/contact/). Check it at https://dashboard.nanostream.cloud/organisation under **Enabled Packages** (**Secure**). If it shows **Upgrade needed**, [contact us](https://www.nanocosmos.net/contact/). The Builder Hub account menu also shows **Secure playback** as **On** or **Off**.
 - **Use a separate organisation for testing,** so turning on secure playback doesn't stop your production streams.
 - **Role:** `nanoAdmin` and `nanoUser` can create playback tokens; `nanoReadOnly` can't.
-
-
-{/* VERIFY: the Builder Hub page says players get tokens automatically "when secure playback is on for your organisation, or a stream is set to require a token", which implies a per-stream setting. Other sources say secure playback is organisation-wide only. Confirm whether per-stream token requirement exists. */}
-
 
 :::note
 
