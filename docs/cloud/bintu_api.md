@@ -96,7 +96,7 @@ The Bintu REST API provides programmatic access to stream management.
 
 The following examples illustrate how to interact with the Bintu API. Each example includes a **cURL command** and a **JavaScript snippet** for direct use in backend applications.
 
-For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: **[api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/)**. The API reference provides full details on all available endpoints and workflows.
+For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: **[api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu)**. The API reference provides full details on all available endpoints and workflows.
 
 ### Get latest live stream
 

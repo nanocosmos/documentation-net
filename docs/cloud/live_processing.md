@@ -245,7 +245,7 @@ When requesting stream details via the **bintu REST API**, the response contains
     // To start a replay session, you will find all assets and urls here
     "replay": [
       {
-        "url": "https://replay.nanocosmos.de/live-replay/demo/?streamname=xsTvy-JgqqV&bintu=bintu.nanocosmos.de",
+        "url": "https://replay.nanocosmos.de/live-replay/demo/?streamname=xsTvy-JgqqV&bintu=bintu.nanostream.cloud",
         "type": "playout",
         "streamId": "YOUR_PASSTHROUGH_ID",
         "streamname": "YOUR_PASSTHROUGH_STREAMNAME"
