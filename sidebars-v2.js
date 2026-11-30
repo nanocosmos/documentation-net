@@ -42,6 +42,7 @@ const sidebars = {
         "process/abr",
         "process/stream-groups",
         "process/live-processing",
+        "process/vod-upload",
         "process/restream",
         "process/tags"
       ]
