@@ -1,0 +1,140 @@
+{
+  "_about": "Video Hub data. videos = every video on the nanocosmos YouTube channel we know of (checked with YouTube oEmbed 2026-11-17). journeys = ordered learning paths; a step is either a video id or a placeholder {todo: ...} for a video we still need. 'review' notes only show in Review mode.",
+  "categories": [
+    ["start", "Getting started"],
+    ["stream", "Streaming & latency"],
+    ["protect", "Security"],
+    ["measure", "Analytics & monitoring"],
+    ["experience", "Captions, recording & more"],
+    ["studio", "nanoStudio"],
+    ["integrations", "Integrations"],
+    ["industries", "Industries"],
+    ["news", "News & fun"]
+  ],
+  "videos": [
+    {"id": "Ykp62ryHEqA", "title": "nanocosmos platform tour: real-time video streaming & cloud production", "cat": "start", "date": "2026-07-31", "doc": "gs/welcome"},
+    {"id": "lWHgSL8RvKU", "title": "Introduction to nanoStream: product demo & overview", "cat": "start", "doc": "gs/how-it-works"},
+    {"id": "M5I6JaII_-E", "title": "nanoStream Dashboard walkthrough and key features", "cat": "start", "doc": "tools/dashboard", "review": "Check it shows the current Dashboard v5."},
+    {"id": "8XThnYENLXs", "title": "Support, tools and best practices: nanoStream onboarding", "cat": "start", "doc": "help/support"},
+    {"id": "vkQmMIQJl_4", "title": "Easy live streaming: set up OBS with nanoStream", "cat": "start", "doc": "ingest/encoders", "review": "Thumbnail and content say \"nanoStream Cloud\": re-record."},
+    {"id": "QT1Y8xuIN9E", "title": "Best practices for video ingest: stable, low-latency live streaming setup", "cat": "stream", "date": "2026-02-16", "doc": "ingest/encoders"},
+    {"id": "z2I0RAhYEhw", "title": "What is Media over QUIC (MOQ) and why you need to know", "cat": "stream", "doc": "play/technologies"},
+    {"id": "DIm2Lj0DVUM", "title": "Media over QUIC explained: benefits, use cases and how we integrate it", "cat": "stream", "doc": "play/technologies"},
+    {"id": "_4EP89uOFfw", "title": "Streaming with Media over QUIC: instant test", "cat": "stream", "date": "2025-11-04", "doc": "play/technologies", "review": "Refers to the retired \"Instant Test\"; the Builder Hub replaced it."},
+    {"id": "65qfMRSSPjU", "title": "How to set up optimal latency modes for streaming", "cat": "stream", "doc": "play/latency"},
+    {"id": "gLlTmCBCQAk", "title": "Mastering multibitrate & ABR: optimise your streams with nanoStream", "cat": "stream", "doc": "process/abr"},
+    {"id": "NfHQoGwUTzc", "title": "Configure stream groups for optimised live streaming", "cat": "stream", "doc": "process/stream-groups"},
+    {"id": "sDyVFPnvxv4", "title": "Live Processing explained: live replay, thumbnails, motion clips and recording", "cat": "experience", "doc": "process/live-processing"},
+    {"id": "M_chQzdc5m0", "title": "Ingest security: how to use webhooks", "cat": "protect", "doc": "ingest/security", "review": "From 2022: check it doesn't show the legacy Dashboard."},
+    {"id": "tiaL9M8YVjc", "title": "How to set up secure playback tokens", "cat": "protect", "date": "2025-12-12", "doc": "protect/tokens"},
+    {"id": "MVaIqxy3nQU", "title": "Protect your streams with nanoStream Guardian: IP and referrer blocking", "cat": "protect", "date": "2025-12-12", "doc": "protect/guardian"},
+    {"id": "hVbkifac1uo", "title": "nanoStream Guardian", "cat": "protect", "doc": "protect/guardian"},
+    {"id": "d-YHSzuWvvs", "title": "Monitor, protect & optimise real-time streaming", "cat": "measure", "date": "2026-03-27", "doc": "analytics/overview", "review": "YouTube title still says \"nanoStream Control\" (old name)."},
+    {"id": "vvxU_9qJD4I", "title": "Introduction to nanoStream Analytics", "cat": "measure", "doc": "analytics/overview"},
+    {"id": "VoRJQNu4cp8", "title": "Improve live streaming monitoring with nanoStream Analytics alerting", "cat": "measure", "date": "2025-12-15", "doc": "analytics/alerts"},
+    {"id": "pzmef5wnkTs", "title": "AI Live Captions and translations", "cat": "experience", "date": "2026-01-28", "doc": "exp/captions"},
+    {"id": "Sozpowis8ek", "title": "Set up AI Live Captions & translations in under a minute", "cat": "experience", "date": "2026-10-14", "doc": "exp/captions"},
+    {"id": "6GgPf3NBIK0", "title": "One studio, unlimited branded live streams: cloud-based chroma key", "cat": "studio", "date": "2026-07-13", "doc": "studio/overview"},
+    {"id": "xyD36MNbPUY", "title": "nanocosmos platform: real-time video, MOQ & cloud chroma key", "cat": "studio", "date": "2026-07-28", "doc": "studio/overview"},
+    {"id": "a2PNCtO8UB0", "title": "How to set up Osprey Video with nanoStream", "cat": "integrations", "doc": "ingest/encoders"},
+    {"id": "7kf7ClPojvk", "title": "Low-latency live streaming for every market: Osprey Video + nanoStream", "cat": "integrations", "date": "2025-12-08"},
+    {"id": "srH9voIPc-4", "title": "Live streaming with Telycam 4K PTZ camera and nanoStream", "cat": "integrations", "date": "2025-12-12"},
+    {"id": "D_OB3bKWsPI", "title": "nanoStream x Quicklink: real-time video meets cloud production", "cat": "integrations", "date": "2026-02-23"},
+    {"id": "x-mLPvVuPcY", "title": "iGaming streaming with nanoStream", "cat": "industries"},
+    {"id": "Z3wS1PrFNXs", "title": "iGaming streaming with nanoStream (short)", "cat": "industries"},
+    {"id": "EY9hIlFhyfk", "title": "Inside the iGaming ecosystem: real-time streaming to engage today's audiences", "cat": "industries"},
+    {"id": "W8Xk8x-Ommg", "title": "From iGaming to auctions: unlocking real-time video's potential", "cat": "industries"},
+    {"id": "gOqJq1psNh0", "title": "MoQ'n'roll: the official nanocosmos MOQ jingle", "cat": "news", "date": "2026-09-02"},
+    {"id": "QAXlEOwtELk", "title": "nanoStream Insider #1: January newsletter", "cat": "news"},
+    {"id": "wuH8qDOiofM", "title": "nanoStream Insider #2: February newsletter", "cat": "news"}
+  ],
+  "journeys": [
+    {
+      "id": "first-stream",
+      "title": "Your first live stream",
+      "who": "New to nanocosmos",
+      "summary": "From zero to a live stream playing in your own website, in about half an hour.",
+      "steps": [
+        {"video": "Ykp62ryHEqA", "why": "See the whole platform in a few minutes."},
+        {"todo": "Create your free account and go live with Instant Live Stream", "why": "Sign up in the Builder Hub and watch your camera live in the nanoStream Player.", "doc": "hub/instant-live-stream"},
+        {"todo": "Stream from OBS with RTMP or SRT", "why": "Send a real encoder feed. Replaces the older OBS video that still shows \"nanoStream Cloud\".", "doc": "ingest/encoders"},
+        {"video": "QT1Y8xuIN9E", "why": "Encoder settings that keep the stream stable and fast."},
+        {"todo": "Embed the nanoStream Player on your website", "why": "A few lines of JavaScript or an iframe, step by step.", "doc": "play/embed"}
+      ]
+    },
+    {
+      "id": "ultra-low-latency",
+      "title": "Deliver ultra-low latency to every viewer",
+      "who": "Developers & streaming engineers",
+      "summary": "How MOQ, latency modes and adaptive bitrate work together, and how to tune them.",
+      "steps": [
+        {"video": "z2I0RAhYEhw", "why": "What MOQ is and why it matters."},
+        {"video": "DIm2Lj0DVUM", "why": "Benefits, use cases and how the platform uses MOQ, with H5Live as fallback."},
+        {"video": "65qfMRSSPjU", "why": "Pick the latency control mode for your use case."},
+        {"video": "gLlTmCBCQAk", "why": "Serve every connection with adaptive bitrate."},
+        {"video": "NfHQoGwUTzc", "why": "Group qualities so the player switches smoothly."},
+        {"todo": "Set up Adaptive Bitrate Streaming in the Builder Hub", "why": "Describe your viewers, get suggested qualities, go live.", "doc": "process/abr"}
+      ]
+    },
+    {
+      "id": "secure-streams",
+      "title": "Secure your streams",
+      "who": "Operators & security owners",
+      "summary": "Decide who can send, who can watch, and stop misuse fast.",
+      "steps": [
+        {"video": "M_chQzdc5m0", "why": "Allow or block encoders with an ingest webhook."},
+        {"video": "tiaL9M8YVjc", "why": "Let only viewers with a valid token watch."},
+        {"todo": "Revoke a token and end sessions", "why": "Cut off a leaked token in seconds.", "doc": "protect/revocation"},
+        {"video": "MVaIqxy3nQU", "why": "Block by IP address and referrer with Guardian."}
+      ]
+    },
+    {
+      "id": "monitor",
+      "title": "Monitor and improve your streams",
+      "who": "Operations & support teams",
+      "summary": "Read your numbers, get alerted early and find the cause of a problem.",
+      "steps": [
+        {"video": "vvxU_9qJD4I", "why": "Tour of nanoStream Analytics."},
+        {"video": "d-YHSzuWvvs", "why": "Monitor, protect and optimise streams in one place."},
+        {"video": "VoRJQNu4cp8", "why": "Set alerts so you know before your viewers do."},
+        {"todo": "Troubleshoot a stream with Analytics", "why": "From a viewer complaint to the cause: buffering, errors, startup time.", "doc": "help/troubleshooting"}
+      ]
+    },
+    {
+      "id": "viewer-experience",
+      "title": "Captions, recording and camera switching",
+      "who": "Event, education & iGaming teams",
+      "summary": "Add the features your viewers see, on the streams you already have.",
+      "steps": [
+        {"video": "pzmef5wnkTs", "why": "What AI Live Captions and translations do."},
+        {"video": "Sozpowis8ek", "why": "Turn captions on in under a minute."},
+        {"video": "sDyVFPnvxv4", "why": "Live replay, thumbnails, clips and continuous recording."},
+        {"todo": "On-Demand Recording and Game Round Recording", "why": "Record one moment or one game round, ready right after.", "doc": "exp/recording"},
+        {"todo": "Switch cameras live with Multi-Camera", "why": "Group camera angles and cut between them live.", "doc": "exp/multi-camera"}
+      ]
+    },
+    {
+      "id": "branded-outputs",
+      "title": "Brand your streams with nanoStudio Chroma",
+      "who": "Studios & live casino providers",
+      "summary": "One green-screen feed in, a branded live stream for every brand out.",
+      "steps": [
+        {"video": "6GgPf3NBIK0", "why": "What cloud chroma key and multi-branding do."},
+        {"video": "xyD36MNbPUY", "why": "How Chroma fits with real-time delivery and MOQ."},
+        {"todo": "Set up chroma key in the Builder Hub", "why": "From your green-screen feed to the first branded output.", "doc": "studio/chroma-start"},
+        {"todo": "Tune the key and add branded outputs", "why": "Similarity, blend, spill and one output per brand.", "doc": "studio/chroma-tuning"}
+      ]
+    },
+    {
+      "id": "build-with-ai",
+      "title": "Build with your AI assistant",
+      "who": "Developers",
+      "summary": "Add our Agent Skills to your own AI assistant and build, fix and check streams in plain words.",
+      "steps": [
+        {"todo": "Add the nanocosmos Agent Skills to your assistant", "why": "One command in Claude Code, Cursor, Copilot and others.", "doc": "ai/agent-skills"},
+        {"todo": "Build a secure player page with AI", "why": "Ask for a player page and get working, token-secured code.", "doc": "ai/overview"},
+        {"todo": "Diagnose a stream with AI", "why": "Ask why a stream starts slowly and get the cause, checked on your stream.", "doc": "ai/overview"}
+      ]
+    }
+  ]
+}

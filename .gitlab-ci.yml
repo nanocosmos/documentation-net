@@ -31,7 +31,14 @@ build:
       when: never
     - if: '$BUILD_DISABLED'
       when: never
-    - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH'
+    # Default branch and tags: production build (no review mode)
+    - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    # Other branches: review build, same as build_kaniko below. The Auto-DevOps build only passes
+    # Docker build args through AUTO_DEVOPS_BUILD_IMAGE_EXTRA_ARGS; without them the image is built
+    # with DOCS_REVIEW=0 and localhost URLs (no /docs-review/open-questions, no review banner).
+    - if: '$CI_COMMIT_BRANCH'
+      variables:
+        AUTO_DEVOPS_BUILD_IMAGE_EXTRA_ARGS: "--build-arg DOCS_REVIEW=1 --build-arg SITE_URL=https://docs-dev-$CI_COMMIT_REF_SLUG.dev-k8s.nanostream.cloud"
 
 build_kaniko:
   stage: build
@@ -47,12 +54,19 @@ build_kaniko:
       when: never
     - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH'
   script:
-    - echo "Building $IMAGE (ref $CI_COMMIT_REF_NAME, commit $CI_COMMIT_SHORT_SHA)"
+    # Review mode (open questions visible) on every branch except the default branch (production)
+    - if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ] || [ -n "$CI_COMMIT_TAG" ]; then DOCS_REVIEW=0; else DOCS_REVIEW=1; fi
+    # Public URL of the review deploy (same host as the review job's environment url), so llms.txt,
+    # the sitemap and canonical links don't point to localhost
+    - if [ "$DOCS_REVIEW" = "1" ]; then SITE_URL="https://docs-dev-$CI_COMMIT_REF_SLUG.${KUBE_INGRESS_BASE_DOMAIN:-dev-k8s.nanostream.cloud}"; else SITE_URL=""; fi
+    - echo "Building $IMAGE (ref $CI_COMMIT_REF_NAME, commit $CI_COMMIT_SHORT_SHA, DOCS_REVIEW=$DOCS_REVIEW, SITE_URL=$SITE_URL)"
     - |
       /kaniko/executor \
         --context "$CI_PROJECT_DIR" \
         --dockerfile "$CI_PROJECT_DIR/Dockerfile" \
         --build-arg "NODE_ENV_EXT=${NODE_ENV_EXT:-}" \
+        --build-arg "DOCS_REVIEW=$DOCS_REVIEW" \
+        --build-arg "SITE_URL=$SITE_URL" \
         --destination "$IMAGE"
     - echo "Pushed $IMAGE"
 
@@ -86,8 +100,11 @@ review:
       when: never
     - if: '$REVIEW_DISABLED'
       when: never
-    - if: '$CI_COMMIT_BRANCH =~ /feature.*/i || $CI_COMMIT_BRANCH =~ /hotfix.*/i'
+    # gitlab.nanocosmos.cloud deploys to the autodevops-prod cluster: review stays a manual step there
+    - if: '$CI_SERVER_HOST == "gitlab.nanocosmos.cloud" && ($CI_COMMIT_BRANCH =~ /feature.*/i || $CI_COMMIT_BRANCH =~ /hotfix.*/i)'
       when: manual
+    # Everywhere else (git.nanocosmos.de, dev-k8s cluster): deploy every feature/hotfix branch automatically
+    - if: '$CI_COMMIT_BRANCH =~ /feature.*/i || $CI_COMMIT_BRANCH =~ /hotfix.*/i'
 
 stop_review:
   extends: .auto-deploy
