@@ -48,7 +48,7 @@ The following table explains all parameters needed to enable live captions, incl
 
 | Parameter | Description | Example |
 |----------|-------------|---------|
-| `group.apiurl` | Base API URL of your bintu instance | `https://bintu.nanocosmos.de` |
+| `group.apiurl` | Base API URL of your bintu instance | `https://bintu.nanostream.cloud` |
 | `group.id` | Stream ID or stream name of the video stream | `XXXXX-YYYYY` |
 | `caption.channel` | Caption channel identifier, assembled as `STREAMNAME-SOURCE_LANG-TARGET_LANG` | `XXXXX-YYYYY-en-en` |
 | `caption.token` | JWT token that authorizes access to the captions stream. **Required for secure streams only.** | `eyJhbGciOiJIUzI1NiIsInR5cCI6...` |

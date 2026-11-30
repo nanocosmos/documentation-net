@@ -89,7 +89,7 @@ The Bintu REST API provides programmatic access to stream management.
 
 |  | URL |
 |--|--|
-| API Entry point | [https://bintu.nanocosmos.de](https://bintu.nanocosmos.de/) |
+| API Entry point | [https://bintu.nanostream.cloud](https://bintu.nanostream.cloud/) (the former host `https://bintu.nanocosmos.de` still works) |
 | Official Documentation | [https://api.nanostream.cloud/docs/bintu/](https://api.nanostream.cloud/docs/bintu/) |
 
 ## API Examples
@@ -112,14 +112,14 @@ This is useful for dashboards, monitoring tools, or backend systems that need qu
 
 **cURL**
 ```js title="bintu/get_latest_stream.sh"
-curl -X GET "https://bintu.nanocosmos.de/stream?quantity=1" \
+curl -X GET "https://bintu.nanostream.cloud/stream?quantity=1" \
 -H 'content-type: application/json' \
 -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' 
 ```
 
 **JavaScript**
 ```js title="bintu/get_latest_stream.js"
-fetch("https://bintu.nanocosmos.de/stream?quantity=1", {
+fetch("https://bintu.nanostream.cloud/stream?quantity=1", {
   method: "GET",
   headers: { "x-bintu-apikey": BINTU_API_KEY }
 }).then(response => response.json());
@@ -148,7 +148,7 @@ To understand *what multi-bitrate streams are* and *how adaptive bitrate and liv
 
 **cURL**
 ```js title="bintu/create_stream.sh"
-curl 'https://bintu.nanocosmos.de/stream' \
+curl 'https://bintu.nanostream.cloud/stream' \
   -H 'content-type: application/json' \
   -H 'accept: application/json' \
   -H 'x-bintu-apikey: YOUR_BINTU_API_KEY' \
@@ -162,7 +162,7 @@ curl 'https://bintu.nanocosmos.de/stream' \
 
 **JavaScript**
 ```js title="bintu/create_stream.js"
-fetch("https://bintu.nanocosmos.de/stream", {
+fetch("https://bintu.nanostream.cloud/stream", {
   method: "POST",
   headers: { "x-bintu-apikey": BINTU_API_KEY },
   body: JSON.stringify({

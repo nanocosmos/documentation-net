@@ -36,7 +36,7 @@ var config = {
             'security': {
                 'jwtoken': 'xxx' // your security token if applicable
             },
-            'apiurl': 'https://bintu.nanocosmos.de', // optional
+            'apiurl': 'https://bintu.nanostream.cloud', // optional
             'startQuality': 'medium' // optional
         },
          "options": {

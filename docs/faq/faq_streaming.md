@@ -94,7 +94,7 @@ Sometimes the RTMP URL is split into the base URL and the stream name like this:
 URL: rtmp:/bintu-stream.nanocosmos.de/live
 Stream Name: XXXX-YYYY
 ```
-With nanoStream Cloud, you get this information with the bintu API or dashboard (https://bintu.nanocosmos.de).
+With nanoStream Cloud, you get this information with the bintu API or dashboard (https://bintu.nanostream.cloud).
 
 Some software and server applications require a username and password. This rtmp-specific proprietary information is not support by nanoStream Cloud. By default, you do not need username and password. For adding security, you can use web hooks and tokens. See separate docs.
 

@@ -69,7 +69,7 @@ Find a **CURL** example below:
 
 ```shell
  curl --request POST \
-    --url 'https://bintu.nanocosmos.de/stream' \
+    --url 'https://bintu.nanostream.cloud/stream' \
     --header 'content-type: application/json' \
     --header 'x-bintu-apikey: YOUR-APIKEY'
 ```

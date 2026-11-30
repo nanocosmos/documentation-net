@@ -143,7 +143,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 
 ```js title="bintu/get_stream.sh"
 curl --request GET \
-  --url 'https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID?asset_limit=10' \
+  --url 'https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID?asset_limit=10' \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY'
 ```
 

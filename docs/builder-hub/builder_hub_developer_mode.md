@@ -32,7 +32,7 @@ Each call shows:
 
 | Part | What it is |
 |---|---|
-| **Name and route** | What the call does, for example *Create the stream*, with its method and address, for example **POST** bintu.nanocosmos.de/stream |
+| **Name and route** | What the call does, for example *Create the stream*, with its method and address, for example **POST** bintu.nanostream.cloud/stream |
 | **Roles** | Which account roles may make the call: **✓** or **✗** for **nanoAdmin**, **nanoUser** and **nanoReadOnly** |
 | **Code** | The full request, ready to copy with **Copy** |
 | **Example response** | Folded under **Example response**, with a line on how to read it |
