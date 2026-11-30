@@ -84,7 +84,7 @@ The [bintu REST API](https://api.nanostream.cloud/docs/bintu/#operation/Stream%2
 
 ```js title="bintu/get_vod_assets.sh"
 curl --request GET \
-  --url 'https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID?asset_limit=10' \
+  --url 'https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID?asset_limit=10' \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY'
 ```
 :::note Advanced Developer bintu API docs

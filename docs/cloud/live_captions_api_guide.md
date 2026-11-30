@@ -8,7 +8,7 @@ description: API-first walkthrough for the captions-workflow live-captioning flo
 This guide walks through the complete **Live Captions customer journey** using the **bintu REST API**: from signing in and creating streams to enabling real-time captions, checking live status, and downloading transcripts from the CDN.
 
 :::info API Entry Point & Reference
-- **API Base URL:** `https://bintu.nanocosmos.de`
+- **API Base URL:** `https://bintu.nanostream.cloud`
 - **Full API Reference:** [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/)
 - **Dashboard:** [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud)
 :::
@@ -38,7 +38,7 @@ Authenticate with **Validate Credentials (Login)** (`POST /user/validate`) using
 Forgotten passwords are handled by **Reset Password** (`POST /user/password`). It always returns `200` and never reveals whether the email exists, so build your UI around a generic confirmation message.
 
 ```bash title="Sign in request"
-curl -X POST https://bintu.nanocosmos.de/user/validate \
+curl -X POST https://bintu.nanostream.cloud/user/validate \
   -H "content-type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -73,7 +73,7 @@ ingest:
 Configure your encoder (OBS, Osprey Talon, etc.) with `ingest.rtmp.url` as the **Server** and `ingest.rtmp.streamname` as the **Stream key**. No further API call is needed to start pushing. The same response's `playout` object (`hls`, `web`, `h5live`) provides ready-to-use playback URLs for watching the stream without building a separate player.
 
 ```bash title="Create stream request"
-curl -X POST https://bintu.nanocosmos.de/stream \
+curl -X POST https://bintu.nanostream.cloud/stream \
   -H "x-bintu-apikey: YOUR_BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -106,7 +106,7 @@ This is the core of the captioning integration. Stream options control the live 
 * **Get stream options** (`GET /stream/{id}/options`): reads back the current configuration, e.g. to render an "active caption settings" summary in your UI.
 
 ```bash title="Enable Live Captions (POST /stream/{id}/options)"
-curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
+curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   -H "x-bintu-apikey: YOUR_BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{

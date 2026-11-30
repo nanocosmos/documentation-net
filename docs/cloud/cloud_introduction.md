@@ -75,7 +75,7 @@ You can use any live encoder, like [OBS](https://www.nanocosmos.net/blog/how-to-
 Example stream ID: **1dec3bbc-758b-4879-a202-7ae877d511ba**
 
 Stream information can be obtained by dashboard or API with
-- API: https://bintu.nanocosmos.de/stream/ **1dec3bbc-758b-4879-a202-7ae877d511ba**
+- API: https://bintu.nanostream.cloud/stream/ **1dec3bbc-758b-4879-a202-7ae877d511ba**
 - Dashboard: https://dashboard.nanostream.cloud/stream/ **1dec3bbc-758b-4879-a202-7ae877d511ba**
 :::
 

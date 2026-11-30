@@ -65,7 +65,7 @@ You can use the API to create a stream with the [Create Stream API call](https:/
 ```bash title="bintu/create_stream.sh"
 BINTU_APIKEY=your-bintu-apikey
 curl --request POST \
-  --url https://bintu.nanocosmos.de/stream \
+  --url https://bintu.nanostream.cloud/stream \
   --header "x-bintu-apikey: $BINTU_APIKEY" \
   --header 'content-type: application/json' \
   --data '{
@@ -118,7 +118,7 @@ import EncoderSetupTabs from './_encoder_setup_tabs.mdx';
 Playing streams is straightforward. You can either copy the playback URL from the dashboard, figure it out through the API, or assemble it yourself:
 
 - [dashboard.nanostream.cloud/playout/[YOUR-STREAM-ID]](https://dashboard.nanostream.cloud/playout/YOUR-STREAM-ID)
-- [http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanocosmos.de&bintu.streamid=[YOUR-STREAM-ID]](http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanocosmos.de&bintu.streamid=YOUR-STREAM-ID)
+- [http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanostream.cloud&bintu.streamid=[YOUR-STREAM-ID]](http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanostream.cloud&bintu.streamid=YOUR-STREAM-ID)
 
 :::warning Secure Organizations
 Please note that for organisations that have `secure` option enabled, you either must be logged in to the dashboard, or if you're using the demo player you must include a token in the URL.
@@ -143,7 +143,7 @@ You can find all the details for the [Get Stream Info API Call](https://api.nano
 BINTU_APIKEY=your-bintu-apikey
 STREAM_ID=your-stream-id-or-streamname
 curl --request GET \
-  --url "https://bintu.nanocosmos.de/stream/${STREAM_ID}?asset_limit=10" \
+  --url "https://bintu.nanostream.cloud/stream/${STREAM_ID}?asset_limit=10" \
   --header "x-bintu-apikey: ${BINTU_APIKEY}" \
   --header "accept: application/json" 
 ```

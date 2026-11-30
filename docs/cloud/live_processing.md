@@ -143,7 +143,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 
 ```js title="bintu/get_stream.sh"
 curl --request GET \
-  --url 'https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID?asset_limit=10' \
+  --url 'https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID?asset_limit=10' \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY'
 ```
 
@@ -245,7 +245,7 @@ When requesting stream details via the **bintu REST API**, the response contains
     // To start a replay session, you will find all assets and urls here
     "replay": [
       {
-        "url": "https://replay.nanocosmos.de/live-replay/demo/?streamname=xsTvy-JgqqV&bintu=bintu.nanocosmos.de",
+        "url": "https://replay.nanocosmos.de/live-replay/demo/?streamname=xsTvy-JgqqV&bintu=bintu.nanostream.cloud",
         "type": "playout",
         "streamId": "YOUR_PASSTHROUGH_ID",
         "streamname": "YOUR_PASSTHROUGH_STREAMNAME"

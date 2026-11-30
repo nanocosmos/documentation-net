@@ -224,7 +224,7 @@ If you don't already have a stream url you can create a new webrtc enabled strea
 <script src="./js/api/bintu/nano.bintu.js"></script>
 
 <script type="text/javascript">
-  var bintu = new Bintu(BintuApiKey, 'https://bintu.nanocosmos.de', true, true);
+  var bintu = new Bintu(BintuApiKey, 'https://bintu.nanostream.cloud', true, true);
 
   var bintuTags = ['newTag, test, webrtc']; // optionally add tags to the stream
     
