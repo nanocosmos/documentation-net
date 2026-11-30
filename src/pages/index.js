@@ -3,6 +3,9 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+// Pages that keep their old URL (SEO alternative B) live at that URL, not at /docs/<id>.
+import OLD_URL_SLUGS from '../data/old-url-slugs.json';
+const docUrl = (id) => OLD_URL_SLUGS[id] || `/docs/${id}`;
 
 /* Page labels, as in the prototype NAV (template.html). */
 import LABEL from '../components/v2/docLabels';
@@ -147,7 +150,7 @@ export default function Home() {
           <p className={styles.h2sub}>Pick the path that matches what you are doing today.</p>
           <div className={styles.paths}>
             {PATHS.map((p) => (
-              <Link key={p.to} className={styles.path} to={p.to}>
+              <Link key={p.to} className={styles.path} to={p.to.startsWith('/docs/') ? docUrl(p.to.slice(6).split('?')[0]) + (p.to.includes('?') ? p.to.slice(p.to.indexOf('?')) : '') : p.to}>
                 <span className={styles.who}>{p.who}</span>
                 <b>{p.title}</b>
                 <span>{p.text}</span>
@@ -167,7 +170,7 @@ export default function Home() {
                 <ul>
                   {s.ids.map((id) => (
                     <li key={id}>
-                      <Link to={`/docs/${id}`}>{LABEL[id]}</Link>
+                      <Link to={docUrl(id)}>{LABEL[id]}</Link>
                     </li>
                   ))}
                 </ul>

@@ -3,6 +3,9 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+// Pages that keep their old URL (SEO alternative B) live at that URL, not at /docs/<id>.
+import OLD_URL_SLUGS from '../data/old-url-slugs.json';
+const docUrl = (id) => OLD_URL_SLUGS[id] || `/docs/${id}`;
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useLocation} from '@docusaurus/router';
 
@@ -41,7 +44,7 @@ function DocLink({id, prefix}) {
   const label = id && docLabel(id, {withContext: true});
   if (!label) return null;
   return (
-    <Link to={`/docs/${id}`}>
+    <Link to={docUrl(id)}>
       {prefix}
       {label}
     </Link>
