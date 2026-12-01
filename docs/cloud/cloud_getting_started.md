@@ -71,12 +71,10 @@ curl --request POST \
   --data '{
     "tags": ["foo", "bar"],
     "processing": [
-      [
-        { "id": "replay", "duration": 30 },
-        { "id": "thumbs", "interval": 45 },
-        { "id": "rec", "duration": null },
-        { "id": "motionclip", "duration": 5, "interval": 30 }
-      ]
+      { "id": "replay", "duration": 30 },
+      { "id": "thumbs", "interval": 45 },
+      { "id": "rec", "duration": null },
+      { "id": "motionclip", "duration": 5, "interval": 30 }
     ]
   }'
 ```

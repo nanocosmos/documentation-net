@@ -114,13 +114,13 @@ curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
     "options": {
       "engine": "deepgram",
       "sourceLanguage": "en",
-      "targetLanguages": ["de"]
+      "targetLanguages": "en,de"
     }
   }'
 ```
 
-:::info Transcription in the source language is automatic
-`targetLanguages` cannot include the same language as `sourceLanguage` (or one of its localized variants) — the API rejects that combination. A transcript in the source language is generated automatically regardless of what you put in `targetLanguages`, so if that's all you want, leave `targetLanguages` empty. Use `targetLanguages` only for languages you want translated *in addition to* the automatic source transcript.
+:::info Transcript and translations
+`targetLanguages` is a comma-separated string, not a JSON array. Add the source language to get the transcript: `sourceLanguage: en` with `targetLanguages: "en,de"` gives the English transcript and a German translation. Default: `en`.
 :::
 
 ---
@@ -164,7 +164,7 @@ https://bintu-vod-eu-02-ak.nanocosmos.de/transcript/{orgHash}/{streamName}/{stre
 
 * **`{orgHash}`:** The first `-`-delimited segment of the stream name (e.g., for a stream name like `XXXXX-12345`, `orgHash` is `XXXXX`). Only the transcript URL needs it — the replay URL takes the stream name alone.
 * **`{streamName}`:** The full stream name (e.g., `XXXXX-12345`).
-* **`{langPair}`:** `{sourceLanguage}-{targetLanguage}`, dash-joined. A stream with `sourceLanguage: en` and `targetLanguages: ["de"]` produces one transcript file per pair: `en-en` (the automatic plain transcript in the source language, generated regardless of `targetLanguages`) and `en-de` (the requested translation). A bare language code on its own does not exist.
+* **`{langPair}`:** `{sourceLanguage}-{targetLanguage}`, dash-joined. A stream with `sourceLanguage: en` and `targetLanguages: "en,de"` produces one transcript file per pair: `en-en` (the transcript in the source language) and `en-de` (the translation). A bare language code on its own does not exist.
 * **`{format}`:** `vtt`, `srt`, or `txt`. All three formats exist side by side for every language pair. No separate lookup is needed.
 
 ### Example CDN Transcript Download URLs

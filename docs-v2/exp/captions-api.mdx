@@ -82,7 +82,7 @@ The same response has a `playout` object with ready-made playback URLs.
 
 :::info
 
-Transcripts are created for every captioned stream. To watch the stream with its captions afterwards, add the `replay` job in Live Processing when you create the stream, or later with `PUT /stream/{id}/processing`. See [Live Processing](../process/live-processing.mdx).
+Transcripts are created for every language in `targetLanguages`. To watch the stream with its captions afterwards, add the `replay` job in Live Processing when you create the stream, or later with `PUT /stream/{id}/processing`. See [Live Processing](../process/live-processing.mdx).
 
 :::
 
@@ -107,10 +107,8 @@ Captions are a stream option group named `captions`.
 | `name` | string | Always `captions` |
 | `options.engine` | string | ASR engine. `deepgram` is the standard engine. |
 | `options.sourceLanguage` | string | Language spoken in the stream, e.g. `en`. See the [language list](../exp/captions.mdx). |
-| `options.targetLanguages` | array of strings | Optional. Translation languages, e.g. `["de", "fr"]`. Leave empty for the source-language transcript only. |
+| `options.targetLanguages` | string | Optional. Comma-separated language codes, e.g. `"en,de"`. The source language gives the transcript, every other code a translation. Default: `en`. |
 
-
-{/* VERIFY: field contradiction. The API guide (Aug 2026) uses `targetLanguages` as a JSON array and says it must not include the source language. The old Live Captions overview lists the field as `targetLanguage (optional)`, and the support reference shows `"targetLanguages": "en,de,es"` as a comma-separated string that includes the source. This page follows the API guide. Confirm against the bintu API spec. */}
 
 
 Transcript plus German translation:
@@ -124,7 +122,7 @@ curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
     "options": {
       "engine": "deepgram",
       "sourceLanguage": "en",
-      "targetLanguages": ["de"]
+      "targetLanguages": "en,de"
     }
   }'
 ```
@@ -135,12 +133,12 @@ Transcript only:
 curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   -H "X-BINTU-APIKEY: YOUR_API_KEY" \
   -H "content-type: application/json" \
-  -d '{"name":"captions","options":{"engine":"deepgram","sourceLanguage":"en"}}'
+  -d '{"name":"captions","options":{"engine":"deepgram","sourceLanguage":"en","targetLanguages":"en"}}'
 ```
 
 :::note
 
-The transcript in the source language is always created. `targetLanguages` must not contain the source language or one of its regional variants (for example `en-US` with source `en`); the API rejects that combination.
+`targetLanguages` is one string, not a JSON array. Put the source language in it to get the transcript: `sourceLanguage` `en` with `targetLanguages` `"en,de"` gives the English transcript and a German translation; `"de"` alone gives only the translation.
 
 :::
 
@@ -273,7 +271,7 @@ To play the replay with captions, use the [Live replay](../exp/replay.mdx) playe
 
 | Status | Meaning | What to do |
 |---|---|---|
-| `400` | Invalid language setup, e.g. the source language in `targetLanguages` | Fix the request body |
+| `400` | Invalid language setup, e.g. an unsupported language code | Fix the request body |
 | `401` | Missing or invalid API key or token | Check the `X-BINTU-APIKEY` header |
 | `403 LiveCaptioningNotEnabled` | AI Live Captions isn't available for the organisation | [Contact support](../help/support.mdx) |
 | `403` | Your role is nanoReadOnly | Use a nanoAdmin or nanoUser account |

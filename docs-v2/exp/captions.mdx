@@ -35,7 +35,7 @@ Because captions are a separate text stream, you decide where and how to show th
 
 ## Languages and engines
 
-The **source language** is the language spoken in the stream. The **target languages** are the translations you want in addition. A transcript in the source language is always created, so you only add target languages for translations.
+The **source language** is the language spoken in the stream. The **target languages** are the translations you want in addition. The Builder Hub always adds the transcript in the source language. With the API, list the source language in `targetLanguages` to get the transcript, too.
 
 The standard engine is **Deepgram**, an ASR engine built for real-time captioning. It supports transcription and translation, so any source language below can be combined with any target language.
 
@@ -153,7 +153,7 @@ curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
     "options": {
       "engine": "deepgram",
       "sourceLanguage": "en",
-      "targetLanguages": ["de"]
+      "targetLanguages": "en,de"
     }
   }'
 ```
@@ -240,7 +240,7 @@ Caption usage is measured as caption session uptime per stream and language. You
 | Captions appear for some languages only | Each language has its own channel. Add the target language to the stream, then restart the stream. |
 | Secure stream: captions or video don't load | The token is valid and not expired, and it is passed in both `caption.token` and `group.security.jwtoken`. |
 | API returns `403 LiveCaptioningNotEnabled` | AI Live Captions isn't available for your organisation. [Contact support](../help/support.mdx); see [Availability](../exp/captions.mdx#availability-and-billing). |
-| API rejects the language setup | `targetLanguages` must not contain the source language or one of its regional variants. |
+| API rejects the language setup | `targetLanguages` is a comma-separated string such as `"en,de"`, not an array, and every code is in the [language list](#languages-and-engines). |
 | No caption files after the stream | Files appear about one to two minutes after the stream ends, and only when the stream was recorded for replay. |
 | Wrong language recognised | The source language doesn't match the speech. Change it and restart the stream. |
 
