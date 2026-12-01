@@ -310,3 +310,19 @@ h1{letter-spacing:-.015em}
 /* Builder Hub sidebar: tools documented on their feature pages open there on the Builder Hub tab */
 .menu .sidebar-hub-tool .menu__link::after{content:"↗";margin-left:auto;padding-left:8px;font-size:.8em;opacity:.55}
 .menu .sidebar-hub-tool .menu__link svg{display:none}
+
+/* The New Analytics Dashboard's ? help button, as it looks on a panel: a blue circle with a question mark */
+.help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  border: 2px solid #0f8dc8;
+  border-radius: 50%;
+  color: #0f8dc8;
+  font-size: 0.85em;
+  font-weight: bold;
+  line-height: 1;
+  vertical-align: middle;
+}

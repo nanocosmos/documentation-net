@@ -1,0 +1,45 @@
+---
+title: "Troubleshooting"
+description: "The Troubleshooting tab: watch one live stream with its playback, ingest and viewer metrics over the last 15 minutes."
+sidebar_label: "Troubleshooting"
+---
+
+**Live performance monitoring:** pick a stream that's live to watch it, with its playback, ingest and all-viewer playout metrics as it plays.
+
+<Figure src="/img/v2/docs/new-dashboard/troubleshooting.png" alt="The Troubleshooting tab" />
+
+Troubleshooting is a tool with a fixed layout: it doesn't use the board time range, filters or toolbar. Its charts always cover the most recent 15 minutes of the stream, and new data appears by itself while you watch.
+
+## Watch a live stream
+
+1. Pick a stream under **Stream name**. The list and the **Live now:** buttons show your streams that are live. Click one to pick it. You can also type any stream name and select **Search**.
+2. The stream plays in the built-in player.
+3. The metrics below fill and keep updating.
+
+The stream name is kept in the address, so you can bookmark or send the view.
+
+## What you see
+
+| Area | What it shows |
+| --- | --- |
+| **Summary strip** | The stream name (with a copy button), the time now in UTC, and the latest ingest values: Bitrate, Max Frame Delay, Stream Time Ratio and Stream Duration. Under Playback (Local player): the latency and framerate of the player on this page. |
+| **More stream details** | The stream group: the passthrough and its transcodes, with resolution, bitrate and frame rate. |
+| **Alert line** | The stream's current ingest alerts, with "How to fix", or "No alerts detected for this stream." If an alert stays after you follow "How to fix", contact [nanocosmos support](https://www.nanocosmos.net/support/). |
+| **Ingest** charts | Max Frame Delay, Stream Time Ratio and Bitrate over the last 15 minutes: how well the source sends. |
+| **Playout (All viewers)** charts | Concurrent Viewers Now, then Latency, Startup Time and Buffering Ratio, one line per player (H5Live, MOQ): how it plays for everyone watching. |
+
+Current values update every 15 s, charts every 30 s, alerts and viewers every 60 s. There's no Refresh button here.
+
+## Reading it
+
+- **Stream time ratio** should stay close to 1. A big deviation points to the source, for example limited upload bandwidth or a busy encoder.
+- **Max frame delay** that keeps rising points to the source too; it raises latency for viewers.
+- Problems in **Ingest** affect every viewer. Problems only in **Playout** point to the viewers' side: their network, region or player.
+
+For the definitions, see [What the metrics mean](../metrics-reference.mdx).
+
+## Good to know
+
+- Live playback needs full access for your account and only works on the dashboard's own address. Otherwise the player says "This stream can't play here". Contact [nanocosmos support](https://www.nanocosmos.net/support/) if you need it.
+- Viewer counts arrive 4–5 minutes late, so the newest minutes are still empty.
+- "Viewers are watching, but their players send no metrics" means the players aren't set up to send [player metrics](../getting-started.mdx).

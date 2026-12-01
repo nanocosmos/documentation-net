@@ -79,6 +79,40 @@ const sidebars = {
       "collapsed": false,
       "items": [
         "analytics/overview",
+        {
+          "type": "category",
+          "label": "New Analytics Dashboard",
+          "collapsible": true,
+          "collapsed": true,
+          "link": {"type": "doc", "id": "analytics/new-dashboard/index"},
+          "items": [
+            "analytics/new-dashboard/getting-started",
+            "analytics/new-dashboard/navigating",
+            "analytics/new-dashboard/widgets",
+            "analytics/new-dashboard/your-tabs",
+            "analytics/new-dashboard/saving-and-sharing",
+            {
+              "type": "category",
+              "label": "The tabs",
+              "collapsible": true,
+              "collapsed": true,
+              "link": {"type": "doc", "id": "analytics/new-dashboard/tabs/index"},
+              "items": [
+                "analytics/new-dashboard/tabs/organization-board",
+                "analytics/new-dashboard/tabs/usage",
+                "analytics/new-dashboard/tabs/performance",
+                "analytics/new-dashboard/tabs/audience",
+                "analytics/new-dashboard/tabs/health",
+                "analytics/new-dashboard/tabs/troubleshooting",
+                "analytics/new-dashboard/tabs/guardian",
+                "analytics/new-dashboard/tabs/custom-widget"
+              ]
+            },
+            "analytics/new-dashboard/metrics-reference",
+            "analytics/new-dashboard/data-and-limits",
+            "analytics/new-dashboard/faq"
+          ]
+        },
         "analytics/dashboard",
         "analytics/metrics",
         "analytics/alerts"

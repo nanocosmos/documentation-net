@@ -1,0 +1,36 @@
+---
+title: "Usage"
+description: "The Usage tab: bytes in and out, the streams behind the volume, AI Live Captions time and historical usage per month."
+sidebar_label: "Usage"
+---
+
+**How much data moved:** bytes in and out over the range, the shape over time, the streams behind the volume, AI Live Captions running time, and bytes per month.
+
+<Figure src="/img/v2/docs/new-dashboard/usage.png" alt="The Usage tab" />
+
+## Default metrics
+
+| Panel | What it tells you | How to use it |
+| --- | --- | --- |
+| **Usage · Bytes (ingest / playout)** | Ingest (sent to nanoStream) and playout (delivered to viewers) per time bucket, with totals. | The shape of your traffic over the day or month. |
+| **World · Usage by country** | Ingest, playout and total bytes per country, on a map with totals. | Where your data is delivered. Click a country for its streams. |
+| **Usage · Bytes by stream** | Bytes per stream in the range, largest first. Switch **Playout / Ingest**; **Group by** IP address, stream, country, city or referrer. | Which streams, places or sites drive your volume. "Found streams" says how many rows there are. |
+| **Captions · Uptime by stream** | AI Live Captions running time per stream. | How long captions ran, per stream. |
+
+## Historical usage
+
+Below the panels, **Historical usage (playout / ingest)** shows bytes per UTC month or year:
+
+<Figure src="/img/v2/docs/new-dashboard/usage-history.png" alt="Historical usage, last 3 months" />
+
+- Pick **Last month**, **Last two months**, **Last 3 months** (default), **Last 6 months** or **Last 12 months**, a quarter, **This year**, **Last year**, or **Custom** months up to 10 years back.
+- **Month / Year** switches the bars between months and years. Year only shows when the range spans two calendar years, and ranges longer than about a year show years only.
+- A chart and a table side by side, with a Total row, CSV and ?.
+- It has its own month picker and ignores the board time range. Only the **Streams** and **Countries** filters apply.
+
+The current month counts sessions that have ended, for example "this month so far: sessions ended by 26 Nov 13:23 UTC". Running sessions are added when they end.
+
+## Good to know
+
+- Usage is booked when a viewing session ends, so sessions still running aren't counted yet.
+- Bytes are shown up to TB, with thousands separators: 8,300.4 TB.

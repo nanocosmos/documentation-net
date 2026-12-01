@@ -1,0 +1,42 @@
+---
+title: "Custom widget"
+description: "Custom widget: build a panel from any metric of the Analytics API and add it to a tab."
+sidebar_label: "Custom widget"
+---
+
+**Build a panel from any metric the API exposes:** set what it shows, preview it, then add it to any board with its settings attached.
+
+<Figure src="/img/v2/docs/new-dashboard/custom-widget.png" alt="The Custom widget builder" />
+
+## Why use it
+
+- To chart a metric with **its own filters**, for example latency for three streams only, next to the board's view of all streams.
+- To use **another chart type**: area, bars, stacked bars, horizontal bars, pie, map, KPI cards with the change against the period before, or a gauge.
+- To get the **API request** behind a chart for your own tools.
+
+## Build one
+
+1. Open it from **Add a metric… → Create a custom widget…** on any board.
+2. Under **Query**, pick a **Category** and a **Metric**.
+3. Set its options: streams, countries, stream tags, events, time range and interval. Each is marked **Required** or **Optional**, with its maximum.
+4. Select **Render** to preview it. After a change, select **Render** again. With nothing changed, the button reads **Render again** and loads the data anew.
+5. Pick a **View / chart type**. This needs no new render.
+
+**cURL** copies the matching API request; put your access token in place of `<YOUR_TOKEN>`. **CSV** downloads the data; <span className="help-icon">?</span> explains the metric.
+
+## Add it to a board
+
+1. Select **+ Add to a board** and pick a tab, or **+ Create a new tab…** to start a tab with this panel.
+2. You get "Added to …. Open that tab to see it."
+
+What goes along: the metric, its filters and the chart type. A panel with its own filters gets " · filtered" in its title.
+
+What doesn't: the time range. On the board, the panel follows the board's time range like every other panel.
+
+On the board, a filter you set in the builder always wins over the board's filter of the same kind. Any filter you didn't set comes from the board.
+
+Like every change to a board, the new panel is yours until you **Save for everyone**. See [Saving and sharing](../saving-and-sharing.mdx).
+
+## Leave the builder
+
+**← Back to …** or the **✕** at the top right takes you back to the board you came from. While you're in the builder, that tab is marked in faded orange.

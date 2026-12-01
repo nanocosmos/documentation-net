@@ -1,0 +1,53 @@
+---
+title: "Guardian"
+description: "The Guardian tab: who plays your streams, by IP address, playback token or user ID, to spot sharing and unknown referrers."
+sidebar_label: "Guardian"
+---
+
+**Find misuse of your streams:** playback by IP address, by playback token or by user id over up to 3 days, with providers, countries, referrers and max concurrency. Open a row for its streams and token details.
+
+<Figure src="/img/v2/docs/new-dashboard/guardian.png" alt="The Guardian tab" />
+
+Guardian is a tool with its own time range and filters: the board time range and filters don't apply here.
+
+## How to use it
+
+1. **Time Range:** select **1 h**, **3 h**, **12 h**, **24 h** or **3 days** under **Last** (applied at once), or enter From and To (UTC). The default is the last 3 full hours; the longest range is 3 days.
+2. **Filter** (optional): pick a type (Stream, Stream Tag, IP, JTI, Referrer, Country, Provider or User), enter a value and select **+ Add**. For Referrer you can also pick suspicious kinds: not starting with "http", starting with "file://", "-" or "null".
+3. Turn on **Calculate max concurrency (slower)** to estimate how many playbacks ran at the same time on one IP, token or user (the highest 10-minute average).
+4. Select **Apply Filters**. Until you do, Guardian says "Your changes aren't applied yet." **Discard** drops them.
+5. Choose **Analyze data based on:** **IP**, **Playback Token** or **User Id**.
+
+## Reading the results
+
+- **Summary cards** at the top: how many IPs, tokens or users, the total playtime and sessions, and the most tokens on one IP (or IPs on one token or user).
+- **The table** lists the top rows by playtime. **Search** finds a value; click a column header to sort; 10 rows per page.
+- **Table columns descriptions** explains every column, including how max concurrency is calculated.
+- **Get CSV** downloads the whole result; <span className="help-icon">?</span> explains the metric and its API.
+
+Click a row for its details:
+
+| View | Details |
+| --- | --- |
+| IP | The top playback tokens used from it, network and origin (providers, countries, referrers, browser), and its top streams |
+| Playback Token | The token's payload (expiry, lifetime, streams, user, domain…), the encoded token with **Copy token**, its revocation status, the IPs that used it, and its top streams |
+| User Id | The user's top playback tokens, each with its revocation status, the IPs they used, providers, countries, referrers and browsers, and the top streams |
+
+A long user id wraps onto up to 3 lines in its column. Hover over it to see it whole, or click it to open it in the cell.
+
+## Signs of misuse
+
+| You see | It may mean |
+| --- | --- |
+| Many tokens on one IP address | A shared or leaked token, or a restreaming server |
+| One token on many IPs | A token shared between viewers |
+| A referrer you don't know | Another site embeds your player |
+| Referrer "-", "null", or not starting with "http" | Playback outside a normal web page |
+| Max concurrency above 2 (orange) | Likely sharing or redistribution |
+| "Exceeded Lifetime By" on a token | Playback went on past the token's expiry |
+
+## Acting on it
+
+- **Revoke a token:** in a token's details, under **Playback Token Revocation**, select **Revoke**. This works when the token was issued as revocable; otherwise it says "Token is not revocable". An expired token can still be revoked for 24 hours after it expired.
+- **Stop a user:** a user id itself can't be blocked. Revoke the user's revocable tokens, or block the IPs they use.
+- **Block an IP:** accounts with Guardian access see **IP Blocking** in an IP's details, with **Block IP** / **Unblock IP** and an optional comment. A block affects new connections and reconnects, takes up to 6 minutes, and is lifted automatically after 24 hours. To get Guardian access, contact sales at [sales@nanocosmos.net](mailto:sales@nanocosmos.net).

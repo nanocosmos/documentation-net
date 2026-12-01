@@ -1,10 +1,10 @@
 ---
 title: "Analytics dashboard tour"
-description: "A page-by-page tour of the nanoStream Analytics dashboard and the Analytics boards in the Builder Hub: filters, pages, widgets, drill-down and export."
+description: "A page-by-page tour of the nanoStream Analytics dashboard at metrics.nanostream.cloud: filters, pages, widgets, drill-down and export."
 sidebar_label: "Analytics dashboard tour"
 ---
 
-This tour walks through the two full analytics views: the **nanoStream Analytics dashboard** at [metrics.nanostream.cloud](https://metrics.nanostream.cloud), and the **Analytics boards in the Builder Hub**. For which view to use when, see the [nanoStream Analytics overview](../analytics/overview.mdx). For what each number means, see [Metrics explained](../analytics/metrics.mdx).
+This tour walks through the **nanoStream Analytics dashboard** at [metrics.nanostream.cloud](https://metrics.nanostream.cloud). The next-generation dashboard at analytics.nanostream.cloud has its own guide: [New Analytics Dashboard](./new-dashboard/index.mdx). For which view to use when, see the [nanoStream Analytics overview](../analytics/overview.mdx). For what each number means, see [Metrics explained](../analytics/metrics.mdx).
 
 
 ## nanoStream Analytics dashboard
@@ -150,52 +150,15 @@ Enter a stream name or tag to list its publishes, with start, end, duration and 
 
 Enter a stream name to find its alerts of the past four weeks, with a detail widget per alert type. See [Alerts, monitoring & email notifications](../analytics/alerts.mdx).
 
-## Analytics boards in the Builder Hub
+## New Analytics Dashboard
 
-In the [Builder Hub](https://builder.nanocosmos.net), **Build › Analytics › View analytics** embeds the next-generation nanoStream Analytics dashboard (analytics-dashboard.nanostream.cloud, planned to succeed metrics.nanostream.cloud in 2027) when you're signed in, with your organisation's own numbers. Guests and accounts without traffic yet can open **Analytics with sample data**, the same boards filled with numbers from an invented account. Every number comes from the Analytics API v2. Who sees which, and how to open each, is on the [nanoStream Analytics overview](../analytics/overview.mdx#where-to-look).
+The next-generation nanoStream Analytics dashboard at [analytics.nanostream.cloud](https://analytics.nanostream.cloud), planned to succeed metrics.nanostream.cloud in 2027, has its own guide: [New Analytics Dashboard](./new-dashboard/index.mdx). It covers its tabs (**Organization Board**, **Usage**, **Performance**, **Audience**, **Health**, **Troubleshooting**, **Guardian**), filters, panels, your own tabs, and saving and sharing.
 
-The board you're on is part of the hub's address, so a link opens the same board.
-
-### Boards
-
-| Board | Answers |
-|---|---|
-| My Board | The metrics you pick yourself |
-| Usage | How much data moved: bytes in and out, the streams behind them, bytes per month. Volumes, not billing. |
-| Performance | How playback felt: latency, startup time, buffering, watch time, per country, per stream and ABR |
-| Audience | Who watched and from where: peak concurrent viewers, countries, browser and OS, referrers, caption languages |
-| Health | What needs attention: current ingest alerts and advices, playback start success, start errors, stop reasons, player error codes |
-
-**Troubleshooting**, **Guardian** and **Alerts** boards appear when they are enabled for your organisation. Click **New Tab** to make a board of your own; in the sample, boards and tabs are saved in your browser.
-
-### Filters
-
-The **Filters** bar applies to every panel that accepts them, and is shared by all boards.
-
-- **Time range:** Last 15 minutes, Last hour, Last 12 hours, Last 24 hours, Last 7 days, Last 30 days, Today, Yesterday, This week, Last week, This month, Last month, or a custom From/To in UTC.
-- **Interval:** minute, hour, day, week, month or year.
-- **Streams**, **Tags**, **Countries**, **Events:** only the filters the board's panels accept are shown.
-
-On the right: **Add a metric**, **Auto-refresh** (off, 30s, 1m, 5m, 15m, 30m or 1h), **Refresh**, and **Reset board to default**.
-
-### Panels
-
-| Control | What it does |
-|---|---|
-| ⋮⋮ | Drag to move the panel |
-| Chart / Table / Map | Switch the view |
-| CSV | Download the data with the API's raw values and units |
-| Board | Pin the panel to its own time range |
-| ? | What the metric means, and the API route behind it |
-
-Click any point, bar, slice or country to **drill down**: the same request per stream, and the raw API record. Map panels support zoom and a table view.
-
-### Add metrics
-
-Add metrics to a board with **Add a metric…**, or build your own with **Custom widget** at the end of that list. To pull the same numbers into your own systems, use the [Analytics API](../api/analytics.mdx).
+In the [Builder Hub](https://builder.nanocosmos.net), **Build › Analytics › View analytics** embeds it when you're signed in, with your organisation's own numbers. Guests and accounts without traffic yet can open **Analytics with sample data**, the same boards filled with numbers from an invented account. Who sees which, and how to open each, is on the [nanoStream Analytics overview](../analytics/overview.mdx#where-to-look).
 
 ## Next steps
 
+- [New Analytics Dashboard](./new-dashboard/index.mdx)
 - [Metrics explained](../analytics/metrics.mdx)
 - [Alerts, monitoring & email notifications](../analytics/alerts.mdx)
 - [Analytics API](../api/analytics.mdx)

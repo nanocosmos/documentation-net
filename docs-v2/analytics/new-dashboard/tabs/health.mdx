@@ -1,0 +1,54 @@
+---
+title: "Health"
+description: "The Health tab: current ingest alerts and advice, playback start success, start errors, stop reasons and error codes."
+sidebar_label: "Health"
+---
+
+**What needs attention:** live ingest alerts and advice right now, playback start success over time, the errors and stop reasons behind a dip, and player error codes.
+
+<Figure src="/img/v2/docs/new-dashboard/health.png" alt="The Health tab" />
+
+## Default metrics
+
+| Panel | What it tells you | How to use it |
+| --- | --- | --- |
+| **Alerting · Ingest stream alerts/advices** | Alerts and advice for your live ingests over the last 5 minutes, per stream, most severe first. | Act on anything critical first. "How to fix" under an alert says what to do. |
+| **Playback start success · Ratio** | The share of playbacks that started without an error, over time. | Should stay close to 100 %. A dip means viewers couldn't start watching. |
+| **Playback start errors · Errors** | The error codes and messages behind failed starts, with counts. | What went wrong in the dip. |
+| **Stop Reasons** | Why playbacks ended over time, each reason with a category: critical, warning, expected or unknown. | A rise in critical reasons points to a problem; "expected" ones are part of normal playback. |
+| **Error Codes** | Player error codes over time, by category. | "Expected" codes start hidden; click them in the legend to show them. Click a bar for what each code means and what to do. |
+
+Everything except the alert list needs [player metrics](../getting-started.mdx).
+
+## Ingest alerts
+
+<Figure src="/img/v2/docs/new-dashboard/alerts.png" alt="The alert list" />
+
+The alert list always shows **now**: the last 5 minutes, about 4 minutes behind real time. It ignores the board time range. Every alert type, its code and its thresholds are described in the [Alerts documentation](../../alerts.mdx#alert-codes).
+
+The list shows two kinds of entries.
+
+**Alerts**, for example:
+
+- Two ingests on one stream name
+- A stream that keeps restarting
+- An ingest that is connected but sends no data
+- A poor stream time ratio
+- Persistent frame delay or stalls
+
+**Advice**, for example: use ABR (adaptive bitrate) for a high-bitrate stream that doesn't use it yet.
+
+- The chips at the top (**All**, **Critical**, **Moderate**, **Minor**, **Advice**) filter the list.
+- Each alert shows its alert code, for example **Code 22000** for a stream that keeps restarting. Click it to open the description of that alert in the Alerts documentation.
+- **since …**, for example "since 13 min", says how long the alert has been going on.
+- The copy icon next to a stream name copies it, for example to paste into [Troubleshooting](troubleshooting.mdx).
+
+## Reading a dip
+
+When playback start success drops:
+
+1. Look at **Playback start errors** for the error codes in that range.
+2. Check **Stop Reasons** and **Error Codes** for the same time.
+3. Click the dip or a bar for its details. For error codes, the details say what each code means and what to do.
+
+Playback start success and errors are measured across all your playbacks, so the stream, country, tag and event filters don't apply to them.
