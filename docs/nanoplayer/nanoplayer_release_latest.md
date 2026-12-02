@@ -6,32 +6,24 @@ sidebar_label: Latest
 
 # **NanoPlayer - Release Overview**
 
-## Please find more about the **MoQ playback mode** feature in our [documentation](https://docs.nanocosmos.net/docs/nanoplayer/nanoplayer_feature_moq/)
+## Find out more about the **MOQ playback mode** in our [documentation](https://docs.nanocosmos.net/docs/nanoplayer/nanoplayer_feature_moq/)
 
-## For easy-to-use migration follow our [guide](https://docs.nanocosmos.net/docs/nanoplayer/nanoplayer_v5_migration_guide)
+## For an easy migration, follow our [guide](https://docs.nanocosmos.net/docs/nanoplayer/nanoplayer_v5_migration_guide)
 
-## **[5.1.0]**
+## **[5.1.1]**
 
 ### **Release Notes**
 
-This release makes configuring non-default domains simpler with the new `config.source.general.baseDomain` setting, which lets you configure all domains via a single value. The screen wake lock is now renewed after the browser has released it. Configuration related warning events during player setup have been improved.
+This release fixes an issue with MOQ playback on Android that could cause delayed audio after the initial unmute.
 
 ### **Changelog**
 
-### Added
-
-- new config setting `config.source.general.baseDomain`, allowing configuring all domains via a single value
-
 ### Fixed
 
-- screen wake lock not being renewed after it has been released by the browser
+- delayed MOQ audio playback after the initial unmute on Android
 
-### Improved
+### **Release Package 5.1.1**
 
-- configuration related warning events during player setup
-
-### **Release Package 5.1.0**
-
-- [5.1.0](https://files.nanocosmos.de/index.php/s/WFD96Yi6mpCQQg8)
+- [5.1.1](https://files.nanocosmos.de/index.php/s/jH28grSa3ofdBRG)
 - [latest 5.x](https://files.nanocosmos.de/index.php/s/y4e2axW7s8qEtJb)
 - [latest](https://files.nanocosmos.de/index.php/s/2tpCzgRjNEZDzeP)

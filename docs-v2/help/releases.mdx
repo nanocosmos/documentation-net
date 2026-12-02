@@ -10,7 +10,7 @@ This page lists the current version of each nanocosmos component and summarises 
 
 | Component | Latest version | Notes |
 |---|---|---|
-| nanoStream Player | 5.1.0 | Current major version. MOQ (Media over QUIC) playback since 5.0.0 |
+| nanoStream Player | 5.1.1 | Current major version. MOQ (Media over QUIC) playback since 5.0.0 |
 | nanoStream Player v4 (legacy) | 4.31.2 | Maintenance releases only. See [Legacy & retired docs](../help/legacy.mdx) |
 | nanoStream Webcaster | 6.2.4 (2026-08-26) | Current major version is v6 |
 | Analytics API | 2.36.0 | MOQ playback statistics |
@@ -18,21 +18,20 @@ This page lists the current version of each nanocosmos component and summarises 
 | nanoStream Dashboard | v5 | Web console; no version to install |
 
 
-{/* VERIFY: release dates for nanoStream Player 5.1.0 / 4.31.2 and Analytics 2.36.0 / 2.34.0 are not stated on the source pages (page "last updated" dates: Player 5.1.0 = 2026-10-30, Player 4.31.2 = 2026-05-20, Analytics = 2026-11-03). */}
+{/* VERIFY: release dates for nanoStream Player 5.1.1 / 4.31.2 and Analytics 2.36.0 / 2.34.0 are not stated on the source pages (page "last updated" dates: Player 5.1.1 = 2026-12-02, Player 4.31.2 = 2026-05-20, Analytics = 2026-11-03). */}
 
 
 ## nanoStream Player
 
-### 5.1.0 (latest)
+### 5.1.1 (latest)
 
-- **Added:** `config.source.general.baseDomain` lets you set all non-default domains with one value, instead of configuring each domain separately.
-- **Fixed:** the screen wake lock is renewed after the browser has released it.
-- **Improved:** configuration warning events during player setup.
+- **Fixed:** delayed MOQ audio playback after the initial unmute on Android
 
 ### Recent 5.0.x releases
 
 | Version | Summary |
 |---|---|
+| 5.1.0 | New `config.source.general.baseDomain` sets all domains with one value; fixes the screen wake lock not being renewed after the browser releases it; better configuration warning events during player setup |
 | 5.0.13 | Fixes stalls in MSE playback caused by specific SourceBuffer errors; media error recovery now restores playback |
 | 5.0.11 | MOQ: unmuted audio when the iOS silent switch is on; faster first ABR switch-up |
 | 5.0.10 | MOQ: better compatibility with H.264 "High 10" and "High 4:2:2" streams in Safari on macOS and iOS |
