@@ -1,0 +1,74 @@
+---
+title: "FAQ"
+description: "Answers to common questions about the New Analytics Dashboard."
+sidebar_label: "FAQ"
+---
+
+## Data
+
+**A panel says "No data available".**
+Check the time range and filters first. For player panels, make sure your player sends metrics. For the last few minutes, wait: data arrives late (see [Data notes and limits](data-and-limits.mdx)).
+
+**The newest point on a chart is low or missing.**
+That minute isn't complete yet. Refresh in a few minutes.
+
+**My filter doesn't change a panel.**
+The panel can't use that filter; it says so with a "⊘ … not applied to this panel" line. See [Reading a panel](widgets.mdx).
+
+**My numbers don't match my invoice.**
+The dashboard shows delivery volumes, booked when sessions end. Billing is calculated separately.
+
+**Per-stream values don't add up to the total.**
+Latency, buffering and other ratios are averages. Each row is that stream's own figure; only amounts like bytes add up.
+
+**Concurrent viewers looks too low for a whole day.**
+It's the peak at one moment in each bucket, not the number of people who watched over the day.
+
+## Tabs and boards
+
+**My colleague doesn't see my change.**
+You haven't saved it for everyone yet. The board's corner says "Latest changes saved in this browser only" (or "Saved in this browser only" on a new tab). Select **Save for everyone**. See [Saving and sharing](saving-and-sharing.mdx).
+
+**Someone changed our board.**
+Boards belong to your organisation; anyone in it can change and save them. A strip says what changed since your last visit. There's no undo for a colleague's save. On a standard tab, **Reset board to default** and **Save for everyone** put it back the way it shipped, not the way it was before.
+
+**I deleted a tab by mistake.**
+Select **Undo** within 3 seconds, before you leave the tab. After that a saved tab is gone for everyone; create it again.
+
+**My unsaved changes are gone.**
+They're kept in the browser you made them in. Another browser or computer doesn't have them. If a colleague saved the same tab in the meantime, your older changes to it were dropped; a note says so.
+
+**I can't add a metric: it's greyed out.**
+It's already on this board. To add it again with other filters or another chart type, use [Custom widget](tabs/custom-widget.mdx).
+
+**+ New Tab is gone.**
+Your organisation has 12 tabs of its own, the maximum. Delete one you no longer need.
+
+**My panel looks different for my colleague.**
+Settings you change on a panel (view, own time range, picked stream, group by) are personal. A shared link carries yours along.
+
+## Time range and refresh
+
+**Refresh says "Past range: nothing to refresh".**
+Every range on view ended more than 15 minutes ago, so there's nothing new to load. Pick a preset again or select **Now**.
+
+**A shared link shows old data.**
+Every link carries fixed From and To dates, so it shows the same minutes you saw. To see newer data, pick a preset or select **Now** after opening it. **Lock time range** only matters for Today, This week and This month: on, the link ends when you copied it; off, it covers the whole period.
+
+**"The link's time range couldn't be used … Showing Last 24 hours instead."**
+The link's dates can't be used: unreadable, a From in the future, To before From, or outside 2 minutes to 10 years. The message says which. Pick the range again.
+
+## Errors
+
+**"The service is busy right now." or "This took too long."**
+Try again in a minute, or use a shorter time range.
+
+**"Your account doesn't have access to this data."**
+Your account lacks access to that feature. Contact support.
+
+**Live playback doesn't start on the Troubleshooting tab.**
+Live playback needs full access for your account. Contact support if you need it.
+
+## Still stuck?
+
+Contact [nanocosmos support](https://www.nanocosmos.net/support/) with the tab, time range and stream name. A **Share → Copy link** of the tab helps us see what you see, and the version in the footer tells us which dashboard you have.

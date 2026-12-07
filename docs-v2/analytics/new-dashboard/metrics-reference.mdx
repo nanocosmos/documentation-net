@@ -1,0 +1,40 @@
+---
+title: "What the metrics mean"
+description: "What the core metrics of the New Analytics Dashboard mean, their coloured labels, and how KPI cards combine values."
+sidebar_label: "What the metrics mean"
+---
+
+The core metrics, what they mean and why they matter. Every panel's <span className="help-icon">?</span> has the full text and the API reference for that metric.
+
+For example, the <span className="help-icon">?</span> on the Latency panel opens this:
+
+<Figure src="/img/v2/docs/new-dashboard/widget-help.png" alt="The ? on the H5Live Latency panel: About this metric, with What it measures, How to read it and Potential use cases" />
+
+## Core metrics
+
+| Metric | Unit | What it means | Why it matters |
+| --- | --- | --- | --- |
+| Concurrent viewers | viewers | The most viewers watching at the same moment in each time bucket. A peak, not a total or an average. | Shows the size of your audience at its busiest. |
+| Bytes (ingest / playout) | GB, TB | Data sent into nanoStream (ingest) and delivered to viewers (playout). Booked when a session ends. | Tracks delivery volume. |
+| Latency | s | How far behind live viewers are, measured by the player. Average and median. | The main promise of real-time streaming. |
+| Startup time | s | From when the player starts loading until the first frame shows. Average and median. | Slow starts make viewers give up before playback begins. |
+| Buffering ratio | % | The share of a playback spent waiting rather than watching: buffering time × 100 ÷ play time. | Stalls are the most visible quality problem. |
+| Playtime | s | How long viewers watch per playback. Average and median; the median is more reliable, because a few very long sessions pull the average up. | Follows engagement; a sudden drop can point to quality problems. |
+| Playback start success | % | Share of playbacks that started without an error: (all playbacks − failed starts) × 100 ÷ all playbacks. A start fails when playback ends with an error within 10 s; stopping after a pause doesn't count. | A dip means viewers couldn't start watching. |
+| Stream time ratio | ratio | Elapsed real time against stream time, over a 15-second window. A steady 1 is ideal; small changes are normal. | A big deviation from 1 points to the source, such as limited bandwidth or high encoder CPU load, and makes higher latency for viewers more likely. |
+| Max frame delay | ms | The longest delay of frames arriving at the ingest server in the last full minute, worked out from how regularly frames arrive. | A high value points to the source, such as limited bandwidth or high encoder CPU load. It raises latency and can cause buffering and audio out of sync with video. |
+| ABR switches | count | The number of ABR (adaptive bitrate) quality switches per country, in total and by the quality level switched to (Highest to Low). | Many switches mean changing network conditions; switches mostly to low levels point to bandwidth that can't hold your higher profiles. |
+
+## Reference levels
+
+Latency, startup time and buffering ratio show a coloured label next to the value, such as **Real-time latency** or **Smooth playback**, and a verdict line under the value. Their charts show shaded bands, with a dotted line marking the optimal level, so you can judge a value at a glance.
+
+## One number for a whole time range (KPI cards)
+
+A KPI card, a chart type in [Custom widget](tabs/custom-widget.mdx), shows a single number for the whole time range. How it gets that number depends on the metric:
+
+| Metric | The card shows |
+| --- | --- |
+| Amounts: bytes, playback counts, AI Live Captions time | The **total** over the range |
+| Concurrent viewers | The **peak**: the most viewers at the same moment |
+| Everything else: latency, playtime per playback, ratios, bitrates | The **average** over the range |

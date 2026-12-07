@@ -1,0 +1,123 @@
+---
+title: "Finding your way around"
+description: "Tabs, time range, interval, filters, the toolbar, Refresh and the address bar of the New Analytics Dashboard."
+sidebar_label: "Finding your way around"
+---
+
+Each tab is a **board**: a set of panels that answer one question. All boards share one **time range** and one set of **filters**. Change them once, and every panel on every board follows, with two exceptions:
+
+- A panel you gave its own time range keeps that range.
+- A panel ignores a filter it can't use. It then shows a line such as **"⊘ Event filter not applied to this panel"**.
+
+## The tab bar
+
+<Figure src="/img/v2/docs/new-dashboard/tab-bar.png" alt="The tab bar" />
+
+| Tab | The question it answers |
+| --- | --- |
+| [Organization Board](tabs/organization-board.mdx) | What does our team want to watch closely? |
+| [Usage](tabs/usage.mdx) | How much data moved? |
+| [Performance](tabs/performance.mdx) | How did playback feel? |
+| [Audience](tabs/audience.mdx) | Who watched, and from where? |
+| [Health](tabs/health.mdx) | What needs attention? |
+| [Troubleshooting](tabs/troubleshooting.mdx) | What is happening on this stream right now? |
+| [Guardian](tabs/guardian.mdx) | Is anyone misusing my streams? |
+| **+ New Tab** | Creates a new, empty tab of your own. See [Your own tabs](your-tabs.mdx). |
+
+- The tab you are on has an orange background. The other tabs have white text on the blue bar.
+- When you switch to another tab, your time range and filters stay the same. You don't need to set them again.
+- At the top of each tab, one line says what the tab is for.
+- Too many tabs for one row?
+  - On a computer, they wrap to a second row.
+  - On a phone, swipe the row sideways.
+
+Troubleshooting and Guardian are tools, not boards: they have their own controls and don't use the board time range and filters.
+
+## Time range
+
+<Figure src="/img/v2/docs/new-dashboard/controls.png" alt="Time range, filters and toolbar" />
+
+**All times are UTC**: in the picker, charts, tables and CSV files. The default is the last 24 hours.
+
+- **Last:** 15 min, 1 h, 12 h, 24 h, 7 d, 30 d.
+- **Period:** Today, Yesterday, This week, Last week, This month, Last month. Weeks start on Monday. Today, This week and This month cover the whole period, so the part after now is empty.
+- **From / To:** type a date and time as `DD/MM/YYYY HH:MM` (24 h), for example `26/02/2027 23:40`, and press Enter. Or open the calendar next to the field.
+- **Now** (next to To) sets To to the current minute.
+
+<Figure src="/img/v2/docs/new-dashboard/calendar.png" alt="The calendar" />
+
+The calendar picks the day, the hour and the minute. **Today** jumps to today. **Done** applies the day and time; **Cancel** closes the calendar without changing the field. From can't be after now, and To can't be before From; those days are greyed out. To can be after now, like the end of This week: the part after now just stays empty. On a phone the calendar opens just under its field, as wide as the screen.
+
+If a date can't be used, the reason shows in orange next to the field, for example "Must be after From." or "Use 2 minutes to 10 years.".
+
+### Interval
+
+**Interval** sets how much time one point or bar covers: minute, hour, day, week, month or year. Only intervals that fit the range are offered. A range must cover at least two intervals, and at most:
+
+| Interval | Longest range |
+| --- | --- |
+| minute | 12 hours |
+| hour | 7 days |
+| day | 92 days |
+| week | 25 weeks |
+| month | 2 years |
+| year | 10 years |
+
+**The dates hold still.** A preset such as "Last 24 hours" is written as fixed From and To dates when you pick it. A reload, a bookmark or a link shows those same minutes. To see newer data, pick the preset again, or select **Now**.
+
+Each preset picks a sensible interval: minute for 15 min and 1 h, hour for 12 h, 24 h, Today and Yesterday, and day for the longer ones.
+
+## Filters
+
+| Filter | How it combines | How to set it |
+| --- | --- | --- |
+| **Streams** | any of | Type a stream name and press Enter. The name is checked first: "✓ Valid — press Enter to add", "✕ Not found" or "✕ Not a valid stream name". |
+| **Countries** | any of | Pick from the list, ordered by activity. |
+| **Stream Tags** | all of | Pick your [stream tags](../../process/tags.mdx). A stream needs every picked tag. |
+| **Events** | any of | Pick from the events in the time range. |
+
+- Filters apply by themselves: a list when its dropdown closes, a stream when it's added.
+- You can type a value that isn't in a list and choose **Add "…"**.
+- **Clear filters** (top right of the Filter card) removes all filters. The time range stays.
+- A filter only shows when at least one panel on the tab uses it, or when you've set it.
+
+A panel that can't use a filter you set says so under its range, for example **"⊘ Event filter not applied to this panel"**. Its numbers are then for all events, not just the one you picked. See [Reading a panel](widgets.mdx).
+
+## The toolbar
+
+Under the filters, every board has the same toolbar:
+
+<Figure src="/img/v2/docs/new-dashboard/toolbar.png" alt="The toolbar" />
+
+| Button | What it does | Read more |
+| --- | --- | --- |
+| ![Add a metric…](/img/v2/docs/new-dashboard/btn-add-metric.png) | Opens the list of metrics; click one to add it as a panel to this board. | [Your own tabs](your-tabs.mdx) |
+| ![Reset board to default](/img/v2/docs/new-dashboard/btn-reset.png) | On a standard tab: puts it back the way it shipped. It asks first. | [Your own tabs](your-tabs.mdx) |
+| ![Clear tab](/img/v2/docs/new-dashboard/btn-clear-tab.png) | On your own tab, in the same place: removes all its panels, with Undo. | [Your own tabs](your-tabs.mdx) |
+| ![Share](/img/v2/docs/new-dashboard/btn-share.png) | Opens a dialog with a link to this tab, its time range, filters and panel settings, and **Copy link**. | [Saving and sharing](saving-and-sharing.mdx) |
+| ![Refresh](/img/v2/docs/new-dashboard/btn-refresh.png) | Opens a menu: **Refresh now**, or auto-refresh on a timer. | [Refresh](#refresh), below |
+
+### Refresh
+
+<Figure src="/img/v2/docs/new-dashboard/refresh.png" alt="The Refresh menu" />
+
+- **Refresh now** loads every panel again for the same From and To, so data that arrived late fills in. A panel with its own preset range (for example "Last hour") moves on to the current minute. To move the whole board to now, pick the preset again or select **Now**.
+- **Auto-refresh** repeats that every 30 s, 1 m, 5 m, 15 m, 30 m or 1 h. While it runs the button reads, for example, **Every 5m**.
+- Auto-refresh is off when you open the dashboard. It pauses while the browser tab is hidden, and it's never part of a shared link.
+- When every range on view ended more than 15 minutes ago, the button reads **Past range: nothing to refresh**. Pick a preset again or select **Now** to see new data.
+
+## The address bar
+
+The address in your browser's address bar always holds the tab, the From and To dates, the interval, the filters, and any panel settings you changed. It also names your organisation; that's for information only and gives nobody access.
+
+<Figure src="/img/v2/docs/new-dashboard/address-bar.png" alt="The parts of a dashboard address" />
+
+So:
+
+- **Reload** shows the same view, with the same dates.
+- **Bookmark** a view to come back to it. The bookmark keeps its dates; pick a preset again for the latest data.
+- **Copy the address** and you've copied the view. **Share** does this for you. See [Saving and sharing](saving-and-sharing.mdx).
+
+## Next
+
+[Reading a panel](widgets.mdx)
