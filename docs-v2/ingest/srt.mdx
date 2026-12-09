@@ -5,7 +5,7 @@ sidebar_label: "SRT ingest"
 slug: "/cloud/srt_ingest"
 ---
 
-SRT (Secure Reliable Transport) is a UDP-based protocol built for unpredictable networks. It retransmits lost packets, adapts to jitter and encrypts the transport, so it is a good choice for long distances, mobile uplinks or shaky venue internet. In nanoStream, SRT is an ingest protocol: viewers still watch over MOQ or H5Live with the nanoStream Player. SRT ingest is always enabled and available for all organisations; no activation is needed.
+SRT (Secure Reliable Transport) is a UDP-based protocol built for unpredictable networks. It retransmits lost packets, adapts to jitter, so it is a good choice for long distances, mobile uplinks or shaky venue internet. In nanoStream, SRT is an ingest protocol: viewers still watch over MOQ or H5Live with the nanoStream Player. SRT ingest is always enabled and available for all organisations; no activation is needed.
 
 ## Before you start
 
@@ -126,7 +126,11 @@ Encoder-side AMF metadata (`onFI`) is an RTMP feature and is not available over 
 
 ## Encryption
 
-SRT ingest is encrypted on the transport, similar to TLS. You don't set a passphrase or key length in your encoder. Together with RTMPS and WHIP over HTTPS, it is one of the encrypted ingest options described on [Ingest security](../ingest/security.mdx).
+SRT ingest on nanoStream is **not encrypted**. The ingest servers do not support an SRT passphrase, so do not set `passphrase` or `pbkeylen` in your encoder. The video and audio payload is not AES-encrypted. The stream ID, including any `passcode` you add to it, is sent in the clear during the SRT handshake. It is not protected in transit.
+
+An [ingest webhook](../ingest/security.mdx) or a passcode controls *who* may publish. It does not encrypt anything.
+
+If you need encrypted ingest, use RTMPS (TLS) or WHIP / nanoStream Webcaster (HTTPS and WebRTC). See [Ingest security](../ingest/security.mdx).
 
 
 ## Check playback

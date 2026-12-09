@@ -5,7 +5,7 @@ sidebar_label: SRT Ingest
 description: How to set up SRT ingest with nanoStream Cloud including stream ID rules, ingest URLs, OBS examples, playback info, and troubleshooting tips.
 ---
 
-The Secure Reliable Transport (SRT) protocol is a modern, UDP-based streaming protocol designed to ensure **low latency**, **resilience**, and **secure delivery** of live video across unpredictable networks. By combining retransmission, adaptive latency, encryption, and congestion control, SRT offers a robust way to transport real-time media, even over long distances or unstable internet connections.
+The Secure Reliable Transport (SRT) protocol is a modern, UDP-based streaming protocol designed to ensure **low latency**, **resilience**, and reliable delivery of live video across unpredictable networks. By combining retransmission, adaptive latency, and congestion control, SRT offers a robust way to transport real-time media, even over long distances or unstable internet connections.
 
 While SRT is used exclusively as an **ingest** protocol in nanoStream Cloud, playback is performed via **H5Live** (ultra-low latency HTML5 playback) or **RTMP**. This hybrid workflow enables high-quality global ingest while maintaining ultra-low-latency delivery on all platforms.
 

@@ -32,13 +32,13 @@ Each layer reinforces the others. Tokens stop casual link sharing; Guardian and 
 ## Encryption
 
 - **Playback:** the nanoStream Player and the nanoStream Webcaster always connect over HTTPS/TLS. MOQ runs over QUIC, which is encrypted by design.
-- **Ingest:** use encrypted ingest for anything public or in production.
+- **Ingest:** use encrypted ingest (RTMPS or WHIP) for anything public or in production. SRT ingest is not encrypted.
 
 | Ingest protocol | Example endpoint | Encrypted |
 |---|---|---|
 | RTMP | `rtmp://bintu-stream.nanocosmos.de:1935/live/<STREAM_NAME>` | No |
 | RTMPS | `rtmps://bintu-stream.nanocosmos.de:1937/live/<STREAM_NAME>` | Yes |
-| SRT | `srt://bintu-srt.nanocosmos.de:5000?streamid=push:<STREAM_NAME>&...` | Yes |
+| SRT | `srt://bintu-srt.nanocosmos.de:5000?streamid=push:<STREAM_NAME>&...` | No |
 
 See [Ingest security](../ingest/security.mdx) for details.
 
