@@ -5,7 +5,7 @@ sidebar_label: "SRT ingest"
 slug: "/cloud/srt_ingest"
 ---
 
-SRT (Secure Reliable Transport) is a UDP-based protocol built for unpredictable networks. It retransmits lost packets, adapts to jitter and encrypts the transport, so it is a good choice for long distances, mobile uplinks or shaky venue internet. In nanoStream, SRT is an ingest protocol: viewers still watch over MOQ or H5Live with the nanoStream Player. SRT ingest is always enabled and available for all organisations; no activation is needed.
+SRT (Secure Reliable Transport) is a UDP-based protocol built for unpredictable networks. It retransmits lost packets and adapts to jitter, so it is a good choice for long distances, mobile uplinks or shaky venue internet. In nanoStream, SRT is an ingest protocol: viewers still watch over MOQ or H5Live with the nanoStream Player. SRT ingest is always enabled and available for all organisations; no activation is needed.
 
 ## Before you start
 
@@ -123,11 +123,6 @@ In this URL, `latency` and `timeout` are in **microseconds**, as OBS expects the
 ## Timecode and metadata
 
 Encoder-side AMF metadata (`onFI`) is an RTMP feature and is not available over SRT. Server-side timecode injection works with SRT. See [Stream tags & metadata](../process/tags.mdx).
-
-## Encryption
-
-SRT ingest is encrypted on the transport, similar to TLS. You don't set a passphrase or key length in your encoder. Together with RTMPS and WHIP over HTTPS, it is one of the encrypted ingest options described on [Ingest security](../ingest/security.mdx).
-
 
 ## Check playback
 

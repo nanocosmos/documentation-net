@@ -1,6 +1,6 @@
 ---
 title: "Ingest security"
-description: "Protect who can publish to your streams — encrypted ingest with RTMPS and SRT, and ingest webhooks that allow or reject every publish attempt."
+description: "Protect who can publish to your streams — encrypted ingest with RTMPS and WHIP, and ingest webhooks that allow or reject every publish attempt."
 sidebar_label: "Ingest security"
 slug: "/cloud/how_to_setup_ingest_security"
 ---
@@ -15,7 +15,7 @@ Plain RTMP sends audio and video unencrypted. For any public, external or produc
 |---|---|---|
 | RTMP | `rtmp://bintu-stream.nanocosmos.de:1935/live/XXXXX-YYYYY` | No |
 | RTMPS | `rtmps://bintu-stream.nanocosmos.de:1937/live/XXXXX-YYYYY` | Yes (TLS) |
-| SRT | `srt://bintu-srt.nanocosmos.de:5000?streamid=push:XXXXX-YYYYY&...` | Yes |
+| SRT | `srt://bintu-srt.nanocosmos.de:5000?streamid=push:XXXXX-YYYYY&...` | No |
 | WHIP / nanoStream Webcaster | `https://bintu-webrtc.nanocosmos.de/p/webrtc?...` | Yes (HTTPS signalling, WebRTC media) |
 
 For streams with live transcoding or Live Processing, RTMPS uses the transcoding host: `rtmps://bintu-vtrans.nanocosmos.de:1937/live`. All hosts and ports are on [Ingest overview](../ingest/overview.mdx).
