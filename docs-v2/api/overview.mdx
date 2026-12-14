@@ -171,7 +171,6 @@ There is still no need to poll tightly: use [webhooks](../api/webhooks.mdx) to l
 | `401` on the REST or Real-Time API | Missing, expired or malformed key or token | Check the header name and the token's `exp` |
 | `403` on the REST API | Key of another organisation, or a malformed stream name | Use the key of the organisation that owns the stream |
 | `403` with `105002` on the Analytics API | Your plan or user role does not include that route | Use a higher-tier account or ask support |
-| `403` with `105003` on the Analytics API | Route is only available in the Analytics dashboard | Use the dashboard for that view |
 | Token rejected after a while | Token expired | Mint a new one; keep lifetimes short and rotate automatically |
 
 ## Next steps

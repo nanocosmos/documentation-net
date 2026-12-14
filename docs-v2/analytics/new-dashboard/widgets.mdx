@@ -92,7 +92,7 @@ After **Couldn't load this data.**, the panel says why:
 | Your session has ended. Please sign in again. | Sign in again. |
 | Your account doesn't have access to this data. | Contact support. |
 | Something went wrong. Please try again. | Select **Try again**. If it keeps happening, contact support. |
-| Another reason, for example "The maximum time range duration is 15 days." | The API didn't accept the request. Change the time range or filters as the reason says. |
+| Another reason, for example "The time range is too long: the maximum time range duration is 92 days" | The API didn't accept the request. Change the time range or filters as the reason says. |
 
 ## Panels that work differently
 
@@ -102,7 +102,7 @@ Most panels follow the board's time range and filters. Some can't, because of wh
 
 <Figure src="/img/v2/docs/new-dashboard/single-stream.png" alt="A single-stream panel" />
 
-**Latency per stream**, **Startup time per stream**, **Buffering play ratio per stream** and **Playtime per stream** (H5Live and MOQ), and **Ingest latest RTMP metrics** show one stream at a time, so you can follow it in detail without other streams mixing in.
+**Latency per stream**, **Startup time per stream**, **Buffering ratio per stream** and **Playtime per stream** (H5Live and MOQ), and **Ingest RTMP latest metrics** show one stream at a time, so you can follow it in detail without other streams mixing in.
 
 - The panel has its own **Stream** field, marked **Required**.
 - The list holds the top 100 streams with player data in the range. Paste any other name to use it at once, or type it and choose **Use "…"**.
@@ -139,12 +139,12 @@ In this example, the panel shows **MoQ** (orange), because MOQ had the lower lat
 | --- | --- | --- |
 | Usage · Last month, and the Monitoring panels | Time range | They show a fixed period or the latest values. |
 | Historical usage (Usage tab) | Time range, tags, events | It has its own month picker. Streams and Countries apply. |
-| Alerting · Ingest stream alerts/advices | Time range, countries, tags, events | It always shows the last 5 minutes: what's wrong right now. Your Streams filter is applied to the list. |
+| Alerting · Ingest alerts | Time range, countries, tags, events | It always shows the last 5 minutes: what's wrong right now. Your Streams filter is applied to the list. |
 | The per-stream panels (… per stream) | Tags | The API doesn't take tags for them. |
-| Usage, viewer, browser and OS panels, World · Usage by country, World map · Playouts and ingests | Events | Their data isn't split by event. |
+| Usage, viewer, browser and OS panels, World · Usage by country, World map · Playout ingest | Events | Their data isn't split by event. |
 | Captions panels | Countries, events | Captions aren't split by country or event. |
-| Playback start success · Ratio | Streams, countries, tags, events | It's measured across all your playbacks. |
-| Playback start errors · Errors | Streams, countries, tags, events | It's measured across all your playbacks. |
+| Playback start success · Start success ratio | Streams, countries, tags, events | It's measured across all your playbacks. |
+| Playback start errors · Start errors | Streams, countries, tags, events | It's measured across all your playbacks. |
 
 ## Your panel settings
 

@@ -71,9 +71,9 @@ Each preset picks a sensible interval: minute for 15 min and 1 h, hour for 12 h,
 
 | Filter | How it combines | How to set it |
 | --- | --- | --- |
-| **Streams** | any of | Type a stream name and press Enter. The name is checked first: "✓ Valid — press Enter to add", "✕ Not found" or "✕ Not a valid stream name". |
-| **Countries** | any of | Pick from the list, ordered by activity. |
-| **Stream Tags** | all of | Pick your [stream tags](../../process/tags.mdx). A stream needs every picked tag. |
+| **Streams** | any of | Type a stream name and press Enter. The name is checked first: "✓ Valid — press Enter to add", "✕ Not found" or "✕ Not a valid stream name". Pick at most 50: the API rejects more, and the panels can't load. |
+| **Countries** | any of | Pick from the list of every country. It shows all countries, whatever the time range. |
+| **Stream Tags** | all of | Pick your [stream tags](../../process/tags.mdx). A stream needs every picked tag. Pick at most 5: the API rejects more, and the panels can't load. |
 | **Events** | any of | Pick from the events in the time range. |
 
 - Filters apply by themselves: a list when its dropdown closes, a stream when it's added.

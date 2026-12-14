@@ -12,11 +12,11 @@ sidebar_label: "Health"
 
 | Panel | What it tells you | How to use it |
 | --- | --- | --- |
-| **Alerting · Ingest stream alerts/advices** | Alerts and advice for your live ingests over the last 5 minutes, per stream, most severe first. | Act on anything critical first. "How to fix" under an alert says what to do. |
-| **Playback start success · Ratio** | The share of playbacks that started without an error, over time. | Should stay close to 100 %. A dip means viewers couldn't start watching. |
-| **Playback start errors · Errors** | The error codes and messages behind failed starts, with counts. | What went wrong in the dip. |
-| **Stop Reasons** | Why playbacks ended over time, each reason with a category: critical, warning, expected or unknown. | A rise in critical reasons points to a problem; "expected" ones are part of normal playback. |
-| **Error Codes** | Player error codes over time, by category. | "Expected" codes start hidden; click them in the legend to show them. Click a bar for what each code means and what to do. |
+| **Alerting · Ingest alerts** | Alerts and advice for your live ingests over the last 5 minutes, per stream, most severe first. | Act on anything critical first. "How to fix" under an alert says what to do. |
+| **Playback start success · Start success ratio** | The share of playbacks that started without an error, over time. | Should stay close to 100 %. A dip means viewers couldn't start watching. |
+| **Playback start errors · Start errors** | The error codes and messages behind failed starts, with counts. | What went wrong in the dip. |
+| **Stop reasons** | Why playbacks ended over time, each reason with a category: critical, warning, expected or unknown. | A rise in critical reasons points to a problem; "expected" ones are part of normal playback. |
+| **Error codes** | Player error codes over time, by category. | "Expected" codes start hidden; click them in the legend to show them. Click a bar for what each code means and what to do. |
 
 Everything except the alert list needs [player metrics](../getting-started.mdx).
 
@@ -48,7 +48,7 @@ The list shows two kinds of entries.
 When playback start success drops:
 
 1. Look at **Playback start errors** for the error codes in that range.
-2. Check **Stop Reasons** and **Error Codes** for the same time.
+2. Check **Stop reasons** and **Error codes** for the same time.
 3. Click the dip or a bar for its details. For error codes, the details say what each code means and what to do.
 
 Playback start success and errors are measured across all your playbacks, so the stream, country, tag and event filters don't apply to them.

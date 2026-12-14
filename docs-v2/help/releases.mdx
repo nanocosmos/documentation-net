@@ -13,13 +13,9 @@ This page lists the current version of each nanocosmos component and summarises 
 | nanoStream Player | 5.2.0 | Current major version. MOQ (Media over QUIC) playback since 5.0.0 |
 | nanoStream Player v4 (legacy) | 4.31.2 | Maintenance releases only. See [Legacy & retired docs](../help/legacy.mdx) |
 | nanoStream Webcaster | 6.2.4 (2026-08-26) | Current major version is v6 |
-| Analytics API | 2.36.0 | MOQ playback statistics |
-| Analytics dashboard | 2.34.0 | New MOQ page |
+| Analytics API | 3.0.0 | Every v2 route public, one response format |
+| Analytics dashboard | 2.35.0 | Troubleshooting fixes |
 | nanoStream Dashboard | v5 | Web console; no version to install |
-
-
-{/* VERIFY: release dates for nanoStream Player 5.2.0 / 4.31.2 and Analytics 2.36.0 / 2.34.0 are not stated on the source pages (page "last updated" dates: Player 5.2.0 = 2026-12-15, Player 4.31.2 = 2026-05-20, Analytics = 2026-11-03). */}
-
 
 ## nanoStream Player
 
@@ -107,7 +103,32 @@ Moving from v5? See [Webcaster API reference & v5 → v6 migration](../webcaster
 
 ## nanoStream Analytics
 
-### Analytics API 2.36.0 (latest)
+### Analytics API 3.0.0 (latest)
+
+- **Added:** every v2 route answers any client with a valid token. The API reference lists 106 more routes that only the Analytics dashboard could use before, among them ABR metrics, breakdowns (`/{breakdownTerm}/zoom`) for H5Live, MOQ, Webcaster and the world map, usage by protocol and connection time, the alert history of one stream, and the publishes and single playbacks of a stream.
+- **Added:** ingest, Webcaster and playback metrics of single streams and playbacks, by where they are measured: `/v2/rtmp/*` (ingest server), `/v2/webrtc/video/*` (Webcaster) and `/v2/playback/{playerId}/*` (one playback). The time series take `streams` or `tags`.
+- **Added:** answers show when their newest minutes aren't complete yet (`dataDelay.completeUntil`) or when their range starts before the stored data (`dataRetention`).
+- **Changed:** every route answers in one format (`statusCode`, `statusInfo`, `data`), with the unit at each value. Values are rounded by one rule, and lists have a fixed order.
+- **Changed:** a partly empty answer over streams, tags or countries reports `1000` and lists the empty ones in `streamsWithoutData`, `tagsWithoutData` or `countriesWithoutData`. `2000` means no data at all.
+- **Changed:** usage timeseries take up to 92 days (before: 15), usage breakdowns up to 31 days (before: 7). Both accept `playtime`, the breakdowns also `combined`.
+- **Changed:** every answer per country reports the US as one country, `US`. Add `usRegions=true` to a world map route or a playback start `/world` route for the seven US map regions. `countries` takes codes in any case; `/v2/filters/countries` always returns the same 249 countries.
+- **Changed:** `POST /v2/playback/search` reports event times with milliseconds, and `GET /v2/publish` reports the source address of an SRT publish.
+- **Changed:** the eight playback start breakdowns move under a fixed segment, for example `/v2/playback/start/errors/streams/breakdown/{breakdownTerm}`. A row names the term in `key`, the answer reports `breakdownBy`, and a country row reports `country` instead of `countryName`.
+- **Changed:** `/v2/h5live/playtime/{browser,os}` and `/v2/moq/playtime/{browser,os}` report `median`, `average`, `total` and `proportion` instead of `medianPlaytime`, `averagePlaytime`, `totalPlaytime` and `playtimeProportion`.
+- **Changed:** the buffering ratio time series of H5Live and MOQ (`/bufferingratio/timeseries` and `/bufferingratio/streams/timeseries`) report `samples: {count}`, the number of measured playbacks behind the ratio. It replaces the undocumented `docCount`.
+- **Changed:** the CSV of the H5Live and MOQ `/errorcodes/timeseries` and `/stopReasons/timeseries` reports `timestamp` in milliseconds, like the JSON. Before, the CSV had seconds.
+- **Changed:** `/v2/monitoring/playout/bufferingRatio` reports a measured 0 % with `1000` for playback without buffering. Before, it reported `2000`. A minute without playback time stays `2000`.
+- **Changed:** `/v2/monitoring/playout/errorcodes` rates the codes with the categories of the H5Live and MOQ routes: `not critical` becomes `warning`, 1005 is `expected` instead of `critical`, and ten codes get a category instead of `unknown`.
+- **Changed:** `/v2/monitoring/ingest/rtmp/latestMetrics` and `/v2/monitoring/ingest/srt/timeseries` write `timestampAsString` with milliseconds (`.000Z`). `latestMetrics` reports `streamTimeRatio.ratio` with 2 decimals.
+- **Removed:** the v1 API (`/api/v1/*`, 19 routes). It answers `404`. Use the [v2 routes](../api/analytics.mdx).
+
+:::warning
+
+Check your requests before you move to 3.0.0. Most changes above change field names or values. A stream filter takes at most 50 `streams` and 5 `tags`, and more return `400` (`101005`). `countries` takes no US region code, and an unknown code returns `400` (`101004`). An unknown side in a usage breakdown path returns `101001` instead of `101004`.
+
+:::
+
+### Analytics API 2.36.0
 
 - **Added:** routes for MOQ playback statistics under `/v2/moq/*`: views and playtime by OS and browser, playtime, latency, startup time and buffering ratio time series (overall and per stream), error codes and stop reasons.
 - **Changed:** `/v2/h5live/*` routes now cover WebSocket/MSE playback only. MOQ playback is no longer counted there.
@@ -120,7 +141,16 @@ If you compare H5Live numbers across this release, add the `/v2/moq/*` results t
 
 Recent API releases include MOQ traffic (2.31.5), the webhook API and Webcaster v6 support (2.32.0), the playback token revocation API (2.33.0), live captions and inactive ingest alerts (2.34.0), faster usage queries (2.35.0) and Webcaster v6 troubleshooting (2.35.1).
 
-### Analytics dashboard 2.34.0 (latest)
+### Analytics dashboard 2.35.0 (latest)
+
+- **Changed:** the Troubleshooting date picker takes at most 3 days. When you move one end further, the other end follows. The calendar greys out the days before the earliest date you can pick.
+- **Changed:** the Troubleshooting publish table shows the protocols SRT, RTMP nanoStudio and RTMP pull. Before, SRT showed as "RTMP vTrans" and the other two had no protocol.
+- **Changed:** the Webcaster packet loss chart shows lost packets in percent. The encode time chart is named **Encode time per second** and shows the encoder's work per second of video.
+- **Changed:** the alert table shows a warning when the alert list is incomplete.
+- **Fixed:** the time range of the duplicated ingest hint now spans the earliest start and the latest end of all duplicated ingest alerts.
+- **Removed:** the QoE page and the QoE metric of the world map, because no QoE data arrives any more.
+
+### Analytics dashboard 2.34.0
 
 - **Added:** a **MOQ** page below H5Live with playback counts and playtime per OS and browser, playing time, buffering ratio, loading count per country, player versions, latency, startup time, status and error codes, and stop reasons. Every widget supports zoom and CSV export.
 - **Changed:** the H5Live page no longer includes MOQ playback.

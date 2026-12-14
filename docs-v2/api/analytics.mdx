@@ -76,9 +76,10 @@ curl -s "https://metrics-api.nanostream.cloud/v2/h5live/bufferingratio/streams/t
 |---|---|
 | `from`, `to` | Time range in UTC, for example `2026-11-01T00:00:00`. `from` rounds down and `to` rounds up to the minute. |
 | `interval` | Required on timeseries routes, for example `hour` |
-| `streams` | Filter by stream name. Repeat for several streams. |
-| `tags` | Filter by stream tag. Repeat for several tags. |
-| `countries` | Filter by country |
+| `streams` | Filter by stream name. Repeat for several streams, at most 50. More return `400` (`101005`). |
+| `tags` | Filter by stream tag. Repeat for several tags, at most 5. More return `400` (`101005`). |
+| `countries` | Filter by country code, in any case, for example `DE` or `de`. The US is one country, `US`; US region codes aren't accepted. An unknown code returns `400` (`101004`). |
+| `usRegions=true` | World map routes (`/v2/world/...`) and the playback start `/world` routes only: report the seven US map regions instead of one `US` |
 | `events` | Filter by event ID (from the player's `metrics.eventId`) |
 | `format=csv` | Return CSV instead of JSON (most routes) |
 
@@ -92,20 +93,25 @@ curl -s "https://metrics-api.nanostream.cloud/v2/h5live/bufferingratio/streams/t
 
 | Group | Routes | What you get |
 |---|---|---|
-| Viewer experience (WebSocket/MSE playback) | `/v2/h5live/...` | Playtime, buffering ratio, latency, startup time, error codes, stop reasons, views and playtime per browser and OS |
+| Viewer experience (WebSocket/MSE playback) | `/v2/h5live/...` | Playtime, buffering ratio, latency, startup time, error codes, stop reasons, player loadings, player versions, views and playtime per browser and OS |
 | Viewer experience (MOQ playback) | `/v2/moq/...` | The same metrics for playback over MOQ (Media over QUIC) |
+| Single playbacks | `/v2/playback/search`, `/v2/playback/{playerId}/...` | The playbacks of one viewer per stream with their player events, then bitrate, buffering and latency of one playback |
 | Playback start success | `/v2/playback/start/success/...` | Successful Playback Start Ratio (SPSR) per stream, tag, country, with breakdowns |
 | Playback start errors | `/v2/playback/start/errors/...` | Playback start errors (PSE) with the same breakdowns |
-| Concurrent viewers | `/v2/viewers/concurrent/timeseries` | Concurrent viewers over time |
+| ABR | `/v2/abr/...` | Playtime and viewers per ABR profile, playbacks with and without ABR, switches up and down, successful and failed switches |
+| Concurrent viewers | `/v2/viewers/concurrent/...` | Concurrent viewers over time, maximum and average by stream or country |
+| RTMP ingest | `/v2/rtmp/...` | Video and audio bitrate, frame rate, max frame delay, frame length deviation, sample rate and stream time ratio of one or more streams, also per stream |
+| Publishes | `/v2/publish` | The publishes of one stream with status and duration. SRT publishes include the source address. |
 | Ingest monitoring | `/v2/monitoring/ingest/...` | Audio/video bitrate, SRT metrics, latest RTMP metrics, max frame delay, stream time ratio |
 | Playout monitoring | `/v2/monitoring/playout/...` | Buffering ratio, error codes, startup time |
-| Alerts | `/v2/alerting/ingest` | Current and past ingest alerts with recommended actions |
-| Usage | `/v2/usage/...` | Traffic (bytes) over time, last month, ingest/playout breakdowns |
+| Alerts | `/v2/alerting/ingest/...`, `/v2/alerting/config/...` | Current ingest alerts with recommended actions, the alert history of one stream and the analysis of one alert. The config routes list, add and remove the email addresses and webhooks that receive alerts. |
+| Usage | `/v2/usage/...` | Traffic (bytes) and connection time over time, per protocol, per stream, country, city, IP or referrer, last month, and bytes per day, week, month or year over up to 10 years |
 | World map | `/v2/world/...` | Usage, playtime, latency, buffering, ABR metrics, playouts and ingests per country |
-| Webcaster | `/v2/webrtc/...` | nanoStream Webcaster ingest bitrate, browsers and OS |
+| Webcaster | `/v2/webrtc/...` | nanoStream Webcaster publishes per browser and OS, bitrate, publish length, error codes, stop reasons and client versions. `/v2/webrtc/video/...` gives frame rate, encode time per second and packet loss of one or more streams. |
 | AI Live Captions | `/v2/captions/usage/...` | Caption uptime per stream and over time, source and target languages |
+| Filters | `/v2/filters/...` | Every country (a fixed list of 249), your stream tags and events, and a check of one stream name |
 
-The interactive reference lists every route with its parameters and response schema. Some routes require a higher plan and return `403` (`105002`) on lower plans; a few are only available in the Analytics dashboard (`105003`).
+Routes ending in `/{breakdownTerm}/zoom` or `/{groupBy}/...` break one value down by a term, for example browser, OS, country or stream. The interactive reference lists every route with its parameters and response schema. Since API version 3.0.0, every v2 route answers any client with a valid token, including the routes only the Analytics dashboard could use before. Some routes require a higher plan and return `403` (`105002`) on lower plans.
 
 :::note
 
@@ -136,17 +142,21 @@ A typical investigation:
 
 1. Get the SPSR timeseries: `/v2/playback/start/success/ratio/timeseries?from=…&to=…&interval=hour`
 2. Narrow the time range and check countries: `/v2/playback/start/success/ratio/world?from=…&to=…`
-3. Break errors down for one country by IP: `/v2/playback/start/errors/countries/ip?from=…&to=…&countries=AM`
+3. Break errors down for one country by IP: `/v2/playback/start/errors/countries/breakdown/ip?from=…&to=…&countries=AM`
 
 ## Read results correctly
 
-- **HTTP 200 doesn't mean there is data.** Check the body status: `1000` OK, `2000` no data, `2001` no alerts.
+- **One response format.** Every route answers with `statusCode`, `statusInfo` and `data`, and each value names its unit.
+- **HTTP 200 doesn't mean there is data.** Check `statusCode` in the body: `1000` OK, `2000` no data (`No data available`), `2001` no alerts. A `1000` answer over several streams, tags or countries lists the ones without data in `streamsWithoutData`, `tagsWithoutData` or `countriesWithoutData`.
 - **Base units.** Bytes come back in bytes, playtime and caption uptime in seconds. The dashboard converts to GB and hours.
+- **Rounding and order.** Averages and medians in seconds have 2 decimals, sums are whole numbers, percentages have 2 decimals. Lists come in a fixed order, and known stop reasons and ABR quality levels without occurrences report `0`.
+- **Check whether the newest minutes are complete.** If your range ends after the last complete minute of the data, the answer carries `dataDelay.completeUntil`: a bucket that ends at or before this time is complete. If your range starts before the stored data, the answer carries `dataRetention` with `completeFrom` and `possiblyIncompleteRange`.
 - **Usage is booked when a session stops.** A running stream contributes nothing until it ends. Sum a usage timeseries over a range; don't read one bucket as throughput.
 - **Concurrent viewers arrive about 3 minutes late.** A zero in the last few minutes fills in later.
 - **Player metrics need the player's `metrics` config.** Playtime, latency, startup time and buffering only exist for players that report metrics. See [Player configuration reference](../player/config.mdx).
 - **Top lists are capped at 1,000** and not exact over long ranges. Filter by `streams` for exact figures.
-- **Long ranges are rejected per route** with `400` / `101004`. The error body names the limit. Split the range and sum the results.
+- **Long ranges are rejected per route** with `400` / `101004`. The error body names the limit. Split the range and sum the results. Usage timeseries (`/v2/usage/{metric}/timeseries`) take up to 92 days, usage breakdowns (`/v2/usage/{groupBy}/...`) up to 31 days, the combined breakdown by country (`groupBy=country`) up to 92 days. Usage data is kept for about 65 days: a range that starts earlier returns `dataRetention`, and the older part has no data. For older data use `/v2/usage/hourly/...` or `/v2/usage/history/...`.
+- **The US is one country.** Every answer per country reports the US as `US`. Add `usRegions=true` to a world map route or a playback start `/world` route for the seven US map regions.
 - **World-map usage is slightly lower than the usage timeseries**, because traffic without a resolvable country is left out.
 
 ## Rate limit
@@ -163,7 +173,7 @@ A typical investigation:
 | `101002` | Param required | 400 | A required parameter is missing |
 | `101003` | Wrong data type | 400 | A value has an unexpected type |
 | `101004` | Invalid value | 400 | A parameter failed validation, for example an unknown country or invalid time range |
-| `101005` | Too many params | 400 | The route limits the number of streams or tags |
+| `101005` | Too many params | 400 | The route limits the number of streams, tags or countries |
 | `101006` | Invalid request body | 400 | Unknown or wrong body structure |
 | `101007` | Missing props request body | 422 | Required body properties missing |
 | `101008` | General request body issue | 403 | For example a stream name not in your organisation |
@@ -195,7 +205,6 @@ A typical investigation:
 | `104XXX` | Internal error | 500 | Server-side problem. Retry later; contact support if it persists. |
 | `105001` | Access denied | 403 | No access to the requested content |
 | `105002` | Access level too low | 403 | Your plan or user role doesn't include this route |
-| `105003` | Analytics dashboard only | 403 | The route isn't available via API |
 | `105011` | X-ACCESS-TOKEN error | 401 | Token invalid or malformed |
 | `105012` | X-ACCESS-TOKEN missing | 401 | Add the `x-access-token` header |
 
