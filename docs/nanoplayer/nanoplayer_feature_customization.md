@@ -14,7 +14,7 @@ Changing parameters is straightforward and easy. You can have a tailor-made desi
 3. [**Controls**](#built-in-controls-animations-and-styles): Control bar with play/pause control, mute control, volume control (slider), playback time, fullscreen control.
 4. [**Poster**](#poster) / [**background**](#background-color-of-the-player): A poster [image of your choice] that can be set and the background color can be changed.
 
-Below you have a short description of each property and how-to for adjusting styles.
+Below you have a short description of each property and how-to for adjusting styles. To change the style of a running player without a new setup, see [`updateStyle`](#update-style).
 
 ## Built-in controls, animations and styles {#built-in-controls-animations-and-styles}
 
@@ -320,6 +320,140 @@ It is possible to customize other parameters as well by setting them to `true` o
 - `centerView`
 
 A list of all parameters available for styling can be found in [NanoPlayer API](./nanoplayer_api/#NanoPlayer..config) in the `config.style` object.
+
+## Change the style at runtime with `updateStyle` {#update-style}
+
+With `player.updateStyle(style)` you can change the look and layout of a running player on the fly, without a new `setup()` and without interrupting playback. Colors, scaling, poster, size and controls can be adjusted at any time, for example on device rotation, on theme switches or when the page layout changes.
+
+```javascript
+player.updateStyle(style).then(function (style) { /* ... */ }, function (error) { /* ... */ });
+```
+
+`style` is an object with the same properties as `config.style` in `setup()`. Only the given properties are changed, all others keep their current value. Changes are applied immediately and playback continues.
+
+### When it can be called
+
+- From the `onReady` event on, for as long as the player exists.
+- In every player state: ready, loading, playing, paused and in fullscreen.
+
+### Supported properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `backgroundColor` | string | Background color of the player, any CSS color |
+| `fullScreenBackgroundColor` | string | Background color in fullscreen, `"inherit"` uses `backgroundColor` |
+| `symbolColor` | string | Color of the symbols in the center view and controls |
+| `controlBarColor` | string | Color of the control bar |
+| `scaling` | string | `"letterbox"`, `"fill"`, `"crop"`, `"original"` or `"resize"` |
+| `poster` | string | Image path or URL of the poster, `""` removes it |
+| `keepFrame` | boolean | Show the last frame after a pause |
+| `buttonAnimation` | boolean | Short button animations on mouseover and click |
+| `buttonHighlighting` | boolean | Highlight buttons on hover |
+| `buttonCursor` | string | CSS cursor of the buttons, e.g. `"pointer"` |
+| `displayAudioOnly` | boolean | Show the audio symbol for audio-only streams |
+| `displayMutedAutoplay` | boolean | Show the muted symbol after muted autoplay |
+| `width` | string | Width in px or %, or `"auto"` |
+| `height` | string | Height in px or %, or `"auto"` |
+| `aspectratio` | string | Aspect ratio in the format `"16/9"` |
+| `controls` | boolean | Show or hide the controls |
+| `interactive` | boolean | Enable or disable interaction on click and touch |
+| `centerView` | boolean | Enable or disable the animations and icons in the center of the player |
+| `fullScreenControl` | boolean | Show or hide the fullscreen button |
+
+`view` and `audioPlayer` can only be set once in `setup()`.
+
+To reset a property to its default value, set it to `""` or `undefined`:
+
+```javascript
+player.updateStyle({ symbolColor: "", scaling: "" });
+```
+
+### Return value and errors
+
+`updateStyle` returns a Promise:
+
+- **Resolves** with the complete current style, an object with the same properties as `config.style`.
+- **Rejects** with an error object `{ code, reason, message }`:
+
+| Code | Reason | When |
+| --- | --- | --- |
+| 5301 | `invalid` | Unknown property, a property that can only be set in `setup()`, or an invalid value |
+| 5302 | `disabled` | `style.view` is disabled in the setup config |
+| 5303 | `setup` | Setup is still in progress or has failed; `updateStyle` is available from `onReady` on |
+
+The update is validated as a whole: if one property is invalid, no property is changed.
+
+### Poster handling
+
+- `poster` takes any valid image source, e.g. `"./assets/poster.png"` or `"https://[yourdomain]/assets/poster.gif"`.
+- `""` removes the poster. `false`, `null` and `0` are accepted as well.
+- The poster image is loaded only while it is visible, which saves bandwidth.
+- A poster download that has not finished is cancelled when playback starts or when the poster is removed.
+- With `keepFrame: false` the poster is shown again when the player pauses.
+
+### `onStyleChange` event
+
+The `onStyleChange` event fires after `updateStyle` has changed at least one value. It does not fire if the update did not change anything.
+
+| Property | Description |
+| --- | --- |
+| `data.style` | The complete style after the update |
+| `data.changed` | Array with the names of the changed properties |
+
+```javascript
+config.events.onStyleChange = function (event) {
+    console.log("style changed: " + event.data.changed.join(", "));
+};
+```
+
+### Examples
+
+Change several properties at once:
+
+```javascript
+player.updateStyle({
+    backgroundColor : "#101010",
+    symbolColor     : "orange",
+    scaling         : "crop"
+}).then(function (style) {
+    console.log("scaling is now " + style.scaling);
+}, function (error) {
+    console.log("updateStyle rejected: " + error.code + " " + error.reason + ", " + error.message);
+});
+```
+
+Set, change or remove the poster:
+
+```javascript
+player.updateStyle({ poster: "./assets/poster.png" });
+player.updateStyle({ poster: "./assets/poster-2.png" });
+player.updateStyle({ poster: "" });
+```
+
+Switch the scaling on device rotation (listen to `matchMedia`, because `orientationchange` fires before the new size is known):
+
+```javascript
+var portrait = window.matchMedia("(orientation: portrait)");
+var applyScaling = function () {
+    player.updateStyle({ scaling: portrait.matches ? "crop" : "letterbox" });
+};
+portrait.addEventListener("change", applyScaling);
+applyScaling();
+```
+
+Remove the poster when playback starts:
+
+```javascript
+config.events.onPlay = function () {
+    player.updateStyle({ poster: "" });
+};
+```
+
+Resize the player:
+
+```javascript
+player.updateStyle({ width: "100%", aspectratio: "9/16" });
+```
 
 ## Example code snippet with customization
 
