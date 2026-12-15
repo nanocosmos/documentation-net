@@ -6,10 +6,10 @@ sidebar_label: NanoPlayer v5
 
 ## NanoPlayer {#NanoPlayer}
 
-NanoPlayer (H5Live) Public API Class 5.1.1
+NanoPlayer (H5Live) Public API Class 5.2.0
 
 **Kind**: global class
-**Version**: 5.1.1
+**Version**: 5.2.0
 
 ### new NanoPlayer(playerDivId) {#new_NanoPlayer_new}
 
@@ -603,6 +603,61 @@ player.exitFullscreen()
        // error reasons can be 'denied' or 'disabled' (e.g. in audio player mode)
        console.log('exitFullscreen rejected: ' + err.reason);
    });
+```
+
+### nanoPlayer.updateStyle(style) ⇒ <code>Promise.&lt;(object\|error)&gt;</code> {#NanoPlayer+updateStyle}
+
+Changes the style of the player after setup without restarting playback. Only the given properties are changed, all others keep their current value. Set a property to `undefined` or an empty string to reset it to its default. `poster` takes an image path or URL, `''` removes the poster (`undefined`, `false`, `null` and `0` are accepted as well). The poster image is only loaded while it is visible, a download that has not finished when playback starts or when the poster is removed is cancelled. Fires ['onStyleChange'](#NanoPlayer..event_onStyleChange) if a value has changed. Throws if setup() was never called.
+
+**Kind**: instance method of [<code>NanoPlayer</code>](#NanoPlayer)  
+**Returns**: <code>Promise.&lt;(object\|error)&gt;</code> - Resolves with the complete current style, an object with the same properties as 'config.style'. Rejects with an error object containing `code`, `reason` and `message`: 5301 'invalid' (unknown property, setup only property or invalid value, nothing is changed), 5302 'disabled' (`style.view` is disabled) or 5303 'setup' (setup is in progress or failed, allowed again from ['onReady'](#NanoPlayer..event_onReady) on).  
+**See**: [config](#NanoPlayer..config)  
+<table>
+  <thead>
+    <tr>
+      <th>Param</th><th>Type</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td>style</td><td><code>object</code></td><td><p>The style properties to change, similar to the object &#39;config.style&#39;. Possible properties are: <code>backgroundColor</code>, <code>fullScreenBackgroundColor</code>, <code>symbolColor</code>, <code>controlBarColor</code>, <code>scaling</code>, <code>poster</code>, <code>keepFrame</code>, <code>buttonAnimation</code>, <code>buttonHighlighting</code>, <code>buttonCursor</code>, <code>displayAudioOnly</code>, <code>displayMutedAutoplay</code>, <code>width</code>, <code>height</code>, <code>aspectratio</code>, <code>controls</code>, <code>interactive</code>, <code>centerView</code> and <code>fullScreenControl</code>. The properties <code>view</code> and <code>audioPlayer</code> can only be set in <a href="#NanoPlayer+setup">setup</a>.</p> </td>
+    </tr>  </tbody>
+</table>
+
+#### Example
+
+```js
+// player instance of NanoPlayer
+player.updateStyle({
+    backgroundColor : '#101010',
+    symbolColor     : 'orange',
+    scaling         : 'crop'
+}).then(function (style) {
+    console.log('style updated, scaling is ' + style.scaling + ': ' + JSON.stringify(style));
+}, function (error) {
+    console.log('updateStyle rejected: ' + error.code + ' ' + error.reason + ', ' + error.message);
+});
+```
+
+#### Example
+
+```js
+// set, change or remove the poster
+player.updateStyle({ poster: './assets/poster.png' });
+player.updateStyle({ poster: '' });
+```
+
+#### Example
+
+```js
+// switch the scaling on device rotation without a new setup
+// (listen to matchMedia, 'orientationchange' fires before the new size is known)
+var portrait = window.matchMedia('(orientation: portrait)');
+var applyScaling = function () {
+    player.updateStyle({ scaling: portrait.matches ? 'crop' : 'letterbox' });
+};
+portrait.addEventListener('change', applyScaling);
+applyScaling();
 ```
 
 ### "onReady" {#NanoPlayer..event_onReady}
