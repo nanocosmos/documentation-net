@@ -7,6 +7,12 @@ slug: "/builder-hub/builder_hub_ai_helper"
 
 Agent Skills are packages of instructions, references and scripts in the open Agent Skills format. Add them once to your own AI assistant, and it knows how to create streams, write player pages, read your numbers and diagnose problems, using your own credentials. Which skill does what is on [Build with AI](../ai/overview.mdx#the-skills).
 
+:::tip
+
+**Using Claude or VS Code?** Connect the [nanocosmos MCP](../ai/mcp.mdx) instead: it serves these skills with nothing to install and signs in with your nanocosmos login, so you don't need an API key in an environment file. Install the skills locally only for assistants without Skills over MCP (such as Cursor), or for steps that need tools on your computer. Don't use both in one assistant: it may pick the older local copy.
+
+:::
+
 ## Before you start
 
 | You need | Details |
@@ -113,6 +119,7 @@ Once the skills are added, ask in plain words:
 
 ## Next steps
 
+- [nanocosmos MCP](../ai/mcp.mdx): the skills served to your assistant, with a browser sign-in
 - [All Agent Skills on GitHub](https://github.com/nanocosmos/nanocosmos-skills)
 - [Docs for AI assistants](../ai/docs-for-ai.mdx): give your assistant these docs as plain text
 - [APIs & SDKs overview](../api/overview.mdx): API keys and access tokens

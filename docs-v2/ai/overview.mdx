@@ -10,11 +10,12 @@ Prefer clicking? Every tool works without AI too.
 
 ## What it is
 
-Building with AI on nanocosmos has three parts, and you bring the first one:
+Building with AI on nanocosmos has four parts, and you bring the first one:
 
 | Part | What it is | Where |
 |---|---|---|
 | **Your own AI assistant** | Claude Code, Cursor, Copilot, Codex, ChatGPT, Windsurf or any other assistant that reads the open Agent Skills format | On your computer or in your editor |
+| **The nanocosmos MCP** | One address you add to your assistant: it signs in with your nanocosmos login and works with your streams, tokens and analytics, with our Agent Skills built in for most Claude clients | [nanocosmos MCP](../ai/mcp.mdx) |
 | **Our Agent Skills** | Packages of instructions, references and scripts that teach your assistant how to create streams, write player pages, read your numbers and diagnose problems, using your own credentials | [Agent Skills](../ai/agent-skills.mdx) |
 | **Docs for AI** | These docs as plain text (`llms.txt`, `llms-full.txt`) that your assistant reads instead of crawling the HTML pages | [Docs for AI assistants](../ai/docs-for-ai.mdx) |
 
@@ -36,6 +37,8 @@ Release notes and changelogs only show when you ask for them, for example *chang
 
 ## Which assistants work
 
+The [nanocosmos MCP](../ai/mcp.mdx) works with any assistant that connects to remote MCP servers: Claude (claude.ai, Claude Desktop, Claude Code), ChatGPT, Cursor and VS Code. It's the quickest start, with nothing to install and no API key.
+
 The skills use the open Agent Skills format. They work with Claude Code, Cursor, Copilot, Codex, ChatGPT, Windsurf and any other assistant that reads Agent Skills. Claude Code can also install them as one plugin. See [Agent Skills](../ai/agent-skills.mdx) for every way to add them.
 
 ## The skills
@@ -51,6 +54,8 @@ The skills use the open Agent Skills format. They work with Claude Code, Cursor,
 All skills: [github.com/nanocosmos/nanocosmos-skills](https://github.com/nanocosmos/nanocosmos-skills).
 
 ## Credentials, in short
+
+With the [nanocosmos MCP](../ai/mcp.mdx), you sign in in the browser and your assistant never holds a credential. The rest of this section is for the skills installed locally.
 
 The skills run in your assistant with your own credentials, so to use them on your own streams you need a free account or your existing login. They read credentials from environment variables or an environment file, never from the chat: an API key (`BINTU_API_KEY`) or, for Analytics, an expiring access token (`NANO_API_TOKEN`) or your Analytics login. Details are in [Give the skills your credentials safely](../ai/agent-skills.mdx#give-the-skills-your-credentials-safely).
 
@@ -77,6 +82,7 @@ Never paste an API key, password or token into the chat with your assistant. Pre
 
 ## Next steps
 
+- [nanocosmos MCP](../ai/mcp.mdx): connect your assistant to your account, skills included
 - [Agent Skills](../ai/agent-skills.mdx): add the skills to your assistant and use them
 - [Docs for AI assistants](../ai/docs-for-ai.mdx): `llms.txt` and `llms-full.txt`
 - [APIs & SDKs overview](../api/overview.mdx): API keys and access tokens
