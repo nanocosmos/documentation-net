@@ -18,7 +18,7 @@ For example, the <span className="help-icon">?</span> on the Latency panel opens
 | Bytes (ingest / playout) | GB, TB | Data sent into nanoStream (ingest) and delivered to viewers (playout). Booked when a session ends. | Tracks delivery volume. |
 | Latency | s | How far behind live viewers are, measured by the player. Average and median. | The main promise of real-time streaming. |
 | Startup time | s | From when the player starts loading until the first frame shows. Average and median. | Slow starts make viewers give up before playback begins. |
-| Buffering ratio | % | The share of a playback spent waiting rather than watching: buffering time × 100 ÷ play time. | Stalls are the most visible quality problem. |
+| Buffering ratio | % | The share of a playback spent waiting rather than watching: buffering time × 100 ÷ (play time + buffering time). | Stalls are the most visible quality problem. |
 | Playtime | s | How long viewers watch per playback. Average and median; the median is more reliable, because a few very long sessions pull the average up. | Follows engagement; a sudden drop can point to quality problems. |
 | Playback start success | % | Share of playbacks that started without an error: (all playbacks − failed starts) × 100 ÷ all playbacks. A start fails when playback ends with an error within 10 s; stopping after a pause doesn't count. | A dip means viewers couldn't start watching. |
 | Stream time ratio | ratio | Elapsed real time against stream time, over a 15-second window. A steady 1 is ideal; small changes are normal. | A big deviation from 1 points to the source, such as limited bandwidth or high encoder CPU load, and makes higher latency for viewers more likely. |

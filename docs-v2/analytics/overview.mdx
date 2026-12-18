@@ -12,8 +12,8 @@ nanoStream Analytics shows how your live streams perform, from the encoder to ev
 | Area | Examples | Collected |
 |---|---|---|
 | Usage | Ingest and playout traffic, per stream, country, referrer, IP | Server side |
-| Viewers | Concurrent viewers, playback starts, start success and errors | Server side |
-| Viewer experience | Playtime, latency, startup time, buffering ratio, stop reasons, player error codes, browser and OS | From the player (player metrics) |
+| Viewers | Concurrent viewers | Server side |
+| Viewer experience | Playback starts, start success and errors, playtime, latency, startup time, buffering ratio, stop reasons, player error codes, browser and OS | From the player (player metrics) |
 | Ingest health | Video and audio bitrate, stream time ratio, max frame delay, SRT and RTMP metrics | Server side |
 | Alerts | Ingest alerts and advices | Server side |
 | Other services | ABR switches, nanoStream Webcaster ingests, AI Live Captions usage, Guardian | Per service |
@@ -85,7 +85,7 @@ When you want your own numbers, click **Open your own analytics** (signed in) or
 
 The Dashboard also lists your current [alerts and advices](../analytics/alerts.mdx) under **Alerts**.
 
-**nanoStream Analytics dashboard.** The full analytics web app at [metrics.nanostream.cloud](https://metrics.nanostream.cloud). Sign in with your nanoStream Dashboard account. It has pages for Home, Breakdown, World Map, ABR, MOQ, H5Live, Webcaster, Guardian, Live Captions and Troubleshooting, with filters for country, tag, time range and event. Use it for the world map, H5Live and MOQ player metrics, ABR, Webcaster, Guardian, AI Live Captions, and troubleshooting a single viewer or ingest. See the [Analytics dashboard tour](../analytics/dashboard.mdx).
+**nanoStream Analytics dashboard.** The full analytics web app at [metrics.nanostream.cloud](https://metrics.nanostream.cloud). Sign in with your nanoStream Dashboard account. It has pages for Home, Break down, World map, Adaptive bitrate, MOQ, H5Live, Webcaster, Guardian, Live captions and Troubleshooting, with filters for country, tag, time range and event. Use it for the world map, H5Live and MOQ player metrics, ABR, Webcaster, Guardian, AI Live Captions, and troubleshooting a single viewer or ingest. See the [Analytics dashboard tour](../analytics/dashboard.mdx).
 
 
 </TabItem>
@@ -107,21 +107,21 @@ If a view is empty, there was no traffic in the time range: widen the range, or 
 | Question | Go to |
 |---|---|
 | How much traffic did we use this month? | Dashboard usage page, or Builder Hub **Usage** board |
-| How many people are watching right now? | Builder Hub **Audience** board or Analytics dashboard **Home** (viewer counts arrive about 3 minutes late) |
+| How many people are watching right now? | Builder Hub **Audience** board or Analytics dashboard **Home** (viewer counts arrive about 4 minutes late) |
 | Why did a viewer have problems? | Analytics dashboard **Troubleshooting**, search by IP or user ID |
 | Is an encoder sending a healthy stream? | Analytics dashboard **Troubleshooting › Ingests**, or Builder Hub **Health** board |
-| Where are my viewers, and how is quality per country? | Analytics dashboard **World Map** |
-| Are ABR qualities used well? | Analytics dashboard **ABR** |
-| Who is abusing my stream, and how do I block them? | Analytics dashboard **Guardian** and **Breakdown** |
-| How many hours of captions did we use? | Analytics dashboard **Live Captions** |
+| Where are my viewers, and how is quality per country? | Analytics dashboard **World map** |
+| Are ABR qualities used well? | Analytics dashboard **Adaptive bitrate** |
+| Who is abusing my stream, and how do I block them? | Analytics dashboard **Guardian** and **Break down** |
+| How many hours of captions did we use? | Analytics dashboard **Live captions** |
 | I want these numbers in my own system | [Analytics API](../api/analytics.mdx) |
 | I want to be told when something breaks | [Alerts, monitoring & email notifications](../analytics/alerts.mdx) |
 
 ## Access and plans
 
-- Every account can sign in to nanoStream Analytics, and the Troubleshooting page is available to every customer.
+- Every account can sign in to nanoStream Analytics. A free account includes it; for package details see [nanocosmos pricing](https://www.nanocosmos.net/pricing/).
 - Player-side metrics (playtime, latency, startup time, buffering, error codes) need the player to send metrics with your metrics account. See [Metrics explained](../analytics/metrics.mdx#player-metrics).
-- Some widgets and API routes, for example Adaptive Bitrate and breakdown metrics, need a full Analytics plan. Otherwise the API answers `403` with error code `E5002`, and the dashboard hides or locks the widget. A free account includes nanoStream Analytics; for package details see [nanocosmos pricing](https://www.nanocosmos.net/pricing/).
+- nanoStream keeps each kind of data for a limited time. See [How far back the data goes](../analytics/metrics.mdx#how-far-back-the-data-goes).
 
 ## Next steps
 

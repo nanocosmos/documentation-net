@@ -33,22 +33,34 @@ A tag filter that returns less than expected? Drop to a single tag. Two tags nar
 - **Get CSV** in a widget's header downloads its data as a CSV file.
 - Widgets with a **zoom** tag open a breakdown when you click a bar: the top 10 results for the selected metric, switchable by data feature such as IP, stream name, city, country or referrer. Player metrics (buffering ratio, latency, playtime, ABR) can also be broken down by OS, player version and browser.
 
+### Time range limits
+
+Each page accepts a longest time range:
+
+| Page | Longest time range |
+|---|---|
+| Home, Live captions | 92 days |
+| Break down, World map, Adaptive bitrate, MOQ, H5Live, Webcaster | 31 days |
+| Troubleshooting, Guardian | 3 days |
+
+nanoStream also keeps each kind of data for a limited time, for example about 45 days for player metrics and about 65 days for usage per stream. A range that starts before that can show values that are missing or too low. See [How far back the data goes](../analytics/metrics.mdx#how-far-back-the-data-goes).
+
 ### Home
 
 The overview of your traffic and viewers. The **Usage switch** toggles every chart between data traffic and playtime.
 
 | Widget | Shows |
 |---|---|
-| Usage Playout/Ingest Overview | Total playout and ingest traffic in the selected range |
+| Usage Playout/Ingest | Total playout and ingest traffic in the selected range |
 | Maximum concurrent H5Live viewers | Peak concurrent viewers per interval, as absolute value or delta to the previous interval |
 | Month to Date | Last month's total, last month up to the same day and time, and this month so far: compare the last two for the trend |
 | Usage Playout | Traffic per playback method: H5Live, MOQ, HLS, RTMP and H5Live Token (streams pulled from your own RTMP server) |
 | Usage Ingest | Traffic per ingest method: RTMP and nanoStream Webcaster |
 | Countries | Share of total traffic per country |
 
-### Breakdown
+### Break down
 
-Traffic per stream name, per client (referrer) and per IP. The **IP/Referrer Blocking** table lists every IP or referrer with its playout or ingest traffic, and lets you block one with the wrench icon.
+Traffic per stream name, per referrer and per IP. The tables **GBytes per IP** and **GBytes per Referrer** list every IP or referrer with its playout or ingest traffic, and let you block one with the wrench icon. With the Usage switch on playtime, the titles read **Hours per IP** and **Hours per Referrer**.
 
 :::note
 
@@ -56,22 +68,22 @@ A block applies to new connections and reconnects, and takes up to 6 minutes to 
 
 :::
 
-### World Map
+### World map
 
-Statistics per country, in **Country View** (top 50 countries for your filters) or **World Regions View** (seven world regions defined by the server structure, with a ranked comparison chart). The USA counts as one country. Click a country to open its breakdown.
+Statistics per country. A switch changes between **TOP 50 Countries** (the top 50 countries for your filters) and **World regions** (seven world regions defined by the server structure, with a ranked comparison chart). The USA is split into regions that count separately. Click a country to open its breakdown.
 
 | Category | Meaning |
 |---|---|
-| Playout/Ingests | How many streams were played and ingested |
+| Playout/Ingests | The number of playbacks and publishes (ingest connections). A connection counts after it ends. |
 | Buffering Play Ratio | Buffering time relative to playback time (player metrics) |
 | Latency | Average playback latency (player metrics) |
 | Playtime average | Average duration of a playback (player metrics) |
 | Usage (received/sent) | Ingest and playout traffic in GB |
 | ABR playtime, ABR viewer, ABR switches | Playtime, viewers and quality switches of ABR streams |
 
-### ABR
+### Adaptive bitrate
 
-Shown when you use [Adaptive Bitrate Streaming](../process/abr.mdx). Profiles are named by video height (e.g. 270p, 480p, 1080p).
+Metrics for streams with [Adaptive Bitrate Streaming](../process/abr.mdx). Profiles are named by video height (e.g. 270p, 480p, 1080p).
 
 - **Playtime per ABR profile** and **Viewers per ABR profile** (viewers per profile, not concurrent).
 - **Switches Success / Fail:** success rate of automatic quality switches.
@@ -99,7 +111,7 @@ The same set of widgets for H5Live playbacks (since dashboard version 2.34.0 wit
 
 ### Webcaster
 
-For ingests from the [nanoStream Webcaster](../ingest/webcaster.mdx), when Webcaster metrics are enabled: publish count per OS and browser, average and median video and audio bitrate, average and median ingest time, and used Webcaster versions. The zoom adds error/status codes and reasons for stopping.
+For ingests from the [nanoStream Webcaster](../ingest/webcaster.mdx), when Webcaster metrics are enabled: publish count per OS and browser, average and median video and audio bitrate, average and median ingest time, used Webcaster versions, and the widgets **Status/Error Codes** and **Stop reasons**.
 
 :::note
 
@@ -112,27 +124,27 @@ The Webcaster may lower the video bitrate when the available bandwidth is too lo
 Analyse who accesses your streams, and block or revoke in one place. See also [nanoStream Guardian](../protect/guardian.mdx).
 
 1. Set the time range (UTC) and filters: stream, tag, IP, JTI (token ID), referrer, country, provider (ISP) or user ID.
-2. Choose whether the analysis is based on **IP** or **playback token**. Optionally include max concurrency (slower).
+2. Choose whether the analysis is based on **IP**, **Playback Token** or **User Id**. Optionally include max concurrency (slower).
 3. Click a row to open its breakdown: top providers, countries, referrers and browser agents, and the streams it accessed.
-4. Block the IP, block a referrer, or revoke the playback token from the breakdown.
+4. Block the IP or revoke the playback token from the breakdown. To block a referrer, use the **Break down** page.
 
 An expired playback token can still be revoked for 24 hours after its expiry, to end sessions still running on it. See [Token revocation & session control](../protect/revocation.mdx).
 
-### Live Captions
+### Live captions
 
 Usage of [AI Live Captions](../exp/captions.mdx), measured as caption session uptime:
 
 - **Uptime Usage:** uptime per period, stacked by ASR engine, with totals.
-- **Source Language** and **Target Language:** share of uptime per language. Each target language counts separately.
-- **Uptime Usage by Stream:** caption hours per stream, searchable and sortable.
+- **Uptime per Source Language** and **Uptime per Target Language:** share of uptime per language. Each target language counts separately.
+- **Uptime Usage per Streamname:** caption hours per stream, searchable and sortable.
 
 A session counts once it has ended; running sessions are not included yet.
 
 ### Troubleshooting
 
-Follow one viewer or one ingest in detail. Available to every customer; the playout part needs player metrics. Times are UTC, and below a 5-minute window the charts switch from aggregated to raw data points.
+Follow one viewer or one ingest in detail. The playout part needs player metrics. Times are UTC, and below a 5-minute window the charts switch from aggregated to raw data points.
 
-The time range is at most 3 days. When you move one end further, the other end follows. The calendar greys out the days before the earliest date you can pick.
+The time range is at most 3 days and starts at most 31 days back. When you move one end further, the other end follows. The calendar greys out the days before the earliest date you can pick.
 
 **Playouts**
 
@@ -146,11 +158,11 @@ A page reload counts as a new playout. **Copy URL to share** copies the current 
 
 **Ingests**
 
-Enter a stream name or tag to list its publishes, with protocol, start, end, duration and whether it had drops. The protocol column tells SRT, RTMP nanoStudio and RTMP pull ingests apart. Running ingests show as **(ongoing)**. RTMP ingests show video and audio bitrate; WebRTC ingests add frame rate, **Encode time per second** (the encoder's work per second of video) and packet loss in percent. The **Max Frame Delay** and **Stream Time Ratio** charts show ingest health. See [Metrics explained](../analytics/metrics.mdx#ingest-health). A max frame delay that stays high, or that stalls often, raises an alert: see [Max frame delay alerts](../analytics/alerts.mdx#max-frame-delay).
+Enter a stream name or tag to list its publishes, with start, end, duration and whether it had drops. The details of a publish name its protocol, also for SRT, RTMP nanoStudio and RTMP pull. Running ingests show as **(ongoing)**. RTMP ingests show video and audio bitrate; WebRTC ingests add frame rate and, for nanoStream Webcaster 6, **Encode time per second [ms]** (the load of the video encoder) and **Packet loss [%]**. The **Max Frame Delay** and **Stream Time Ratio** charts show ingest health. See [Metrics explained](../analytics/metrics.mdx#ingest-health). A max frame delay that stays high, or that stalls often, raises an alert: see [Max frame delay alerts](../analytics/alerts.mdx#max-frame-delay).
 
 **Alerts**
 
-Enter a stream name to find its alerts of the past four weeks, with a detail widget per alert type. If the list is incomplete, the alert table shows a warning. See [Alerts, monitoring & email notifications](../analytics/alerts.mdx).
+Enter a stream name to find its alerts in the selected time range, with a detail widget per alert type. If the list is incomplete, the alert table shows a warning. See [Alerts, monitoring & email notifications](../analytics/alerts.mdx).
 
 ## New Analytics Dashboard
 

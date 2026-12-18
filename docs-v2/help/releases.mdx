@@ -15,6 +15,7 @@ This page lists the current version of each nanocosmos component and summarises 
 | nanoStream Webcaster | 6.2.4 (2026-08-26) | Current major version is v6 |
 | Analytics API | 3.0.0 | Every v2 route public, one response format |
 | Analytics dashboard | 2.35.0 | Troubleshooting fixes |
+| New Analytics Dashboard | 0.5.0 | Built on Analytics API 3.0.0 |
 | nanoStream Dashboard | v5 | Web console; no version to install |
 
 ## nanoStream Player
@@ -105,6 +106,8 @@ Moving from v5? See [Webcaster API reference & v5 → v6 migration](../webcaster
 
 ### Analytics API 3.0.0 (latest)
 
+All routes keep the `/v2` prefix. The release number is not part of the path.
+
 - **Added:** every v2 route answers any client with a valid token. The API reference lists 106 more routes that only the Analytics dashboard could use before, among them ABR metrics, breakdowns (`/{breakdownTerm}/zoom`) for H5Live, MOQ, Webcaster and the world map, usage by protocol and connection time, the alert history of one stream, and the publishes and single playbacks of a stream.
 - **Added:** ingest, Webcaster and playback metrics of single streams and playbacks, by where they are measured: `/v2/rtmp/*` (ingest server), `/v2/webrtc/video/*` (Webcaster) and `/v2/playback/{playerId}/*` (one playback). The time series take `streams` or `tags`.
 - **Added:** answers show when their newest minutes aren't complete yet (`dataDelay.completeUntil`) or when their range starts before the stored data (`dataRetention`).
@@ -139,10 +142,11 @@ If you compare H5Live numbers across this release, add the `/v2/moq/*` results t
 
 :::
 
-Recent API releases include MOQ traffic (2.31.5), the webhook API and Webcaster v6 support (2.32.0), the playback token revocation API (2.33.0), live captions and inactive ingest alerts (2.34.0), faster usage queries (2.35.0) and Webcaster v6 troubleshooting (2.35.1).
+Recent API releases include MOQ traffic (2.31.5), the webhook API and Webcaster v6 support (2.32.0), the playback token revocation API (2.33.0), live captions and inactive ingest alerts (2.34.0), faster usage queries (2.35.0) and Webcaster v6 troubleshooting (2.35.1). After 2.36.0, the API answers HTTP `503` and `504` with a `Retry-After` header when the service is busy (2.36.3) and reports Guardian usage per user ID (2.36.4).
 
 ### Analytics dashboard 2.35.0 (latest)
 
+- **Changed:** **Month to Date** on the home page counts the current month and the same period last month up to the current minute instead of the full hour.
 - **Changed:** the Troubleshooting date picker takes at most 3 days. When you move one end further, the other end follows. The calendar greys out the days before the earliest date you can pick.
 - **Changed:** the Troubleshooting publish table shows the protocols SRT, RTMP nanoStudio and RTMP pull. Before, SRT showed as "RTMP vTrans" and the other two had no protocol.
 - **Changed:** the Webcaster packet loss chart shows lost packets in percent. The encode time chart is named **Encode time per second** and shows the encoder's work per second of video.
@@ -155,9 +159,18 @@ Recent API releases include MOQ traffic (2.31.5), the webhook API and Webcaster 
 - **Added:** a **MOQ** page below H5Live with playback counts and playtime per OS and browser, playing time, buffering ratio, loading count per country, player versions, latency, startup time, status and error codes, and stop reasons. Every widget supports zoom and CSV export.
 - **Changed:** the H5Live page no longer includes MOQ playback.
 
-Recent dashboard releases include Webcaster v6 support (2.30.0), the Guardian view and token revocation (2.31.0), live captions and inactive ingest alerts (2.32.0), and expired token revocation and buffering ratio (2.33.0).
+Recent dashboard releases include Webcaster v6 support (2.30.0), the Guardian view and token revocation (2.31.0), live captions and inactive ingest alerts (2.32.0), and expired token revocation and buffering ratio (2.33.0). Version 2.34.1 adds a User Id tab to the Guardian view.
 
-See [Analytics dashboard tour](../analytics/dashboard.mdx) and [Analytics API](../api/analytics.mdx).
+### New Analytics Dashboard 0.5.0 (latest)
+
+The dashboard at [analytics.nanostream.cloud](https://analytics.nanostream.cloud) now works with Analytics API 3.0.0.
+
+- **Changed:** the metric names are short and match the names in the API reference. A metric that you see in the dashboard is quick to find in the documentation.
+- **Changed:** the **Countries** filter lists every country, for any time range.
+
+Recent releases include tabs that you save for your whole organisation (0.4.0).
+
+See [Analytics dashboard tour](../analytics/dashboard.mdx), [New Analytics Dashboard](../analytics/new-dashboard/index.mdx) and [Analytics API](../api/analytics.mdx).
 
 ## nanoStream Dashboard
 
