@@ -58,7 +58,7 @@ A block applies to new connections and reconnects, and takes up to 6 minutes to 
 
 ### World Map
 
-Statistics per country, in **Country View** (top 50 countries for your filters) or **World Regions View** (seven world regions defined by the server structure, with a ranked comparison chart). The USA is split into regions that count separately. Click a country to open its breakdown.
+Statistics per country, in **Country View** (top 50 countries for your filters) or **World Regions View** (seven world regions defined by the server structure, with a ranked comparison chart). The USA counts as one country. Click a country to open its breakdown.
 
 | Category | Meaning |
 |---|---|
@@ -132,6 +132,8 @@ A session counts once it has ended; running sessions are not included yet.
 
 Follow one viewer or one ingest in detail. Available to every customer; the playout part needs player metrics. Times are UTC, and below a 5-minute window the charts switch from aggregated to raw data points.
 
+The time range is at most 3 days. When you move one end further, the other end follows. The calendar greys out the days before the earliest date you can pick.
+
 **Playouts**
 
 1. Set **From** and **To**, and the granularity (30 seconds or 1 minute).
@@ -144,11 +146,11 @@ A page reload counts as a new playout. **Copy URL to share** copies the current 
 
 **Ingests**
 
-Enter a stream name or tag to list its publishes, with start, end, duration and whether it had drops. Running ingests show as **(ongoing)**. RTMP ingests show video and audio bitrate; WebRTC ingests add frame rate, average frame encode time and packet loss. The **Max Frame Delay** and **Stream Time Ratio** charts show ingest health. See [Metrics explained](../analytics/metrics.mdx#ingest-health). A max frame delay that stays high, or that stalls often, raises an alert: see [Max frame delay alerts](../analytics/alerts.mdx#max-frame-delay).
+Enter a stream name or tag to list its publishes, with protocol, start, end, duration and whether it had drops. The protocol column tells SRT, RTMP nanoStudio and RTMP pull ingests apart. Running ingests show as **(ongoing)**. RTMP ingests show video and audio bitrate; WebRTC ingests add frame rate, **Encode time per second** (the encoder's work per second of video) and packet loss in percent. The **Max Frame Delay** and **Stream Time Ratio** charts show ingest health. See [Metrics explained](../analytics/metrics.mdx#ingest-health). A max frame delay that stays high, or that stalls often, raises an alert: see [Max frame delay alerts](../analytics/alerts.mdx#max-frame-delay).
 
 **Alerts**
 
-Enter a stream name to find its alerts of the past four weeks, with a detail widget per alert type. See [Alerts, monitoring & email notifications](../analytics/alerts.mdx).
+Enter a stream name to find its alerts of the past four weeks, with a detail widget per alert type. If the list is incomplete, the alert table shows a warning. See [Alerts, monitoring & email notifications](../analytics/alerts.mdx).
 
 ## New Analytics Dashboard
 

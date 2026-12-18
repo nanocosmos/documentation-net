@@ -109,7 +109,7 @@ Usage shows delivered volume, not invoice amounts. For what your package include
 | Max frame delay | Highest frame buffering delay measured at the ingest server, in ms. Rough reference: under 500 ms good, 500–1200 ms may indicate issues, above 1200 ms critical; aim for under 200 ms. |
 | SRT metrics | Bitrate, round-trip time, lost and dropped packets per sample, for the last completed minute |
 | Latest RTMP metrics | The newest values of one RTMP stream, from about the last minute |
-| WebRTC ingest | Frame rate, average frame encode time (long times mean high encoder load) and packet loss detections |
+| WebRTC ingest | Frame rate, encode time per second (the encoder's work per second of video; high values mean high encoder load) and packet loss in percent |
 
 The STR in the first 30 seconds of a stream often rises as the ingest settles. That is expected and doesn't raise an alert.
 
