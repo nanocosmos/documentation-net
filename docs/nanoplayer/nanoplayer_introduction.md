@@ -45,7 +45,7 @@ For playback with nanoStream Cloud, you need to send ("push") a live stream to t
 Example playback URL with bintu.live:
 
 ```
-http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanocosmos.de&bintu.streamid=b95225dd-3dd1-4d23-8eb0-232909aadab5
+http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanostream.cloud&bintu.streamid=b95225dd-3dd1-4d23-8eb0-232909aadab5
 ```
 
 :::info

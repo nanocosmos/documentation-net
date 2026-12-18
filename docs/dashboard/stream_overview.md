@@ -22,8 +22,9 @@ The table below provides an overview of the key attributes in the stream list:
 - **Stream State**: This column indicates the current state of each stream.
    - `created`: The stream has been created, but never been live
    - `live`: The stream is live right now
-   - `deleted`: The stream was live and is not outputting footage anymore.
+   - `ended`: The stream was live and is not outputting footage anymore.
    - `locked`: The stream was live and has been locked.
+   - `deleted`: The stream has been deleted. Deleted streams are not shown in the regular stream list; use the **State** filter to see them.
 - **Stream ID**: The column displays the unique identifier of each stream. If the stream is an [ABR](./abr_transcoding.md) stream it is also the streamgroup id.
 - **Stream name**: The streamname („XXXXX-YYYYY“) shows the organisation hash and the unique stream name assigned to each stream.
 - **Options**: Indicates whether a stream is a **Visual Enhancement stream**.
@@ -289,7 +290,7 @@ On the right-hand side, the **Live Captions setup panel** displays the current c
 - the configured **target language(s)**, and
 - the **Edit** and **Remove** buttons.
 
-Below the setup panel, the **decoded caption token** is shown. This token is appended to the **Captions Playout URL** and controls access to the live captions stream. If required, you can generate a customized token by clicking **Create new token**.
+Below the setup panel, the **decoded caption token** is shown. This token is appended to the **Captions Playout URL** and controls access to the live captions stream. The token is only needed for secure streams; for non-secure streams the captions can be played without a token. If required, you can generate a customized token by clicking **Create new token**.
 
 The corresponding **Code Snippet** for embedding the Live Captions Player is available in the **Code Snippets** tab, together with all other playout and embedding examples.
 

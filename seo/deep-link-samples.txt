@@ -1,0 +1,34 @@
+# Old deep links (with #anchor) most often used in our own repos (support bot, Builder Hub skills,
+# dashboard, website, player), counted 2026-11-23. Shown on /docs-review/redirect-check for a manual check.
+# <times linked> <old URL>
+33 /docs/nanoplayer/nanoplayer_api#NanoPlayer
+24 /docs/nanoplayer/nanoplayer_api_errors#media-errors
+12 /docs/nanoplayer/nanoplayer_api#nanoplayerconfig--codeobjectcode
+12 /docs/nanoplayer/nanoplayer_api_errors#stream-errors
+12 /docs/nanoplayer/nanoplayer_api_errors#network-errors
+11 /docs/analytics/api-docs#api-status-codes
+10 /docs/dashboard/live_processing#live-replay
+9 /docs/user_roles#user-roles-in-nanostream-cloud
+9 /docs/nanoplayer/nanoplayer_api_errors#setup-errors
+9 /docs/nanoplayer/nanoplayer_api_errors#player-errors
+7 /docs/nanoplayer/nanoplayer_api#nanoplayererrorcode--codenumbercode
+7 /docs/nanoplayer/nanoplayer_api_errors#startup-errors
+6 /docs/nanoplayer/nanoplayer_api_errors#security-errors
+6 /docs/analytics/alerting#alert-definitions
+5 /docs/nanoplayer/nanoplayer_webview#ios
+5 /docs/nanoplayer/nanoplayer_update_source#updatesource-api
+5 /docs/nanoplayer/nanoplayer_feature_stream_group_configuration#examples-of-startquality-to-startindex-mapping
+5 /docs/nanoplayer/nanoplayer_api#onwarning
+5 /docs/nanoplayer/nanoplayer_api#onactivevideoelementchange
+5 /docs/cloud-frontend-v3/Dashboard_Start_Streaming#add-timecode-injection
+4 /docs/nanoplayer/nanoplayer_feature_source_defaults#applying-a-custom-h5live-server-domain
+4 /docs/dashboard/start_streaming#timecode
+4 /docs/dashboard/live_processing#thumbnails-andor-motion-clips
+4 /docs/analytics/dashboard/troubleshooting/#other-samples
+3 /docs/nanoplayer/nanoplayer_update_source#example-updatesource-call-with-stream-group
+3 /docs/nanoplayer/nanoplayer_token_security/#d-with-a-custom-tag-and-a-referer
+3 /docs/nanoplayer/nanoplayer_token_security/#c-with-a-client-ip
+3 /docs/nanoplayer/nanoplayer_introduction#pull-mode
+3 /docs/nanoplayer/nanoplayer_feature_stream_switching#advanced-abr-settings
+3 /docs/cloud/bintu_custom_webhooks#example-for-play
+3 /docs/analytics/alerting#-24000---24999

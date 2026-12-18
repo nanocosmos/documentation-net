@@ -60,29 +60,27 @@ The following roles can create a stream:
 
 ### Rest API
 
-You can use the API to create a stream with the [Create Stream API call](https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Create%20Stream) and various request samples in our bintu Rest API documentation: [doc.pages.nanocosmos.de/bintuapi-docs](https://doc.pages.nanocosmos.de/bintuapi-docs). There you can also learn how to read the responses. A cURL request may look as follows:
+You can use the API to create a stream with the [Create Stream API call](https://api.nanostream.cloud/docs/bintu/#operation/Create%20Stream) and various request samples in our bintu Rest API documentation: [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/). There you can also learn how to read the responses. A cURL request may look as follows:
 
 ```bash title="bintu/create_stream.sh"
 BINTU_APIKEY=your-bintu-apikey
 curl --request POST \
-  --url https://bintu.nanocosmos.de/stream \
+  --url https://bintu.nanostream.cloud/stream \
   --header "x-bintu-apikey: $BINTU_APIKEY" \
   --header 'content-type: application/json' \
   --data '{
     "tags": ["foo", "bar"],
     "processing": [
-      [
-        { "id": "replay", "duration": 30 },
-        { "id": "thumbs", "interval": 45 },
-        { "id": "rec", "duration": null },
-        { "id": "motionclip", "duration": 5, "interval": 30 }
-      ]
+      { "id": "replay", "duration": 30 },
+      { "id": "thumbs", "interval": 45 },
+      { "id": "rec", "duration": null },
+      { "id": "motionclip", "duration": 5, "interval": 30 }
     ]
   }'
 ```
 
 :::note Advanced Developer API docs
-For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: [doc.pages.nanocosmos.de/bintuapi-docs](https://doc.pages.nanocosmos.de/bintuapi-docs). \
+For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/). \
 The API reference provides full details on all available endpoints and workflows for managing stream options, including the topic discussed in this section.
 :::
 
@@ -118,7 +116,7 @@ import EncoderSetupTabs from './_encoder_setup_tabs.mdx';
 Playing streams is straightforward. You can either copy the playback URL from the dashboard, figure it out through the API, or assemble it yourself:
 
 - [dashboard.nanostream.cloud/playout/[YOUR-STREAM-ID]](https://dashboard.nanostream.cloud/playout/YOUR-STREAM-ID)
-- [http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanocosmos.de&bintu.streamid=[YOUR-STREAM-ID]](http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanocosmos.de&bintu.streamid=YOUR-STREAM-ID)
+- [http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanostream.cloud&bintu.streamid=[YOUR-STREAM-ID]](http://demo.nanocosmos.de/nanoplayer/release/nanoplayer.html?bintu.apiurl=https://bintu.nanostream.cloud&bintu.streamid=YOUR-STREAM-ID)
 
 :::warning Secure Organizations
 Please note that for organisations that have `secure` option enabled, you either must be logged in to the dashboard, or if you're using the demo player you must include a token in the URL.
@@ -126,7 +124,7 @@ Please note that for organisations that have `secure` option enabled, you either
 
 ### Permission Overview
 
-If the account that created the stream is enabled for playback token security, a secure token is required in order to play it back. The token can only be created in the dashboard or API by an <span className="role role-admin">nanoAdmin</span>.
+If the account that created the stream is enabled for playback token security, a secure token is required in order to play it back. The token can be created in the dashboard or API by a <span className="role role-admin">nanoAdmin</span> or <span className="role role-user">nanoUser</span>.
 
 |<span className="role role-admin">nanoAdmin</span>|<span className="role role-user">nanoUser</span>|<span className="role role-readonly">nanoReadOnly</span>| Non-logged-in Person |
 |---|---|---|---|
@@ -137,13 +135,13 @@ If the account that created the stream is enabled for playback token security, a
 
 ### Get Stream Info Through Rest API
 
-You can find all the details for the [Get Stream Info API Call](https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Stream%20Info). There you can also learn how to read the responses. The cURL request may look as follows:
+You can find all the details for the [Get Stream Info API Call](https://api.nanostream.cloud/docs/bintu/#operation/Stream%20Info). There you can also learn how to read the responses. The cURL request may look as follows:
 
 ```bash title="bintu/get_stream_info.sh"
 BINTU_APIKEY=your-bintu-apikey
 STREAM_ID=your-stream-id-or-streamname
 curl --request GET \
-  --url "https://bintu.nanocosmos.de/stream/${STREAM_ID}?asset_limit=10" \
+  --url "https://bintu.nanostream.cloud/stream/${STREAM_ID}?asset_limit=10" \
   --header "x-bintu-apikey: ${BINTU_APIKEY}" \
   --header "accept: application/json" 
 ```
@@ -197,7 +195,7 @@ The nanoStream Platform offers several features that can boost your use case, li
 To make use of the additional features mentioned below, it must be explicitly enabled for your organization. Activation may be subject to additional pricing or service terms.
 
 You can verify whether this feature is available by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard.  
-In the **[Enabled Packages](./organization_overview#enabled-packages)** section, locate the entry for the feature you are looking for. If it shows **Upgrade needed**, please contact us.
+In the **[Enabled Packages](/docs/dashboard/organization_overview#enabled-packages)** section, locate the entry for the feature you are looking for. If it shows **Upgrade needed**, please contact us.
 
 ![Screenshot: Enabled Packages](../assets/dashboard/enabled-packages.png)  
 
@@ -252,7 +250,7 @@ Example ingest comparison:
 
 ### Live Recording & VOD
 
-Live content can also be turned into video on demand (VOD) so you can download it or replay it later. The VOD files can be found in the nanoStream Cloud Dashboard in the respective [stream overview](/docs/dashboard/stream_overview#stream-overview) or requested via the [Get Stream Info API Call](https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Stream%20Info).
+Live content can also be turned into video on demand (VOD) so you can download it or replay it later. The VOD files can be found in the nanoStream Cloud Dashboard in the respective [stream overview](/docs/dashboard/stream_overview#stream-overview) or requested via the [Get Stream Info API Call](https://api.nanostream.cloud/docs/bintu/#operation/Stream%20Info).
 
 :::warning Am I recording my live content?
 You can check whether your live content is being recorded as VOD by looking at the ingest URL. If the term `rec` appears in the URL instead of `live`, it is being recorded.

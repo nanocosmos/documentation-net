@@ -1,0 +1,42 @@
+---
+title: "Performance"
+description: "The Performance tab: latency, startup time, buffering and watch time, and choosing the player."
+sidebar_label: "Performance"
+---
+
+**How playback felt:** latency, startup time, buffering and watch time, with country, per-stream and ABR (adaptive bitrate) views for finding where it got worse.
+
+<Figure src="/img/v2/docs/new-dashboard/performance.png" alt="The Performance tab" />
+
+## Default metrics
+
+| Panel | What it tells you | How to use it |
+| --- | --- | --- |
+| **Latency** | How far behind live viewers are, average and median, measured by the player. | Lower is better. A big gap between average and median means a few viewers have much higher latency than the rest. |
+| **Startup time** | From when the player starts loading until the first frame shows, average and median. | Slow starts make viewers give up. Next to the value, a coloured label rates it, for example "Instant start". |
+| **Buffering play ratio** | The share of a playback spent waiting rather than watching, in percent. | Stalls are the most visible quality problem. Next to the value, a coloured label rates it, for example "Smooth playback". |
+| **Playtime** | How long viewers watch per playback, average and median. | Follows engagement. A sudden drop can point to quality problems. Trust the median: a few very long sessions pull the average up. |
+| **World map · Average latency** | Latency per country, with the number of playbacks behind it. | See at a glance where your streams perform best, with the lowest latency, and where there is room to improve. |
+| **Latency per stream** | Latency over time for one stream you pick. | Follow a single stream in detail. See [single-stream panels](../widgets.mdx). |
+| **World map · ABR switches** | The number of ABR quality switches per country, by the level switched to (Highest to Low). | Many switches mean unstable networks. Switches mostly to low levels mean viewers' bandwidth can't hold your higher profiles. |
+
+Latency, Startup time, Buffering play ratio, Playtime and Latency per stream need [player metrics](../getting-started.mdx).
+
+## Choosing the player
+
+The **Player** strip under the filters (**Auto**, **H5Live**, **MoQ**) sets the player for every playback panel on this tab at once: Latency, Startup time, Buffering play ratio, Playtime and Latency per stream. The world maps don't depend on the player.
+
+<Figure src="/img/v2/docs/new-dashboard/player-strip.png" alt="The Player strip set to Auto: Latency shows MOQ, Startup time shows H5Live" />
+
+- **Auto** (default): each panel shows the player that did better over the range.
+- **H5Live** or **MoQ**: every playback panel shows that player.
+
+In the picture, the strip is on **Auto**: **Latency** shows MOQ and **Startup time** shows H5Live, because each panel picks the player with the lower value.
+
+You can still change a single panel: click **H5Live** or **MoQ** next to its title. If you then pick **H5Live** for one panel and **MoQ** for another, the panels no longer share one player, so none of **Auto**, **H5Live** or **MoQ** in the strip is highlighted. Click one of them to set all panels again.
+
+## Finding where it got worse
+
+1. Spot the time on **Latency**, **Startup time** or **Buffering play ratio** and click it for that point's details. With streams in your Streams filter, the details compare them for that point.
+2. Check **World map · Average latency** for the countries affected.
+3. Pick the worst stream in **Latency per stream**, or open it live in [Troubleshooting](troubleshooting.mdx).

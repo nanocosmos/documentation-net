@@ -215,7 +215,7 @@ var player;
   var config = {
     "source": {
         "bintu": {
-            "apiurl": "https://bintu.nanocosmos.de",
+            "apiurl": "https://bintu.nanostream.cloud",
             "streamid": "236af21e-fbf3-4ba3-889c-343ef3f0e7ca"
         }
     },

@@ -1,0 +1,155 @@
+---
+title: "Reading a panel"
+description: "Every button on a panel, the messages a panel can show, drill-down, single-stream panels and choosing the player."
+sidebar_label: "Reading a panel"
+---
+
+Every panel on a board is built the same way. Learn one and you can read them all.
+
+<Figure src="/img/v2/docs/new-dashboard/widget.png" alt="One panel: Latency" />
+
+## From top to bottom
+
+| Part | What it is | What you can do |
+| --- | --- | --- |
+| **⋮⋮** (before the title) | Drag handle | Drag the panel to another place. With the keyboard, focus it and use the arrow keys. |
+| **Title** | What the panel measures, for example "Latency" or "Usage · Bytes by stream" | |
+| **H5Live / MoQ** | Which player the numbers come from | Click the other player to switch. See "Choosing the player" below. |
+| **Playout / Ingest**, **Target / Source** | Two sides of the same metric | Click to switch, for example from delivered bytes to ingested bytes. |
+| **✕** (top right) | Remove | Takes the panel off this board. It asks first ("Keep it" cancels). |
+| **Totals** | Each series' sum, and a **Total** | Shown on amounts that add up, such as bytes. |
+| **Range line**, for example "Last 24 hours UTC · per hour" | The time this panel shows, and its interval | |
+| **Board range** (dropdown) | The panel's own time range | Pick another range for this panel only, for example "Last 7 days" next to a board on "Last 24 hours". "Board range" follows the board again. |
+| **Group by** | What a breakdown is split by | IP address, stream, country, city or referrer. |
+| **Headline, coloured label and verdict** | The median against a reference level, for example "920 ms · Real-time latency · Median within the optimal 1 s (lower is better)" | Shown on latency, startup time and buffering. The chart also shows the levels as shaded bands. See [What the metrics mean](metrics-reference.mdx#reference-levels). |
+| **⊘ … not applied to this panel** | A filter you set that this panel can't use | Read the panel as unfiltered for that filter. |
+| **Chart or table** | The data | Hover for values; click to drill down. |
+| **Legend** | One entry per series | Click an entry to hide it, click again to show it. |
+| **updated just now** | When the data was loaded | "couldn't update" means the last refresh failed; the older data stays on screen. |
+| **Found streams: N** | How many rows a breakdown has | The API returns at most 1,000 rows. |
+| **Table / Chart / Map** | Switch the view | Most panels have a chart and a table. A panel with only one view has no switch. |
+| **CSV** | Download the data | Every row and field, also series you hid on the chart. |
+| <span className="help-icon">?</span> | About this metric | What the metric measures, how to read it, and potential use cases. The **API reference** tab names the API route behind it. |
+
+## Views
+
+On a board, the button in the footer switches between the panel's chart and a table. To use another chart type (area, bars, pie, KPI cards, gauge), build the panel in [Custom widget](tabs/custom-widget.mdx) and add it to a board from there.
+
+<Figure src="/img/v2/docs/new-dashboard/widget-table.png" alt="The table view" />
+
+In a table, click a column header to sort it. Click again to reverse the order.
+
+## Drill down
+
+Hover over a point, bar, country or row: the tooltip says **Click to drill down**.
+
+<Figure src="/img/v2/docs/new-dashboard/drilldown-tip.png" alt="Hovering a point" />
+
+Clicking opens the details of that point:
+
+<Figure src="/img/v2/docs/new-dashboard/drilldown.png" alt="Drill-down details" />
+
+| Section | What it shows |
+| --- | --- |
+| What was clicked | The time bucket, country or slice, and its value |
+| Range (under What was clicked) | The From and To of the clicked bucket. For a country or a slice, the panel's whole range. |
+| By stream | The streams behind the point, largest or best first, with their own CSV. It uses up to 10 streams from your Streams filter. Without a filter, the Usage byte panels list every stream that moved data, the playout-bytes breakdown uses the busiest streams, and other panels leave this section out. |
+| Record for this bucket ("Records behind this point" for a country or slice) | The raw values for that point |
+| Show API requests | The requests behind the details, for your own tools |
+
+**Reading By stream:** each row is that stream's own figure. Rows of bytes add up to the total. Rows of averages or ratios, such as latency or buffering, don't.
+
+**Player error codes:** in the details of an error code panel, each code links to **What it means** and **What to do**, from the [nanoStream Player error codes](../../player/events-errors.mdx) documentation.
+
+## Help for each metric <span className="help-icon">?</span>
+
+<Figure src="/img/v2/docs/new-dashboard/widget-help.png" alt="The help dialog" />
+
+- **About this metric:** what it measures, how to read it, and what it's useful for.
+- **API reference:** the endpoint, its parameters and limits, and an example response, for building the same view in your own tools.
+
+## When a panel shows a message instead of data
+
+A panel shows one of these messages when it has no data to show:
+
+| Message on the panel | What it means | What to do |
+| --- | --- | --- |
+| **Loading** | The data is on its way | Wait. Long ranges take longer. |
+| **No data available** | The request worked, but nothing matched | Check the time range and filters. The newest minutes are often still empty: see [Data notes and limits](data-and-limits.mdx). |
+| **No data available · Only players that send metrics show data here** | Your players don't send metrics | Select **Turn on player metrics** on the panel, or follow the [Player Metrics guide](../metrics.mdx#player-metrics). |
+| **No data available · Pick a stream to see this data.** (or tags, or a country) | The panel needs that value | Pick it in the panel's own Stream field if it has one (see below), otherwise in the board's filters. |
+| **Couldn't load this data. …** with **Try again** | The request failed. The reason follows in the same message (see below). | Do what the reason says, then select **Try again**. |
+| **Couldn't show this panel. Reload the page to try again.** | The panel itself failed | Reload. You can still remove the panel. |
+
+After **Couldn't load this data.**, the panel says why:
+
+| Reason | What to do |
+| --- | --- |
+| This took too long. Try a shorter time range, or try again. | Pick a shorter time range, or a larger interval. |
+| The service is busy right now. Please try again in a minute. | Wait a minute, then select **Try again**. |
+| The server had a problem. Please try again in a minute. | Wait a minute, then select **Try again**. If it keeps happening, contact support. |
+| Couldn't reach the server. Check your connection and try again. | Check your internet connection. |
+| Your session has ended. Please sign in again. | Sign in again. |
+| Your account doesn't have access to this data. | Contact support. |
+| Something went wrong. Please try again. | Select **Try again**. If it keeps happening, contact support. |
+| Another reason, for example "The maximum time range duration is 15 days." | The API didn't accept the request. Change the time range or filters as the reason says. |
+
+## Panels that work differently
+
+Most panels follow the board's time range and filters. Some can't, because of what they measure or what the API behind them accepts. They tell you so on the panel.
+
+### Single-stream panels
+
+<Figure src="/img/v2/docs/new-dashboard/single-stream.png" alt="A single-stream panel" />
+
+**Latency per stream**, **Startup time per stream**, **Buffering play ratio per stream** and **Playtime per stream** (H5Live and MOQ), and **Ingest latest RTMP metrics** show one stream at a time, so you can follow it in detail without other streams mixing in.
+
+- The panel has its own **Stream** field, marked **Required**.
+- The list holds the top 100 streams with player data in the range. Paste any other name to use it at once, or type it and choose **Use "…"**.
+- If your board's Streams filter holds a stream, the panel starts with the first one.
+- Until a stream is picked, it shows "Pick a stream to see this data."
+- These panels don't drill down: they already show data for a single stream.
+
+### Panels with their own switch
+
+| Switch | Where | Why |
+| --- | --- | --- |
+| **H5Live / MoQ** | Every player metric | H5Live and MOQ players are measured separately. |
+| **Playout / Ingest** | Usage · Bytes by … (stream, referrer, country, city or IP address) | One panel for both directions, instead of two. |
+| **Target / Source** | Captions · Languages | Caption languages, or the spoken languages they were made from. |
+| **Auto / H5Live / MoQ** for the whole board | Performance tab only | Switches every playback panel at once. |
+
+### Choosing the player
+
+Without a choice, each player panel picks for you (**Auto**):
+
+- Latency, startup time and buffering: the player with the lower value. For these metrics, lower is better.
+- Playtime: the player with longer playbacks.
+- Other panels: a player that has data.
+
+To pick a player yourself, click **H5Live** or **MoQ** on the panel.
+
+<Figure src="/img/v2/docs/new-dashboard/player-choice.png" alt="A Latency panel with the H5Live and MOQ buttons next to its title" />
+
+In this example, the panel shows **MoQ** (orange), because MOQ had the lower latency. Click **H5Live** to see the same panel for H5Live.
+
+### Panels that ignore the time range or a filter
+
+| Panel | Ignores | Why |
+| --- | --- | --- |
+| Usage · Last month, and the Monitoring panels | Time range | They show a fixed period or the latest values. |
+| Historical usage (Usage tab) | Time range, tags, events | It has its own month picker. Streams and Countries apply. |
+| Alerting · Ingest stream alerts/advices | Time range, countries, tags, events | It always shows the last 5 minutes: what's wrong right now. Your Streams filter is applied to the list. |
+| The per-stream panels (… per stream) | Tags | The API doesn't take tags for them. |
+| Usage, viewer, browser and OS panels, World · Usage by country, World map · Playouts and ingests | Events | Their data isn't split by event. |
+| Captions panels | Countries, events | Captions aren't split by country or event. |
+| Playback start success · Ratio | Streams, countries, tags, events | It's measured across all your playbacks. |
+| Playback start errors · Errors | Streams, countries, tags, events | It's measured across all your playbacks. |
+
+## Your panel settings
+
+The view, own time range, picked stream, group by and Playout/Ingest choice you change on a panel are **yours**: they're kept in this browser and in the address, and never change the panel for your colleagues. A player you pick by hand goes back to Auto the next time you open the board. See [Saving and sharing](saving-and-sharing.mdx).
+
+## Next
+
+[Your own tabs](your-tabs.mdx)

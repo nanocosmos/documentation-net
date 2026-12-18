@@ -224,7 +224,7 @@ If you don't already have a stream url you can create a new webrtc enabled strea
 <script src="./js/api/bintu/nano.bintu.js"></script>
 
 <script type="text/javascript">
-  var bintu = new Bintu(BintuApiKey, 'https://bintu.nanocosmos.de', true, true);
+  var bintu = new Bintu(BintuApiKey, 'https://bintu.nanostream.cloud', true, true);
 
   var bintuTags = ['newTag, test, webrtc']; // optionally add tags to the stream
     
@@ -295,7 +295,7 @@ The call to
 should give you all the info. The `state` value should be `live` when your broadcast is running.
 
 :::tip bintu developer documentation
-You can find the full bintu.live documentation [here](https://doc.pages.nanocosmos.de/bintuapi-docs/).
+You can find the full bintu.live documentation [here](https://api.nanostream.cloud/docs/bintu/).
 :::
 
 Example:

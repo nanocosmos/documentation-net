@@ -1,0 +1,505 @@
+[
+ {
+  "to": "/docs/ai/agent-skills",
+  "from": [
+   "/docs/builder-hub/builder_hub_ai_helper"
+  ]
+ },
+ {
+  "to": "/docs/analytics/alerts",
+  "from": [
+   "/docs/analytics/alerting",
+   "/docs/analytics/email-notification",
+   "/docs/analytics/monitoring",
+   "/docs/cloud-frontend-v3/Dashboard_Alerting",
+   "/docs/cloud/alerting",
+   "/docs/dashboard/alerts_and_advices"
+  ]
+ },
+ {
+  "to": "/docs/analytics/dashboard",
+  "from": [
+   "/docs/analytics/dashboard/adaptive-bitrate",
+   "/docs/analytics/dashboard/breakdown",
+   "/docs/analytics/dashboard/h5live",
+   "/docs/analytics/dashboard/home",
+   "/docs/analytics/dashboard/live-captions",
+   "/docs/analytics/dashboard/moq",
+   "/docs/analytics/dashboard/troubleshooting",
+   "/docs/analytics/dashboard/webcaster",
+   "/docs/analytics/dashboard/worldmap",
+   "/docs/cloud/worldmap"
+  ]
+ },
+ {
+  "to": "/docs/analytics/overview",
+  "from": [
+   "/docs/builder-hub/builder_hub_analytics",
+   "/docs/builder-hub/builder_hub_analytics_boards",
+   "/docs/cloud-frontend-v3/Dashboard_Metrics",
+   "/docs/cloud-frontend/How_to_Find_Metrics",
+   "/docs/cloud/analytics",
+   "/docs/cloud/analytics_for_low_latency_streams",
+   "/docs/dashboard/analytics"
+  ]
+ },
+ {
+  "to": "/docs/api/analytics",
+  "from": [
+   "/docs/analytics/api",
+   "/docs/analytics/api-docs",
+   "/docs/analytics/api-error-codes",
+   "/docs/analytics/features/api",
+   "/docs/cloud/analytics-api"
+  ]
+ },
+ {
+  "to": "/docs/api/realtime",
+  "from": [
+   "/docs/realtime-api/realtime_api_introduction",
+   "/docs/realtime-api/realtime_api_switching_reference"
+  ]
+ },
+ {
+  "to": "/docs/api/rest",
+  "from": [
+   "/docs/cloud/bintu_api"
+  ]
+ },
+ {
+  "to": "/docs/api/webhooks",
+  "from": [
+   "/docs/cloud/bintu_custom_webhooks"
+  ]
+ },
+ {
+  "to": "/docs/exp/captions",
+  "from": [
+   "/docs/builder-hub/builder_hub_live_captions",
+   "/docs/cloud/live_captions",
+   "/docs/dashboard/live_captions"
+  ]
+ },
+ {
+  "to": "/docs/exp/captions-api",
+  "from": [
+   "/docs/cloud/live_captions_api_guide",
+   "/docs/cloud/live_captions_retrieve"
+  ]
+ },
+ {
+  "to": "/docs/exp/multi-camera",
+  "from": [
+   "/docs/builder-hub/builder_hub_multicamera",
+   "/docs/realtime-api/realtime_api_switching"
+  ]
+ },
+ {
+  "to": "/docs/exp/recording",
+  "from": [
+   "/docs/builder-hub/builder_hub_recording",
+   "/docs/realtime-api/realtime_api_recording"
+  ]
+ },
+ {
+  "to": "/docs/exp/replay",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_feature_live_plus_replay"
+  ]
+ },
+ {
+  "to": "/docs/gs/first-stream",
+  "from": [
+   "/docs/cloud-frontend-v3/Dashboard_Start_Streaming",
+   "/docs/cloud-frontend/How_to_Setup_Low_Latency_Stream",
+   "/docs/cloud-frontend/How_to_Start_a_Stream",
+   "/docs/cloud-frontend/getting_started",
+   "/docs/cloud/cloud_getting_started",
+   "/docs/dashboard/start_streaming"
+  ]
+ },
+ {
+  "to": "/docs/gs/how-it-works",
+  "from": [
+   "/docs/cloud/cloud_introduction"
+  ]
+ },
+ {
+  "to": "/docs/gs/quickstart",
+  "from": [
+   "/docs/tutorial/getting_started"
+  ]
+ },
+ {
+  "to": "/docs/gs/welcome",
+  "from": [
+   "/docs",
+   "/docs/cloud",
+   "/docs/cloud/cloud_overview"
+  ]
+ },
+ {
+  "to": "/docs/help/faq",
+  "from": [
+   "/docs/faq",
+   "/docs/faq/faq_WebRTC_devices",
+   "/docs/faq/faq_WebRTC_general",
+   "/docs/faq/faq_adv_codec_config",
+   "/docs/faq/faq_devices_support",
+   "/docs/faq/faq_h5live_player_adjust_style",
+   "/docs/faq/faq_h5live_player_bintu",
+   "/docs/faq/faq_h5live_player_general",
+   "/docs/faq/faq_purchase_and_license",
+   "/docs/faq/faq_streaming",
+   "/docs/nanoplayer/nanoplayer_faq",
+   "/docs/webrtc/nanostream_webrtc_faq"
+  ]
+ },
+ {
+  "to": "/docs/help/legacy",
+  "from": [
+   "/docs/dashboard/changes_v4_v5",
+   "/docs/nanostream/android/nanostream-android-sdk",
+   "/docs/nanostream/ios/bintu_ios_sdk"
+  ]
+ },
+ {
+  "to": "/docs/help/network",
+  "from": [
+   "/docs/cloud/network-diagnostics",
+   "/docs/cloud/network-diagnostics-mtr"
+  ]
+ },
+ {
+  "to": "/docs/help/releases",
+  "from": [
+   "/docs/analytics/api-releases",
+   "/docs/analytics/api-releases/history",
+   "/docs/analytics/api-releases/latest",
+   "/docs/analytics/dashboard-releases",
+   "/docs/analytics/dashboard-releases/history",
+   "/docs/analytics/dashboard-releases/latest",
+   "/docs/nanoplayer/nanoplayer_release_history",
+   "/docs/nanoplayer/nanoplayer_release_latest",
+   "/docs/nanoplayer/nanoplayer_release_latest_v4",
+   "/docs/webrtc/nanostream_webrtc_release_history",
+   "/docs/webrtc/nanostream_webrtc_release_latest"
+  ]
+ },
+ {
+  "to": "/docs/help/support",
+  "from": [
+   "/docs/cloud/support",
+   "/docs/webrtc-v5/nanostream_webrtc_support",
+   "/docs/webrtc/nanostream_webrtc_support"
+  ]
+ },
+ {
+  "to": "/docs/hub/accounts",
+  "from": [
+   "/docs/builder-hub/builder_hub_accounts",
+   "/docs/builder-hub/builder_hub_pricing"
+  ]
+ },
+ {
+  "to": "/docs/hub/demos",
+  "from": [
+   "/docs/builder-hub/builder_hub_demos"
+  ]
+ },
+ {
+  "to": "/docs/hub/instant-live-stream",
+  "from": [
+   "/docs/builder-hub/builder_hub_create_stream"
+  ]
+ },
+ {
+  "to": "/docs/ingest/encoders",
+  "from": [
+   "/docs/cloud/live_encoding"
+  ]
+ },
+ {
+  "to": "/docs/ingest/security",
+  "from": [
+   "/docs/cloud/how_to_setup_ingest_security",
+   "/docs/webrtc-v5/nanostream_webrtc_secure_ingest"
+  ]
+ },
+ {
+  "to": "/docs/ingest/srt",
+  "from": [
+   "/docs/cloud/srt_ingest"
+  ]
+ },
+ {
+  "to": "/docs/ingest/webcaster",
+  "from": [
+   "/docs/cloud-frontend/How_to_Use_the_nanoStream_Webcaster"
+  ]
+ },
+ {
+  "to": "/docs/ingest/whip",
+  "from": [
+   "/docs/webrtc/nanostream_webrtc_whip_ingest"
+  ]
+ },
+ {
+  "to": "/docs/play/embed",
+  "from": [
+   "/docs/cloud-frontend-v3/Dashboard_nanoPlayer",
+   "/docs/cloud-frontend/nanoplayer-snippet",
+   "/docs/dashboard/code_snippets",
+   "/docs/nanoplayer/nanoplayer_embed_detailed"
+  ]
+ },
+ {
+  "to": "/docs/play/latency",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_feature_latency_control_modes",
+   "/docs/nanoplayer/nanoplayer_tutorial_how_to_setup_latency_modes"
+  ]
+ },
+ {
+  "to": "/docs/play/technologies",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_feature_moq"
+  ]
+ },
+ {
+  "to": "/docs/player/browsers",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_supported_browsers"
+  ]
+ },
+ {
+  "to": "/docs/player/config",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_api",
+   "/docs/nanoplayer/nanoplayer_feature_domain_configuration",
+   "/docs/nanoplayer/nanoplayer_feature_source_defaults",
+   "/docs/nanoplayer/nanoplayer_player_metrics"
+  ]
+ },
+ {
+  "to": "/docs/player/events-errors",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_api_errors"
+  ]
+ },
+ {
+  "to": "/docs/player/features",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_autoplay",
+   "/docs/nanoplayer/nanoplayer_feature_audio_session_handling",
+   "/docs/nanoplayer/nanoplayer_feature_customization",
+   "/docs/nanoplayer/nanoplayer_feature_fast_start",
+   "/docs/nanoplayer/nanoplayer_feature_fullscreen_api",
+   "/docs/nanoplayer/nanoplayer_feature_media_error_recovery",
+   "/docs/nanoplayer/nanoplayer_feature_reconnect_timeouts",
+   "/docs/nanoplayer/nanoplayer_feature_stream_switching",
+   "/docs/nanoplayer/nanoplayer_feature_video_access_and_processing",
+   "/docs/nanoplayer/nanoplayer_feature_video_processing",
+   "/docs/nanoplayer/nanoplayer_iframe",
+   "/docs/nanoplayer/nanoplayer_update_source",
+   "/docs/nanoplayer/nanoplayer_webview"
+  ]
+ },
+ {
+  "to": "/docs/player/migration",
+  "from": [
+   "/docs/nanoplayer/nanoplayer_api_v4",
+   "/docs/nanoplayer/nanoplayer_v5_migration_guide"
+  ]
+ },
+ {
+  "to": "/docs/player/overview",
+  "from": [
+   "/docs/nanoplayer",
+   "/docs/nanoplayer/nanoplayer_blogposts",
+   "/docs/nanoplayer/nanoplayer_getting_started",
+   "/docs/nanoplayer/nanoplayer_introduction"
+  ]
+ },
+ {
+  "to": "/docs/process/abr",
+  "from": [
+   "/docs/builder-hub/builder_hub_adaptive_bitrate",
+   "/docs/cloud-frontend-v3/Dashboard_ABR_Transcoding",
+   "/docs/cloud-frontend/transcoding-abr",
+   "/docs/dashboard/abr_transcoding"
+  ]
+ },
+ {
+  "to": "/docs/process/live-processing",
+  "from": [
+   "/docs/cloud-frontend-v3/Dashboard_Live_Processing",
+   "/docs/cloud-frontend-v3/Dashboard_Thumbnail",
+   "/docs/cloud/live-recording-vod",
+   "/docs/cloud/live_processing",
+   "/docs/dashboard/live_processing",
+   "/docs/dashboard/visual_enhancements"
+  ]
+ },
+ {
+  "to": "/docs/process/stream-groups",
+  "from": [
+   "/docs/cloud/how_to_setup_streamgroups",
+   "/docs/nanoplayer/nanoplayer_feature_stream_group_configuration"
+  ]
+ },
+ {
+  "to": "/docs/process/tags",
+  "from": [
+   "/docs/cloud-frontend/cloud-tags",
+   "/docs/cloud/bintu_stream_tags"
+  ]
+ },
+ {
+  "to": "/docs/protect/best-practices",
+  "from": [
+   "/docs/cloud/security_token_best_practices"
+  ]
+ },
+ {
+  "to": "/docs/protect/guardian",
+  "from": [
+   "/docs/analytics/dashboard/guardian",
+   "/docs/cloud/defend_against_misuse_with_nanostream_guardian",
+   "/docs/cloud/guardian",
+   "/docs/cloud/security_token_guardian_view"
+  ]
+ },
+ {
+  "to": "/docs/protect/overview",
+  "from": [
+   "/docs/cloud/security"
+  ]
+ },
+ {
+  "to": "/docs/protect/revocation",
+  "from": [
+   "/docs/cloud/security_token_revocation"
+  ]
+ },
+ {
+  "to": "/docs/protect/tokens",
+  "from": [
+   "/docs/builder-hub/builder_hub_tokens",
+   "/docs/cloud-frontend-v3/Dashboard_Secure",
+   "/docs/cloud-frontend/cloud-playback-tokens",
+   "/docs/dashboard/secure_playback",
+   "/docs/nanoplayer/nanoplayer_feature_security_jwt",
+   "/docs/nanoplayer/nanoplayer_feature_security_sts",
+   "/docs/nanoplayer/nanoplayer_security_jwt",
+   "/docs/nanoplayer/nanoplayer_token_security",
+   "/docs/nanoplayer/nanoplayer_tutorial_how_to_setup_player_security"
+  ]
+ },
+ {
+  "to": "/docs/studio/chroma-outputs",
+  "from": [
+   "/docs/nanostudio/chroma_key_outputs"
+  ]
+ },
+ {
+  "to": "/docs/studio/chroma-start",
+  "from": [
+   "/docs/builder-hub/builder_hub_chroma_key",
+   "/docs/nanostudio/chroma_key_getting_started"
+  ]
+ },
+ {
+  "to": "/docs/studio/chroma-troubleshooting",
+  "from": [
+   "/docs/nanostudio/chroma_key_troubleshooting"
+  ]
+ },
+ {
+  "to": "/docs/studio/chroma-tuning",
+  "from": [
+   "/docs/nanostudio/chroma_key_tuning"
+  ]
+ },
+ {
+  "to": "/docs/studio/overview",
+  "from": [
+   "/docs/nanostudio/nanostudio_overview"
+  ]
+ },
+ {
+  "to": "/docs/tools/builder-hub",
+  "from": [
+   "/docs/builder-hub/builder_hub_developer_mode",
+   "/docs/builder-hub/builder_hub_getting_started",
+   "/docs/builder-hub/builder_hub_overview",
+   "/docs/samples"
+  ]
+ },
+ {
+  "to": "/docs/tools/dashboard",
+  "from": [
+   "/docs/cloud-frontend-v3/Dashboard_Getting_Started",
+   "/docs/cloud-frontend-v3/Dashboard_Overview",
+   "/docs/cloud-frontend-v3/Dashboard_Stream_Overview",
+   "/docs/cloud-frontend/How_to_Delete_a_Stream",
+   "/docs/cloud-frontend/How_to_Log_in_to_the_nanoStream_Cloud",
+   "/docs/cloud-frontend/cloud-readme",
+   "/docs/cloud-frontend/stream-list",
+   "/docs/dashboard/getting_started",
+   "/docs/dashboard/organization_overview",
+   "/docs/dashboard/overview",
+   "/docs/dashboard/stream_overview"
+  ]
+ },
+ {
+  "to": "/docs/tools/users-roles",
+  "from": [
+   "/docs/cloud-frontend-v3/Dashboard_User_Roles",
+   "/docs/cloud/user_roles",
+   "/docs/dashboard/user_management",
+   "/docs/user_roles"
+  ]
+ },
+ {
+  "to": "/docs/webcaster/api",
+  "from": [
+   "/docs/webrtc-v5/nanostream_webrtc_api",
+   "/docs/webrtc/migration_guide_v6",
+   "/docs/webrtc/nanostream_webrtc_api"
+  ]
+ },
+ {
+  "to": "/docs/webcaster/guides",
+  "from": [
+   "/docs/webrtc-v5/nanostream_webrtc_audio_video_only",
+   "/docs/webrtc-v5/nanostream_webrtc_device_selection",
+   "/docs/webrtc-v5/nanostream_webrtc_multiple_webcasts",
+   "/docs/webrtc-v5/nanostream_webrtc_quality",
+   "/docs/webrtc-v5/nanostream_webrtc_reconnect",
+   "/docs/webrtc-v5/nanostream_webrtc_screen_sharing",
+   "/docs/webrtc-v5/nanostream_webrtc_set_mediastream",
+   "/docs/webrtc-v5/nanostream_webrtc_speech_music",
+   "/docs/webrtc-v5/nanostream_webrtc_stats_and_metrics",
+   "/docs/webrtc/nanostream_webrtc_audio_video_only",
+   "/docs/webrtc/nanostream_webrtc_device_selection",
+   "/docs/webrtc/nanostream_webrtc_input_sources",
+   "/docs/webrtc/nanostream_webrtc_multiple_webcasts",
+   "/docs/webrtc/nanostream_webrtc_quality",
+   "/docs/webrtc/nanostream_webrtc_reconnect",
+   "/docs/webrtc/nanostream_webrtc_speech_music",
+   "/docs/webrtc/nanostream_webrtc_stats_and_metrics"
+  ]
+ },
+ {
+  "to": "/docs/webcaster/overview",
+  "from": [
+   "/docs/webrtc-v5/nanostream_webrtc_demos",
+   "/docs/webrtc-v5/nanostream_webrtc_getting_started",
+   "/docs/webrtc-v5/nanostream_webrtc_introduction",
+   "/docs/webrtc/nanostream_webrtc_demos",
+   "/docs/webrtc/nanostream_webrtc_getting_started",
+   "/docs/webrtc/nanostream_webrtc_introduction"
+  ]
+ }
+]

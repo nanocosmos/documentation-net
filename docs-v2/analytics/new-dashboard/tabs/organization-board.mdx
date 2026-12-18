@@ -1,0 +1,31 @@
+---
+title: "Organization Board"
+description: "The Organization Board: the first tab everyone in your organisation sees, and how to make it your team's board."
+sidebar_label: "Organization Board"
+---
+
+**The metrics your organisation picks.** The first tab everyone in your organisation sees.
+
+<Figure src="/img/v2/docs/new-dashboard/organization-board.png" alt="The Organization Board" />
+
+It starts with five key metrics; change it to whatever your team should see first.
+
+## Default metrics
+
+| Panel | What it tells you | How to use it |
+| --- | --- | --- |
+| **Viewer · Concurrent viewer** | The most viewers watching at the same moment in each time bucket, across all your streams or the ones you filter on. A peak, not a total or an average. | Your audience size at its busiest. Don't add the points up: the same viewer is in many buckets. |
+| **Usage · Bytes (ingest / playout)** | The data your streams moved in each time bucket: ingest (sent to nanoStream) and playout (delivered to viewers). | A sudden jump or drop in playout points to a change in audience or bitrate. |
+| **Latency** (H5Live / MOQ) | How far behind live your viewers are, average and median, as measured by the player. | Lower is better. Next to the value, a coloured label rates it, for example "Real-time latency". |
+| **Buffering play ratio** (H5Live / MOQ) | The share of a playback spent waiting rather than watching, in percent. | Lower is better. Next to the value, a coloured label rates it, for example "Smooth playback". |
+| **Playback start success · Ratio** | The share of playbacks that started without an error, in percent. | Should stay close to 100 %. Click a dip to see the time; then check the [Health](health.mdx) tab for the errors behind it. |
+
+Latency, buffering and playback start success need [player metrics](../getting-started.mdx).
+
+## Make it your team's board
+
+1. **Add a metric…** to add any metric. See [Your own tabs](../your-tabs.mdx).
+2. Drag a panel by its **⋮⋮** handle to reorder it; **✕** removes it.
+3. **Save for everyone** so everyone sees it. See [Saving and sharing](../saving-and-sharing.mdx).
+
+**Reset board to default** brings back the five panels above.

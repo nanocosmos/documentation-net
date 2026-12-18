@@ -173,7 +173,7 @@ var source = {
         "security": {   // required for secure group playback
             "jwtoken": "xxx" // your security token if applicable
         },
-        "apiurl": "https://bintu.nanocosmos.de", // optional
+        "apiurl": "https://bintu.nanostream.cloud", // optional
         "startQuality": "medium" // optional: high, medium-high, medium, medium-low, low
     },
     // ABR is enabled by default with "deviationOfMean2" for group configuration

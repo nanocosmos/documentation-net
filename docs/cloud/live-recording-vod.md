@@ -13,8 +13,8 @@ You're looking at a deprecated feature. Please use the new [live processing reco
 :::
 
 
-:::info Live Recording and VOD will require a business upgrade
-Please reach out to our dedicated sales team via the [contact form](https://www.nanocosmos.de/contact) or by sending an email to sales(at)nanocosmos.de
+:::info Included in every package
+Live Recording and VOD are part of Live Processing, which every account has, including free accounts. Processing is billed like all other traffic: it can create additional traffic, charged at the same rate.
 :::
 
 ## Overview
@@ -75,7 +75,7 @@ Once a stream has been recorded, you can access its corresponding VOD asset eith
 
 ### Get VOD Assets via REST API
 
-The [bintu REST API](https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Stream%20Info) allows you to retrieve all details of a stream, including available recordings and their playback URLs. There you can also learn how to read the responses. You can query your VOD assets with a simple `GET` request to the **Stream Info** endpoint:
+The [bintu REST API](https://api.nanostream.cloud/docs/bintu/#operation/Stream%20Info) allows you to retrieve all details of a stream, including available recordings and their playback URLs. There you can also learn how to read the responses. You can query your VOD assets with a simple `GET` request to the **Stream Info** endpoint:
 
 **Parameters**:
 - `YOUR_STREAM_ID` – the unique ID of your live stream in nanoStream Cloud
@@ -84,11 +84,11 @@ The [bintu REST API](https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/St
 
 ```js title="bintu/get_vod_assets.sh"
 curl --request GET \
-  --url 'https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID?asset_limit=10' \
+  --url 'https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID?asset_limit=10' \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY'
 ```
 :::note Advanced Developer bintu API docs
-For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: [doc.pages.nanocosmos.de/bintuapi-docs](https://doc.pages.nanocosmos.de/bintuapi-docs). \
+For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/). \
 The API reference provides full details on all available endpoints and workflows for managing stream options, including the topic discussed in this section.
 :::
 

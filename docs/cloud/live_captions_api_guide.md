@@ -8,8 +8,8 @@ description: API-first walkthrough for the captions-workflow live-captioning flo
 This guide walks through the complete **Live Captions customer journey** using the **bintu REST API**: from signing in and creating streams to enabling real-time captions, checking live status, and downloading transcripts from the CDN.
 
 :::info API Entry Point & Reference
-- **API Base URL:** `https://bintu.nanocosmos.de`
-- **Full API Reference:** [doc.pages.nanocosmos.de/bintuapi-docs](https://doc.pages.nanocosmos.de/bintuapi-docs)
+- **API Base URL:** `https://bintu.nanostream.cloud`
+- **Full API Reference:** [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/)
 - **Dashboard:** [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud)
 :::
 
@@ -38,7 +38,7 @@ Authenticate with **Validate Credentials (Login)** (`POST /user/validate`) using
 Forgotten passwords are handled by **Reset Password** (`POST /user/password`). It always returns `200` and never reveals whether the email exists, so build your UI around a generic confirmation message.
 
 ```bash title="Sign in request"
-curl -X POST https://bintu.nanocosmos.de/user/validate \
+curl -X POST https://bintu.nanostream.cloud/user/validate \
   -H "content-type: application/json" \
   -d '{
     "email": "user@example.com",
@@ -73,7 +73,7 @@ ingest:
 Configure your encoder (OBS, Osprey Talon, etc.) with `ingest.rtmp.url` as the **Server** and `ingest.rtmp.streamname` as the **Stream key**. No further API call is needed to start pushing. The same response's `playout` object (`hls`, `web`, `h5live`) provides ready-to-use playback URLs for watching the stream without building a separate player.
 
 ```bash title="Create stream request"
-curl -X POST https://bintu.nanocosmos.de/stream \
+curl -X POST https://bintu.nanostream.cloud/stream \
   -H "x-bintu-apikey: YOUR_BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -95,7 +95,7 @@ curl -X POST https://bintu.nanocosmos.de/stream \
 All four caption stream option operations (create, modify, delete, and read back options) share this same permission restriction.
 
 :::warning Permissions & Requirements
-Live captioning must be enabled for your organization by nanocosmos. If it is not enabled for your organization, these endpoints return `403` (`LiveCaptioningNotEnabled`).
+Since November 2026, live captioning is enabled for all organizations. If an endpoint returns `403` (`LiveCaptioningNotEnabled`), live captioning is not available for your organization; please contact [support](https://www.nanocosmos.net/support).
 :::
 
 This is the core of the captioning integration. Stream options control the live captioning setup:
@@ -106,7 +106,7 @@ This is the core of the captioning integration. Stream options control the live 
 * **Get stream options** (`GET /stream/{id}/options`): reads back the current configuration, e.g. to render an "active caption settings" summary in your UI.
 
 ```bash title="Enable Live Captions (POST /stream/{id}/options)"
-curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
+curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   -H "x-bintu-apikey: YOUR_BINTU_API_KEY" \
   -H "content-type: application/json" \
   -d '{
@@ -114,13 +114,13 @@ curl -X POST https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID/options \
     "options": {
       "engine": "deepgram",
       "sourceLanguage": "en",
-      "targetLanguages": ["de"]
+      "targetLanguages": "en,de"
     }
   }'
 ```
 
-:::info Transcription in the source language is automatic
-`targetLanguages` cannot include the same language as `sourceLanguage` (or one of its localized variants) — the API rejects that combination. A transcript in the source language is generated automatically regardless of what you put in `targetLanguages`, so if that's all you want, leave `targetLanguages` empty. Use `targetLanguages` only for languages you want translated *in addition to* the automatic source transcript.
+:::info Transcript and translations
+`targetLanguages` is a comma-separated string, not a JSON array. Add the source language to get the transcript: `sourceLanguage: en` with `targetLanguages: "en,de"` gives the English transcript and a German translation. Default: `en`.
 :::
 
 ---
@@ -164,7 +164,7 @@ https://bintu-vod-eu-02-ak.nanocosmos.de/transcript/{orgHash}/{streamName}/{stre
 
 * **`{orgHash}`:** The first `-`-delimited segment of the stream name (e.g., for a stream name like `XXXXX-12345`, `orgHash` is `XXXXX`). Only the transcript URL needs it — the replay URL takes the stream name alone.
 * **`{streamName}`:** The full stream name (e.g., `XXXXX-12345`).
-* **`{langPair}`:** `{sourceLanguage}-{targetLanguage}`, dash-joined. A stream with `sourceLanguage: en` and `targetLanguages: ["de"]` produces one transcript file per pair: `en-en` (the automatic plain transcript in the source language, generated regardless of `targetLanguages`) and `en-de` (the requested translation). A bare language code on its own does not exist.
+* **`{langPair}`:** `{sourceLanguage}-{targetLanguage}`, dash-joined. A stream with `sourceLanguage: en` and `targetLanguages: "en,de"` produces one transcript file per pair: `en-en` (the transcript in the source language) and `en-de` (the translation). A bare language code on its own does not exist.
 * **`{format}`:** `vtt`, `srt`, or `txt`. All three formats exist side by side for every language pair. No separate lookup is needed.
 
 ### Example CDN Transcript Download URLs

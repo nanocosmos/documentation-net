@@ -1,0 +1,98 @@
+---
+title: "Your own tabs"
+description: "Create, copy, rename and delete your own tabs; add, move and remove panels; reset a tab to its default panels."
+sidebar_label: "Your own tabs"
+---
+
+The standard tabs answer common questions. Your own tabs answer **yours**.
+
+## Why make your own tab
+
+- **One view per team.** Group the metrics a department needs on one tab, instead of switching between Audience, Performance and Health. For example **DevOps** with ingest alerts and player error codes, or **Support** with playback start errors and latency per stream.
+- **The same view for the whole team.** Once saved, everyone in your organisation sees the tab.
+- **Keep the standard tabs clean.** Experiment on a copy; the original stays as it is.
+
+Creating, copying and renaming tabs, and adding, moving and removing metrics, waits in your browser until you **Save for everyone**. Deleting a tab that was already saved is saved at once, for everyone. See [Saving and sharing](saving-and-sharing.mdx).
+
+## Create a tab
+
+1. Select **+ New Tab** at the end of the tab bar.
+2. Enter a name, or keep the suggested "My tab 1".
+3. Select **Create tab**.
+
+<Figure src="/img/v2/docs/new-dashboard/new-tab.png" alt="The Create a new tab dialog, opened with + New Tab in the tab bar" />
+
+The new tab opens empty. Add metrics to it (below), then **Save for everyone**.
+
+- A name has up to 28 characters. If another of your own tabs already has the name (ignoring upper and lower case), " 2" is added.
+- An organisation can have up to 12 tabs of its own. At 12, **+ New Tab** and **Copy to new tab** disappear.
+- Your own tabs use the same time range and filters as every other tab.
+
+## Copy a standard tab
+
+To start from a standard tab instead of an empty one:
+
+1. Open the tab, for example **Performance**.
+2. Select **Copy to new tab** next to its name.
+3. Name the copy (the suggestion is "Performance copy") and select **Create tab**.
+
+<Figure src="/img/v2/docs/new-dashboard/copy-tab.png" alt="The Copy to a new tab dialog, opened with Copy to new tab next to the tab name" />
+
+The copy starts with the same panels in the same order. Usage's Historical usage and Performance's Player strip aren't copied: they belong to those tabs. Change the copy as you like; the original tab stays as it is.
+
+## Rename a tab or change its description
+
+<Figure src="/img/v2/docs/new-dashboard/rename-tab.png" alt="Your own tab DevOps: the pencil after the description line, and the pencil after the tab's name" />
+
+- **Rename:** select the pencil next to the tab's name on its page, or double-click the tab in the tab bar. Type the new name and press Enter. Escape keeps the old name.
+- **Description:** select the pencil at the end of the line under the tab bar. The first field is the bold lead, the second the text. Press Enter to keep it. Empty fields go back to the default text.
+
+The tab's address follows its new name.
+
+## Add a metric
+
+1. Select **Add a metric…** in the toolbar.
+2. Type part of a name in **Search metrics…**, or scroll. Metrics are grouped by topic (H5Live, MOQ, Usage, World…).
+3. Click a metric. It's added to the end of the board.
+
+<Figure src="/img/v2/docs/new-dashboard/add-metric.png" alt="Add a metric" />
+
+- A metric that's already on the board is greyed out, with "Added to … board". To add it a second time with other settings, use Custom widget.
+- Enter adds the first match.
+- **Create a custom widget…** at the bottom builds a panel with your own filters and chart type. See [Custom widget](tabs/custom-widget.mdx).
+
+This works on every board: the standard tabs and your own.
+
+## Move and remove metrics
+
+- **Move:** to change the order of the panels, drag a panel by its **⋮⋮** handle to a new place. With the keyboard, focus the handle and use the arrow keys.
+- **Remove:** select **✕** at the top right of the panel, then **Remove**. **Keep it** cancels.
+
+## Reset a tab to its default panels
+
+**On a standard tab:** select **Reset board to default**, then **Reset**.
+
+<Figure src="/img/v2/docs/new-dashboard/reset.png" alt="Reset board to default" />
+
+- Panels you added, removed or moved, and each panel's settings, go back to how the tab shipped.
+- The time range and filters stay.
+- Your panel settings are cleared at once. The panel list goes back to default for you only, until you **Save for everyone**. Once saved, the board is reset for everyone in your organisation.
+
+**On your own tab:** select **Clear tab**. All panels are removed at once. **Undo** under the button brings the panels back, until your next change. Their views, ranges and picked streams are not restored.
+
+## Delete a tab
+
+1. Open the tab and select **Delete tab** next to its name.
+2. Confirm with **Delete**. **Cancel** keeps it.
+
+<Figure src="/img/v2/docs/new-dashboard/undo-tab.png" alt="Delete with Undo" />
+
+For 3 seconds you can select **Undo**. After that the tab is gone and you land on the first tab.
+
+**If the tab was saved for your organisation, the delete is saved at once: it's deleted for everyone.** A colleague who opens a link to it sees "This tab isn't in your dashboard".
+
+Only your own tabs can be deleted. The standard tabs can be reset, not deleted.
+
+## Next
+
+[Saving and sharing](saving-and-sharing.mdx)

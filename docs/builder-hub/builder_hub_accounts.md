@@ -79,7 +79,7 @@ A free account has **every feature in the platform** on your own streams, with *
 
 ### Traffic this month
 
-On Home, the **Traffic this month** tile shows how much you've used, with a bar against the 50 GB. The bar changes colour at 80 %. The same figure is in the plan line at the top of Home: **Free plan · 12.4 GB of 50 GB this month**.
+On Home, the **Traffic this month** tile shows how much you've used, against the 50 GB. The same figure is in the **Free account** banner at the top of the hub, with a usage bar and your concurrent viewers this month (of max. 10). Once you've used more than half of the month's traffic, the bar turns orange and the banner says **Over half of this month's traffic used.**
 
 ![The Traffic this month tile on a free account, with the usage bar and See packages](../assets/builder-hub/ui/accounts-free-traffic.webp)
 
@@ -87,7 +87,7 @@ _Traffic counts data delivered to viewers and data ingested._
 
 ### Your plan
 
-The plan line at the top of Home reads **Free plan · … of 50 GB this month**, with **See packages**. The account menu says *Free account: every feature, with 50 GB of traffic free every month. Packages add more.* and offers **Upgrade: see packages**. See [Pricing & Packages](builder_hub_pricing).
+The **Free account** banner at the top of the hub shows your traffic this month, with **See packages** (**Choose a package** once you've used more than half). The account menu says *Free account: every feature, with 50 GB of traffic free every month. Packages add more.* and offers **Upgrade: see packages**. See [Pricing & Packages](builder_hub_pricing).
 
 ## Production accounts
 
