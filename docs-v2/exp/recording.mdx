@@ -162,6 +162,12 @@ curl -X POST https://real-time-api.nanostream.cloud/stream/{stream}/rec/stop \
 
 Stopping is safe to repeat. If the session was already stopped, `stopped` is `false` and nothing changes.
 
+:::note
+
+If you don't call stop, the recording keeps running for as long as the stream is live, and stops automatically when the stream stops or disconnects. See [Long recordings and limits](../exp/recording.mdx#long-recordings-and-limits).
+
+:::
+
 ### List active recordings
 
 ```bash
@@ -195,6 +201,18 @@ curl https://real-time-api.nanostream.cloud/stream/{stream}/rec/files \
 ```
 
 Files usually appear within about a minute after a recording stops. `size` and `createdAt` can be `null` until the file is ready. The list also contains files from continuous recording, newest first.
+
+### Long recordings and limits
+
+| Situation | What happens |
+|---|---|
+| **File length** | Each recording file is at most **1 hour** long. |
+| **File size** | Each recording file is at most **4 GB**. |
+| **Recording longer than an hour** | The server automatically starts a new file every hour, so a long recording is saved as several files. |
+| **Segment file names** | The server adds a timestamp to the name of each file. |
+| **No stop call** | The recording continues for as long as the stream is live. |
+| **The stream stops or disconnects** | The recording stops automatically. |
+| **Total recording time** | There is no fixed limit. A recording can run for as long as the stream stays live. |
 
 ### Endpoints
 
