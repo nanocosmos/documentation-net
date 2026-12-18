@@ -1,0 +1,68 @@
+---
+title: "New Analytics Dashboard"
+description: "The next-generation nanoStream Analytics dashboard at analytics.nanostream.cloud: what it shows, who it's for, and where to start."
+sidebar_label: "Overview"
+---
+
+The nanoStream Analytics Dashboard shows how your live streams are doing: how much data they moved, how playback felt for viewers, who watched, and what needs attention right now.
+
+:::note
+
+This guide is for the **next-generation** nanoStream Analytics dashboard at [analytics.nanostream.cloud](https://analytics.nanostream.cloud). For the current dashboard at [metrics.nanostream.cloud](https://metrics.nanostream.cloud), see the [Analytics dashboard tour](../dashboard.mdx).
+
+:::
+
+<Figure src="/img/v2/docs/new-dashboard/organization-board.png" alt="The Organization Board" />
+
+## What it is
+
+A web app on top of the [nanoStream Analytics API v2](https://api.nanostream.cloud/docs/analytics/v2/). Almost every panel uses that API, so most of what you see you could also request yourself. You only ever see your own organisation's data.
+
+## Who it's for
+
+Anyone who runs streams on the nanocosmos platform:
+
+- operations teams watching a live event
+- product owners checking the viewer experience
+- finance or management looking at delivery volumes
+
+## Why use it
+
+- Spot problems while a stream is live, before viewers complain.
+- Compare playback quality (latency, startup time, buffering) across players, countries and streams.
+- See how much data you delivered per stream, country and month.
+- Find misuse of your streams, such as shared tokens or unknown sites embedding your player.
+- Add your own tabs for the questions your team asks, and save them for everyone in your organisation.
+
+## Start here
+
+New to the dashboard? Read these three pages in order. They take about ten minutes.
+
+1. [Getting started](getting-started.mdx): sign in, and turn on player metrics.
+2. [Finding your way around](navigating.mdx): switch tabs, set the time range and filters, and use the **Refresh** and **Share** buttons.
+3. [Reading a panel](widgets.mdx): every button on a panel, and the panels that work differently.
+
+## All pages
+
+- [Getting started](getting-started.mdx)
+- [Finding your way around](navigating.mdx)
+- [Reading a panel](widgets.mdx)
+- [Your own tabs](your-tabs.mdx): create, copy, rename and delete tabs; add and remove metrics; reset a tab to its default panels
+- [Saving and sharing](saving-and-sharing.mdx): what only you see, what your organisation sees, and links
+- [The tabs](tabs/index.mdx): what each tab shows, its default metrics, and how to use them
+  - [Organization Board](tabs/organization-board.mdx)
+  - [Usage](tabs/usage.mdx)
+  - [Performance](tabs/performance.mdx)
+  - [Audience](tabs/audience.mdx)
+  - [Health](tabs/health.mdx)
+  - [Troubleshooting](tabs/troubleshooting.mdx)
+  - [Guardian](tabs/guardian.mdx)
+  - [Custom widget](tabs/custom-widget.mdx)
+- [What the metrics mean](metrics-reference.mdx): the core metrics, their reference levels, and how KPI cards show one number for a time range
+- [Data notes and limits](data-and-limits.mdx): freshness, ranges and caps
+- [FAQ](faq.mdx)
+
+## About this guide
+
+- Screenshots use made-up demo data ("Demo Org", "demo-stream-a", example.com, 203.0.113.x addresses). They show no real account, stream, organisation or token.
+- API routes, parameters and response shapes belong in the [API reference](https://api.nanostream.cloud/docs/analytics/v2/), not here. Each panel's <span className="help-icon">?</span> shows what the metric means and, where it's published, its API reference.

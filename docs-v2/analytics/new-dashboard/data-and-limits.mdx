@@ -1,0 +1,37 @@
+---
+title: "Data notes and limits"
+description: "How fresh the data is, how far back it goes, and the limits of the New Analytics Dashboard."
+sidebar_label: "Data notes and limits"
+---
+
+The newest minutes are often still empty: most data arrives a few minutes late. This is normal, not an outage.
+
+## How fresh the data is
+
+| Data | Arrives about |
+| --- | --- |
+| Concurrent viewers | About 2 minutes late. On the Troubleshooting tab, new viewer counts can take a few minutes longer to show up. |
+| Ingest alerts | about 4 minutes late |
+| Playback start success and errors | 4–5 minutes late |
+| Usage (bytes) | when the viewing session ends |
+
+Because usage is booked when a session ends, sessions still running aren't counted yet.
+
+## Limits
+
+| Where | Limit |
+| --- | --- |
+| Board time range | 2 minutes to 10 years; the longest range per interval is in [Finding your way around](navigating.mdx) |
+| Breakdowns (Group by) | the top 1,000 rows |
+| Drill-down, By stream | up to 10 streams from your Streams filter; without a filter only some panels list streams (see [Reading a panel](widgets.mdx)) |
+| Single-stream panels | one stream at a time; the list holds the top 100 streams with player data |
+| Guardian | up to 3 days per query |
+| Historical usage | up to 10 years, by month or year |
+| Your organisation's own tabs | 12 tabs, names up to 28 characters |
+| Troubleshooting | the last 15 minutes |
+
+## Good to know
+
+- **All times are UTC**, in charts, tables, CSV and the time picker.
+- **Player metrics are opt-in.** H5Live, MOQ and playback start panels stay empty unless your player sends metrics. See [Getting started](getting-started.mdx).
+- **Boards belong to your organisation.** Saved tabs and panels follow you to any browser; unsaved changes and panel settings stay in the browser you made them in. See [Saving and sharing](saving-and-sharing.mdx).

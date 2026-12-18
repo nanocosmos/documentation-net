@@ -1,0 +1,64 @@
+---
+title: "Getting started"
+description: "Sign in to the New Analytics Dashboard, turn on player metrics, and find your way through the account menu."
+sidebar_label: "Getting started"
+---
+
+Open [analytics.nanostream.cloud](https://analytics.nanostream.cloud) and sign in with your nanoStream Dashboard account.
+
+<Figure src="/img/v2/docs/new-dashboard/login.png" alt="The sign-in page" />
+
+## Sign in
+
+1. Enter the email and password of your nanoStream Dashboard account, the one you use at [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud/).
+2. Select **Sign in**.
+3. You land on the **Organization Board**, showing the last 24 hours.
+
+There is no separate Analytics password. **Forgot password?** takes you to [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud/), where you reset it. **Contact support** under the button helps if you're stuck.
+
+| Sign-in message | What to do |
+| --- | --- |
+| Wrong email or password. | Check both, or reset the password. |
+| This account is disabled. | Contact support. |
+| Too many attempts. Wait 30 seconds and try again. | Wait, then retry. |
+| Your session has ended. Please sign in again. | Sign in again. You return to the page you were on. |
+
+## Before you start: player metrics
+
+Some panels get their data from nanoStream Player itself. They stay empty until your player sends player metrics. nanoStream Player can send them for H5Live and MOQ (Media over QUIC) playback. In the dashboard, MOQ is labelled **MoQ**.
+
+**These panels need player metrics:**
+
+- Latency
+- Startup time
+- Buffering
+- Playtime
+- Playback start success
+- Stop reasons
+- Errors
+
+**These panels work without them:**
+
+- Usage
+- Viewer counts
+- Alerts
+
+To turn on player metrics, follow the [Player Metrics guide](../metrics.mdx#player-metrics). A panel that says **"Only players that send metrics show data here"** links to the same guide (**Turn on player metrics**). Set an `eventId` there too if you want to use the **Events** filter.
+
+## Your account menu
+
+The button with your organisation's name, top right, opens:
+
+<Figure src="/img/v2/docs/new-dashboard/account-menu.png" alt="The account menu" />
+
+| Item | Opens |
+| --- | --- |
+| Developer docs | The [nanoStream Analytics documentation](../overview.mdx), which includes this guide |
+| Analytics API docs | The [Analytics API v2 reference](https://api.nanostream.cloud/docs/analytics/v2/) |
+| Bintu API docs | The reference of the nanoStream REST API (also called the bintu API), for managing streams. See [REST API](../../api/rest.mdx). |
+| Contact support | [nanocosmos support](https://www.nanocosmos.net/support/) |
+| Sign out | Ends your session in this browser |
+
+## Next
+
+[Finding your way around](navigating.mdx)

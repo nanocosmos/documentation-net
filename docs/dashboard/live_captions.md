@@ -14,7 +14,7 @@ Through the **nanoStream Cloud Dashboard**, you can easily set up, manage, and i
       <Card.Header title="How Live Captions Work" />
       <Card.Body>Detailed explanation of the real-time caption generation process and low-latency delivery.</Card.Body>
     </Card>
-    <Card className="col col--4 margin-horiz--md" href="/docs/cloud/live_captions#asr-engines-and-languages">
+    <Card className="col col--4 margin-horiz--md" href="/docs/cloud/live_captions#languages-and-engines">
       <Card.Header title="Supported ASR Engines & Languages" />
       <Card.Body>Overview of available engines and the full list of source and target languages, including regional variants.</Card.Body>
     </Card>
@@ -25,19 +25,16 @@ Through the **nanoStream Cloud Dashboard**, you can easily set up, manage, and i
   </Columns>
 </article>
 
-:::warning Prerequisites
-To make use of **Live Captions**, it must be explicitly enabled for your organization. Activation may be subject to additional pricing or service terms.
-
-You can verify whether this feature is available by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard.  
-In the **[Enabled Packages](./organization_overview#enabled-packages)** section, locate the entry for `Live Captions`. If it shows **Upgrade needed**, please contact us.
+:::info Availability
+Since November 2026, Live Captions are enabled for all organizations. You can verify this by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard, in the **[Enabled Packages](./organization_overview#enabled-packages)** section.
 
 ![Screenshot: Enabled Packages](../assets/dashboard/enabled-packages.png)  
 
-To activate `Live Captions` or learn more about available plans, feel free to reach out via [nanocosmos.net/contact](https://www.nanocosmos.net/contact). We're happy to assist you in finding the best setup for your use case.
+To learn more about available plans, feel free to reach out via [nanocosmos.net/contact](https://www.nanocosmos.net/contact). We're happy to assist you in finding the best setup for your use case.
 :::
 
-:::info Live Caption Security Requirements
-Live captions are only available for **secure playback**. Therefore, by enabling `live captions`, you will also need to enable the `secure` feature. Please reach out to our sales team via [nanocosmos.net/contact](https://www.nanocosmos.net/contact) or by email at sales(at)nanocosmos.net if you have any questions. \
+:::info Live Captions and Secure Playback
+Live captions work with both **secure** and **non-secure** streams. For non-secure streams, no token is needed. For secure streams, pass a valid playback token (JWT) for both video playback and caption delivery. Please reach out to our sales team via [nanocosmos.net/contact](https://www.nanocosmos.net/contact) or by email at sales(at)nanocosmos.net if you have any questions. \
 To learn more about secure playback, visit the dedicated article [Secure Playback (H5Live)](/docs/cloud/security#secure-playback).
 :::
 
@@ -52,7 +49,7 @@ First, select the desired live caption engine. Then specify the language of the 
 Once the engine and languages are configured, click **Create stream**, this saves the settings as part of the stream configuration. From that point, Live Captions will automatically activate as soon as the stream goes live, with the first lines typically appearing within 5–7 seconds.
 
 :::tip Which engine?
-Choose `deepgram` for most content. For fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming, choose `deepgram-fast` (Deepgram, fast translation). See [Supported ASR Engines](/docs/cloud/live_captions#supported-asr-engines) for what each engine is made for.
+Choose `deepgram` for most content. For fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming, choose `deepgram-fast` (Deepgram, fast translation). See [Supported ASR Engines](/docs/cloud/live_captions#deepgram-fast-translation) for what each engine is made for.
 :::
 
 ## Overview of Live Captions Setup

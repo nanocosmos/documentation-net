@@ -20,12 +20,28 @@ Below I have some tips that may help you. Alternatively, you can read everything
 When contributing to the docs it's crucial to adhere to the branch naming and usage conventions to ensure the pipeline URLs are generated correctly. Here's a breakdown:
 
 1. `main`: This is our production branch. Any changes merged here will be visible in production.
-2. `dev`: This serves as our development or preview branch. Changes here are for review and testing purposes.
+2. `v1-2026`: see "Docs relaunch: branches" below.
 3. `feature/some_feature`: For new features name your branch with the `feature/` prefix followed by a descriptive name.
 4. `hotfix/some_fix`: For critical bug fixes that need immediate attention use the `hotfix/` prefix followed by a descriptive name.
 
 🔗 Please note: Only the above conventions generate valid pipeline URLs. 
 Once you've made your changes, please submit a Merge Request (MR) for review. Ensure that you provide a clear description of the changes and reference any related issues.
+
+### 🔀 Docs relaunch: branches (switched 2026-11-30)
+
+`main` now holds the new docs (v2, in `docs-v2/`, served at `/docs`). The old docs (v1, in `docs/`) are still built and served under `/legacy`, and the old URLs keep working or redirect (see `SEO-URLS.md`).
+
+| Branch | Content | Live? |
+|---|---|---|
+| `main` | The new docs (v2), plus the v1 pages under `/legacy`. | Yes: every push to `main` goes live (see "Production" below) |
+| `v1-2026` | The v1 docs as they were at the switch (`main` before the v2 merge). | No |
+| `feature/v2` | Merged into `main` on 2026-11-30. Not used for new work anymore. | Review build (noindex): https://docs-dev-feature-v2.dev-k8s.nanostream.cloud |
+
+- New content and fixes: MR to `main`, in `docs-v2/`. Review builds come from `feature/*` and `hotfix/*` branches as before.
+- Fixes to the old pages that should stay visible under `/legacy`: MR to `main` in `docs/`. `v1-2026` is not deployed anywhere unless someone sets that up.
+- Open questions stay in the pages as `{/* VERIFY: … */}` comments (not rendered). Review builds list them at `/docs-review/open-questions`.
+
+**Production:** git.nanocosmos.de push-mirrors its protected branches (incl. `main`) to the GitHub repos `nanocosmos/documentation` (docs.nanocosmos.de) and `nanocosmos/documentation-net` (docs.nanocosmos.net). Their `.github/workflows/deploy.yml` builds and publishes every push to `main` to GitHub Pages within minutes.
 
 # 📁 File & Directory Organization
 
@@ -109,3 +125,40 @@ $ npm build
 ```
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
+
+# 🚢 CI/CD & deployment
+
+The repository lives on two GitLab servers, and both run `.gitlab-ci.yml` (Auto-DevOps):
+
+| Remote | Project | Image build |
+|---|---|---|
+| git.nanocosmos.de | `doc/nano-docs` | Auto-DevOps `build` job (docker-in-docker) |
+| gitlab.nanocosmos.cloud | `web/nano-docs` | `build_kaniko` job. The runners there have no Docker daemon, so the docker-in-docker build fails with *Cannot connect to the Docker daemon at tcp://localhost:2375* |
+
+The image is tagged `$CI_REGISTRY_IMAGE/<branch-slug>:<commit-sha>` on both, which is what the deploy jobs expect.
+Feature branches get a manual `review` job (deploy to a review environment).
+
+## ⚠️ Open decision: staging & canary deploys (as of 2026-11-17)
+
+`.gitlab-ci.yml` sets `STAGING_ENABLED: "false"` and `CANARY_ENABLED: "false"`. Auto-DevOps only checks
+whether these variables are *set*, not their value, so `"false"` turns staging and canary **on**.
+
+What this did: the first successful `main` pipeline on gitlab.nanocosmos.cloud (pipeline 29510, commit `e2715ff`)
+deployed automatically to **staging**:
+
+- Kubernetes namespace `nano-docs-1086` (created by the job)
+- http://web-nano-docs-staging.autodevops-prod.nanostream.cloud/
+- `canary` and `production_manual` are then offered as manual jobs. Nothing was deployed to production.
+
+The same applies on git.nanocosmos.de whenever a cluster is connected there. Before the kaniko fix, the build
+failed on gitlab.nanocosmos.cloud, so the deploy step was never reached.
+
+To decide:
+
+1. **Keep or remove the staging deployment on gitlab.nanocosmos.cloud?** Removing it means stopping the `staging`
+   environment in GitLab (deletes the deployment); the namespace stays unless someone removes it on the cluster.
+2. **Fix the variables?** Deleting the two lines turns staging and canary off for real, on both servers; merges to
+   `main` then only offer the manual production deploy. If the staging step on git.nanocosmos.de is wanted, limit
+   the change to gitlab.nanocosmos.cloud with a `$CI_SERVER_HOST` rule, like `build_kaniko`.
+
+Until decided, every merge to `main` on gitlab.nanocosmos.cloud redeploys staging.

@@ -8,7 +8,7 @@ sidebar_label: Live Processing
 To make use of **Live Processing**, it must be explicitly enabled for your organization. Activation may be subject to additional pricing or service terms.
 
 You can verify whether this feature is available by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard.  
-In the **[Enabled Packages](./organization_overview#enabled-packages)** section, locate the entry for `Live Processing`. If it shows **Upgrade needed**, please contact us.
+In the **[Enabled Packages](/docs/dashboard/organization_overview#enabled-packages)** section, locate the entry for `Live Processing`. If it shows **Upgrade needed**, please contact us.
 
 ![Screenshot: Enabled Packages](../assets/dashboard/enabled-packages.png)  
 
@@ -124,7 +124,7 @@ Once a stream has been processed, all generated assets, such as **thumbnails**, 
 
 ### Get Live Processing Assets via REST API
 
-You can retrieve processed assets for a specific stream using the [bintu REST API](https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Stream%20Info).  
+You can retrieve processed assets for a specific stream using the [bintu REST API](https://api.nanostream.cloud/docs/bintu/#operation/Stream%20Info).  
 This endpoint returns metadata for the stream, including a list of available processing outputs (e.g., thumbnails, motion clips, or replay URLs).
 
 It is possible to retrieve stream info with the following roles:
@@ -143,12 +143,12 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 
 ```js title="bintu/get_stream.sh"
 curl --request GET \
-  --url 'https://bintu.nanocosmos.de/stream/YOUR_STREAM_ID?asset_limit=10' \
+  --url 'https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID?asset_limit=10' \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY'
 ```
 
 :::note Advanced Developer bintu API docs
-For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: [doc.pages.nanocosmos.de/bintuapi-docs](https://doc.pages.nanocosmos.de/bintuapi-docs). \
+For additional languages, advanced configuration options, and complete request/response samples, please refer to the official **bintu API documentation**: [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/). \
 The API reference provides full details on all available endpoints and workflows for managing stream options, including the topic discussed in this section.
 :::
 
@@ -245,7 +245,7 @@ When requesting stream details via the **bintu REST API**, the response contains
     // To start a replay session, you will find all assets and urls here
     "replay": [
       {
-        "url": "https://replay.nanocosmos.de/live-replay/demo/?streamname=xsTvy-JgqqV&bintu=bintu.nanocosmos.de",
+        "url": "https://replay.nanocosmos.de/live-replay/demo/?streamname=xsTvy-JgqqV&bintu=bintu.nanostream.cloud",
         "type": "playout",
         "streamId": "YOUR_PASSTHROUGH_ID",
         "streamname": "YOUR_PASSTHROUGH_STREAMNAME"

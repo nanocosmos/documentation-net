@@ -5,19 +5,16 @@ sidebar_label: Live Captions
 description: nanoStream Live Captions convert spoken audio into readable text in real time. This AI-driven feature enhances accessibility and content comprehension across a wide range of live-streaming.
 ---
 
-:::warning Prerequisites
-To make use of **Live Captions**, it must be explicitly enabled for your organization. Activation may be subject to additional pricing or service terms.
-
-You can verify whether this feature is available by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard.  
-In the **[Enabled Packages](./organization_overview#enabled-packages)** section, locate the entry for `Live Captions`. If it shows **Upgrade needed**, please [contact us](https://www.nanocosmos.net/contact).
+:::info Live Captions Availability
+Since November 2026, **Live Captions** are enabled for all organizations. You can verify the feature status by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard, under the **[Enabled Packages](/docs/dashboard/organization_overview#enabled-packages)** section.
 
 ![Screenshot: Enabled Packages](../assets/dashboard/enabled-packages.png)  
 
-To activate `Live Captions` or learn more about available plans, feel free to reach out via [nanocosmos.net/contact](https://www.nanocosmos.net/contact). We're happy to assist you in finding the best setup for your use case.
+For questions about available plans or advanced configuration, feel free to reach out via [nanocosmos.net/contact](https://www.nanocosmos.net/contact).
 :::
 
-:::info Live Caption Security Requirements
-Live captions are only available for **secure playback**. Therefore, by enabling `live captions`, you will also need to enable the `secure` feature. Please reach out to our sales team via [nanocosmos.net/contact](https://www.nanocosmos.net/contact) or by email at sales(at)nanocosmos.net if you have any questions. \
+:::info Secure Playback Support
+Live captions work with both **secure** and **non-secure** playback streams. For secure streams, a valid JWT playback token is required for both video playback and caption delivery. For non-secure streams, no token is needed. \
 To learn more about secure playback, visit the dedicated article [Secure Playback (H5Live)](/docs/cloud/security#secure-playback).
 :::
 
@@ -35,9 +32,7 @@ This provides dynamic, accurate, and easy-to-follow text output that helps viewe
 To ensure low-latency and reliable delivery, all captions are produced and transmitted through a **dedicated real-time output channel**, separate from the video stream.
 
 :::warning Please note  
-Live Captions and the caption switcher are **not included in the default H5Live Player UI**. This means: they are **not embedded automatically**.
-To allow viewers to enable, disable, or style captions, your playback environment must integrate caption handling explicitly.
-For implementation guidance or UI integration examples, please contact our support team via [nanocosmos.net/support](https://www.nanocosmos.net/support)
+Live Captions and translations are based on a separate text stream separate to the audio/video track. This enables a flexible way to handle the text display anywhere in your workflow and web page. To allow viewers to enable, disable, or style captions, your playback environment must integrate caption handling by either using a nanoPlayer IFRAME embed code, or subscribing to the text stream messages directly. For implementation guidance or UI integration examples, please checkout our sample implementation in our builder hub, see our separate documentation or contact our support team via [nanocosmos.net/support](https://www.nanocosmos.net/support)
 :::
 
 ## How It Works
@@ -45,8 +40,7 @@ For implementation guidance or UI integration examples, please contact our suppo
 During an active stream, the audio is forwarded to the selected **Automatic Speech Recognition (ASR) engine**. The engine converts speech into text and outputs a continuous caption stream. The H5Live Player synchronizes to this caption feed and displays it to viewers in real-time.
 
 :::info Custom set-up for the ASR service
-Some of our ASR services require a 24-hour advance notice.
-Please contact our sales team via [nanocosmos.net/contact](https://www.nanocosmos.net/contact) to find the best configuration for your business. They will also be happy to give you in-depth advice and recommendations on the ASR types for your use case.
+Separate to our standard self-configurations we can enable additional speech services. For further information please contact our support at [nanocosmos.net/support](https://www.nanocosmos.net/support).
 :::
 
 ## ASR Engines And Languages
@@ -63,10 +57,11 @@ import TabItem from '@theme/TabItem';
   values={[
     {label: 'Deepgram', value: 'deepgram'},
     {label: 'Deepgram, fast translation', value: 'deepgram-fast'},
+    {label: 'Other (upon request)', value: 'other'},
   ]}>
   <TabItem className="tab-item" value="deepgram">
   
-  **Deepgram** is an enterprise-grade ASR engine designed for high accuracy and very low latency in real-time captioning. It uses neural-network models optimized for live audio and supports multiple languages for both transcription and live translation.
+  **Deepgram** is the default ASR engine (this may change in the future). It is an enterprise-grade ASR engine designed for high accuracy and very low latency in real-time captioning. It uses neural-network models optimized for live audio and supports multiple languages for both transcription and live translation.
 
   Engine value in the API: `deepgram`. The right choice for most content: talks, events, news, corporate and educational broadcasts.
   </TabItem>
@@ -81,14 +76,13 @@ import TabItem from '@theme/TabItem';
 
   **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), choose English as the source language and add the target languages you need. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
 
-  The quickest way to try it: on the [Live Captions page](https://web.pages.gitlab.nanocosmos.cloud/captions-workflow/), choose **Deepgram, fast translation** under **Advanced options**.
+  The quickest way to try it: open **Build › Stream › Add AI Captions/Translations** in the [Builder Hub](https://builder.nanocosmos.net) and choose **Deepgram, fast translation** under **Advanced options**.
 
   For talks, presentations and other calmer content, use **Deepgram**.
   </TabItem>
-    <TabItem className="tab-item" value="whisper">
+  <TabItem className="tab-item" value="other">
 
-    **Whisper** is an open-source ASR system developed by OpenAI.
-    It offers robust multilingual speech recognition and performs well across diverse audio conditions.
+  Additional ASR engines can be enabled upon request. Please contact our support at [nanocosmos.net/support](https://www.nanocosmos.net/support) to discuss options for your use case.
   </TabItem>
 </Tabs>
 
@@ -162,21 +156,21 @@ We can evaluate your use case, discuss engine support, and, where possible, incl
 
 ## Managing Live Captions
 
-There are three ways to add live captions to your streams: the guided Live Captions page, the nanoStream Cloud Dashboard, or the bintu API.
+There are three ways to add live captions to your streams: the Builder Hub, the nanoStream Cloud Dashboard, or the bintu API.
 
 To use captions, you need a stream. Start with one of these:
 
 <article className="margin-vert--lg">
   <Columns className="list_ZO3j">
-    <Card className="col col--4 margin-horiz--md" href="https://web.pages.gitlab.nanocosmos.cloud/captions-workflow/">
+    <Card className="col col--4 margin-horiz--md" href="https://builder.nanocosmos.net">
       <Card.Header title="Try it without code" />
-      <Card.Body>Sign in, create a stream, choose languages and engine, go live and download the caption files, guided step by step.</Card.Body>
+      <Card.Body>In the Builder Hub, open Build › Stream › Add AI Captions/Translations: create a stream, choose languages and engine, go live and download the caption files, guided step by step.</Card.Body>
     </Card>
     <Card className="col col--4 margin-horiz--md" href="/docs/dashboard/live_captions">
       <Card.Header title="Create Stream via Dashboard" />
       <Card.Body>Use the web-based nanoStream Cloud Dashboard to configure and start streams.</Card.Body>
     </Card>
-    <Card className="col col--4 margin-horiz--md" href="https://doc.pages.nanocosmos.de/bintuapi-docs/#operation/Create%20Stream">
+    <Card className="col col--4 margin-horiz--md" href="https://api.nanostream.cloud/docs/bintu/#operation/Create%20Stream">
       <Card.Header title="Create Stream via API" />
       <Card.Body>Create streams programmatically using the bintu REST API.</Card.Body>
     </Card>
@@ -225,10 +219,10 @@ You can access the requests with the following permission level:
 
 **Supported API actions**
 
-- [`POST`](https://doc.pages.nanocosmos.de/bintuapi-docs/#tag/Stream-Options/paths/~1stream~1{id}~1options/post) → Add live captions to a stream
-- [`GET`](https://doc.pages.nanocosmos.de/bintuapi-docs/#tag/Stream-Options/paths/~1stream~1{id}~1options/get) → Retrieve current caption settings
-- [`PUT`](https://doc.pages.nanocosmos.de/bintuapi-docs/#tag/Stream-Options/paths/~1stream~1{id}~1options/put) → Update existing settings
-- [`DELETE`](https://doc.pages.nanocosmos.de/bintuapi-docs/#tag/Stream-Options/paths/~1stream~1{id}~1options/delete) → Remove live captions settings
+- [`POST`](https://api.nanostream.cloud/docs/bintu/#tag/Stream-Options/paths/~1stream~1{id}~1options/post) → Add live captions to a stream
+- [`GET`](https://api.nanostream.cloud/docs/bintu/#tag/Stream-Options/paths/~1stream~1{id}~1options/get) → Retrieve current caption settings
+- [`PUT`](https://api.nanostream.cloud/docs/bintu/#tag/Stream-Options/paths/~1stream~1{id}~1options/put) → Update existing settings
+- [`DELETE`](https://api.nanostream.cloud/docs/bintu/#tag/Stream-Options/paths/~1stream~1{id}~1options/delete) → Remove live captions settings
 
 **Parameters**
 - `YOUR_STREAM_ID`: the unique ID of your stream in nanoStream Cloud
@@ -245,7 +239,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 
 ```html title="bintu/post_stream_options.sh"
 curl --request POST \
-  --url https://bintu.nanocosmos.de/stream/%7Bid%7D/options \
+  --url https://bintu.nanostream.cloud/stream/%7Bid%7D/options \
   --header 'X-BINTU-APIKEY: REPLACE_WITH_YOUR_API_KEY' \
   --header 'content-type: application/json' \
   --data '{"name":"captions","options":{"engine":"deepgram","sourceLanguage":"en"}}'
@@ -254,7 +248,7 @@ curl --request POST \
 :::note Live Captions API-First Guide & Advanced bintu API docs
 For a complete end-to-end API walkthrough (including authentication, stream creation, caption option configuration, live monitoring, and CDN transcript downloads), see the [**Live Captions API Guide**](/docs/cloud/live_captions_api_guide).
 
-For additional languages, advanced configuration options, and complete request/response schemas, please refer to the official **bintu API documentation**: [doc.pages.nanocosmos.de/bintuapi-docs](https://doc.pages.nanocosmos.de/bintuapi-docs).
+For additional languages, advanced configuration options, and complete request/response schemas, please refer to the official **bintu API documentation**: [api.nanostream.cloud/docs/bintu](https://api.nanostream.cloud/docs/bintu/).
 :::
 
 ## Need assistance?

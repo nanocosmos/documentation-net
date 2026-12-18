@@ -37,6 +37,7 @@ const sidebars = {
           "link": { "type": "doc", "id": "cloud/live_captions" },
           "items": [
             "cloud/live_captions_api_guide",
+            "cloud/live_captions_retrieve",
           ]
         },
       ]
@@ -174,6 +175,7 @@ const sidebars = {
             "nanoplayer/nanoplayer_feature_fast_start",
             "nanoplayer/nanoplayer_feature_latency_control_modes",
             "nanoplayer/nanoplayer_feature_stream_group_configuration",
+            "nanoplayer/nanoplayer_feature_domain_configuration",
             "nanoplayer/nanoplayer_token_security",
             "nanoplayer/nanoplayer_feature_stream_switching",
             "nanoplayer/nanoplayer_feature_fullscreen_api",
@@ -181,7 +183,8 @@ const sidebars = {
             "nanoplayer/nanoplayer_feature_reconnect_timeouts",
             "nanoplayer/nanoplayer_feature_media_error_recovery",
             "nanoplayer/nanoplayer_feature_source_defaults",
-            "nanoplayer/nanoplayer_feature_video_access_and_processing"
+            "nanoplayer/nanoplayer_feature_video_access_and_processing",
+            "nanoplayer/nanoplayer_feature_audio_session_handling"
           ]
         },
         {
@@ -335,6 +338,7 @@ const sidebars = {
             "cloud/analytics-dashboard-live-captions",
             "cloud/analytics-dashboard-worldmap",
             "cloud/analytics-dashboard-h5live",
+            "cloud/analytics-dashboard-moq",
             "cloud/analytics-dashboard-adaptive-bitrate",
             "cloud/analytics-dashboard-webcaster",
             {
@@ -412,6 +416,43 @@ const sidebars = {
       ]
     },
   ],
+  "nanoStudio": [
+    "nanostudio/nanostudio_overview",
+    {
+      "type": "category",
+      "label": "Chroma Key",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "nanostudio/chroma_key_getting_started",
+        "nanostudio/chroma_key_outputs",
+        "nanostudio/chroma_key_tuning",
+        "nanostudio/chroma_key_troubleshooting"
+      ]
+    }
+  ],
+  "nanoStream Real-Time API": [
+    {
+      "type": "category",
+      "label": "nanoStream Real-Time API",
+      "collapsible": false,
+      "collapsed": false,
+      "link": { "type": "doc", "id": "realtime-api/realtime_api_introduction" },
+      "items": [
+        "realtime-api/realtime_api_recording",
+        {
+          "type": "category",
+          "label": "Multi-Camera Switching",
+          "collapsible": true,
+          "collapsed": false,
+          "items": [
+            "realtime-api/realtime_api_switching",
+            "realtime-api/realtime_api_switching_reference"
+          ]
+        }
+      ]
+    }
+  ],
   "FAQ": [
     "faq/faq",
     // "faq/faq_devices_support",
@@ -419,7 +460,7 @@ const sidebars = {
     // "faq/faq_purchase_and_license",
     {
       "type": "category",
-      "label": "H5Live Player",
+      "label": "Player",
       "collapsible": true,
       "collapsed": false,
       "items": [
@@ -456,6 +497,48 @@ const sidebars = {
   // "Samples": [
   //   "samples/samples",
   // ],
+  "Builder Hub": [
+    "builder-hub/builder_hub_overview",
+    "builder-hub/builder_hub_getting_started",
+    "builder-hub/builder_hub_accounts",
+    {
+      "type": "category",
+      "label": "Build: Stream",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "builder-hub/builder_hub_create_stream",
+        "builder-hub/builder_hub_adaptive_bitrate",
+        "builder-hub/builder_hub_multicamera",
+        "builder-hub/builder_hub_recording",
+        "builder-hub/builder_hub_live_captions"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Build: Analytics & Security",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "builder-hub/builder_hub_analytics",
+        "builder-hub/builder_hub_analytics_boards",
+        "builder-hub/builder_hub_tokens"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Build: Multi-Brand",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        "builder-hub/builder_hub_chroma_key"
+      ]
+    },
+    "builder-hub/builder_hub_demos",
+    "builder-hub/builder_hub_pricing",
+    "builder-hub/builder_hub_ai_helper",
+    "builder-hub/builder_hub_developer_mode"
+  ]
 };
 
 module.exports = sidebars;

@@ -66,7 +66,7 @@ Only organizations with player metrics option enabled will be able to see the it
 (H) `IP address/user ID` specifies either the IP address used in client playouts or user IDs to search for related streams.
 
 :::info note
-To make this work with user IDs, you have to assign IDs to your users beforehand and also transmit that to the [player API](../nanoplayer/nanoplayer_player_metrics#how-to-use).
+To make this work with user IDs, you have to assign IDs to your users beforehand and also transmit that to the [player API](/docs/nanoplayer/nanoplayer_player_metrics#how-to-use).
 :::
 
 (I) `Select a stream` shows all streams that has a playout related to the IP address or user ID set earlier.
@@ -87,10 +87,10 @@ If there are metrics available for the selected IP/ user ID within the stated ti
 
 (C) Groups of meta-data information are shown related to the stream. <br/>
 The meta-data includes:
-- `User ID` - [user ID](../nanoplayer/nanoplayer_player_metrics#how-to-use).
+- `User ID` - [user ID](/docs/nanoplayer/nanoplayer_player_metrics#how-to-use).
 - `IP` - client IP address used for playout.
-- `Event ID` - [event ID](../nanoplayer/nanoplayer_player_metrics#how-to-use).
-- `Custom field 1` - [custom field1](../nanoplayer/nanoplayer_player_metrics#how-to-use).
+- `Event ID` - [event ID](/docs/nanoplayer/nanoplayer_player_metrics#how-to-use).
+- `Custom field 1` - [custom field1](/docs/nanoplayer/nanoplayer_player_metrics#how-to-use).
 - `Playout ID` - internally generated unique ID.
 - `H5Live player version` - version of nanoplayer used.
 - `Device` - type of device used.
@@ -199,6 +199,10 @@ Tracking this metric is important because it allows you to:
 - `Ensure smoother playback` – Lower delays provide real-time responsiveness with minimal buffering.
 
 *Note* : The max frame delay is calculated by the ingest server based on the frequency of received frames. The offset is crucial for ensuring a smooth playback experience, minimizing buffering and preventing video/audio desynchronization.
+
+:::tip note
+Persistently elevated or stalling max frame delay values automatically raise a [Max Frame Delay Alert](./stream-alerting.md#alert-types-and-codes). Learn more about the specific alert types and codes [here](./stream-alerting.md#alert-types-and-codes).
+:::
 <ScaledImage image="analytics-alert-max-time-frame-regular.png" alt="A Regular Max Frame Delay Example" widthScaling="50" title="A Regular Max Frame Delay Example" 
     description="Looking at this chart, most values are around 250–300 ms, with spikes reaching 350–375 ms, which we can consider a good range. Still, delays of 250–300 ms can cause minor issues, since it takes about a quarter of a second for the stream to reach viewers. For the smoothest experience, the goal is to keep the max frame delay under 200 ms. " />
 
@@ -242,7 +246,7 @@ Ingests using RTMP only provide metrics about video and audio bitrates.
 Ingests using Web Real Time Communication are providing additional insights to framerate, encoding and package delivery.
 
 :::info note
-To have [WebRTC metric](./analytics#webcaster) data available for the Troubleshooting page, they need to be enabled.
+To have [WebRTC metric](/docs/analytics/dashboard/webcaster) data available for the Troubleshooting page, they need to be enabled.
 :::
 
 ![Screenshot: Troubleshoot Ingest Webcaster](../assets/analytics/tp-ingest-webrtc.png)

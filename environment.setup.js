@@ -41,6 +41,30 @@ function getEnvironmentConfig() {
     cname = targetUrlMap[deployTarget].replace(/^https?:\/\//, '');
   }
 
+  // SITE_URL wins when set: the GitLab image build (Docker/kaniko) passes the review URL in, because
+  // the CI variables above are not available inside the image build
+  if (process.env.SITE_URL) {
+    return {
+      targetUrl: process.env.SITE_URL.replace(/\/$/, ''),
+      baseUrl: '/',
+      projectName: process.env.CI_PROJECT_NAME || projectName,
+      cname: process.env.SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+    };
+  }
+
+  // docs.nanocosmos.de serves a full copy of the docs (GitHub repo nanocosmos/documentation). Search
+  // engines index it as a duplicate, and many links on GitHub point there. Its canonical tags, sitemap
+  // and llms.txt point to docs.nanocosmos.net, so the two hosts count as one site; the .de custom
+  // domain (CNAME) stays. See SEO-URLS.md.
+  if (deployTarget === 'gh-pages-de') {
+    return {
+      targetUrl: targetUrlMap['gh-pages-net'],
+      baseUrl: baseUrlMap[deployTarget],
+      projectName,
+      cname,
+    };
+  }
+
   return {
     targetUrl: targetUrlMap[deployTarget],
     baseUrl: baseUrlMap[deployTarget],

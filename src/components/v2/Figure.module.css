@@ -1,0 +1,4 @@
+.figure{margin:4px 0 26px}
+.figure img{display:block;max-width:100%;height:auto;border:1px solid var(--nc-line);border-radius:var(--nc-radius);background:var(--nc-bg-soft)}
+.onDark img{background:#00486c;padding:16px;border-color:#00486c}
+.figure figcaption{margin-top:8px;font-size:14px;color:var(--nc-fg-muted);line-height:1.45}

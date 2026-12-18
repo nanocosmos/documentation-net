@@ -11,6 +11,11 @@ As part of [**nanoStream Control — the security and intelligence layer of the 
 
 In 2026, several enhancements were introduced to strengthen playback security and access control:
 
+### Secure Playback Token IP restriction: Multiple addresses and CIDR ranges
+
+Secure Playback Token IP restriction now accepts up to **10 entries** per token. Each entry can be either a single IPv4 address or an IPv4 CIDR range, and you can mix both kinds.
+[Learn more about IP restriction](/docs/nanoplayer/nanoplayer_security_jwt#ip-address-restriction)
+
 ### Revocation of Secure Playback Tokens (JWT)
 
 Secure Playback Tokens (JWTs) can now be revoked to immediately invalidate playback credentials when needed. This prevents unauthorized use of compromised tokens.  
@@ -75,7 +80,7 @@ Tokens can be created via our dedicated [API](/docs/nanoplayer/nanoplayer_securi
 To make use of **Secure Playback**, it must be explicitly enabled for your organization. Activation may be subject to additional pricing or service terms.
 
 You can verify whether this feature is available by navigating to [dashboard.nanostream.cloud/organisation](https://dashboard.nanostream.cloud/organisation) in your dashboard.  
-In the **[Enabled Packages](./organization_overview#enabled-packages)** section, locate the entry for `Secure`. If it shows **Upgrade needed**, please contact us.
+In the **[Enabled Packages](/docs/dashboard/organization_overview#enabled-packages)** section, locate the entry for `Secure`. If it shows **Upgrade needed**, please contact us.
 
 ![Screenshot: Enabled Packages](../assets/dashboard/enabled-packages.png)  
 
@@ -188,7 +193,7 @@ For a detailed walkthrough of the token-based analysis workflow, visit the [Toke
 The following checklist summarizes the recommended security configuration for nanoStream:
 
 ### Token Configuration
-- [ ] Use **short-lived tokens** (5–30 minutes for high-security use cases, up to 24 hours maximum)
+- [ ] Use **short-lived tokens**: 24 hours or less in general, 5–30 minutes for high-security use cases (revocable tokens are limited to 24 hours)
 - [ ] Restrict tokens to **specific streams or stream groups** (avoid organization-wide tokens in production)
 - [ ] Bind tokens to the **viewer's IP address** whenever possible
 - [ ] Bind tokens to your **playback domain**
@@ -197,7 +202,7 @@ The following checklist summarizes the recommended security configuration for na
 - [ ] Create tokens as **revocable** (`revocable: true`) for high-value events and per-user access
 
 ### Backend Security
-- [ ] Use **Bintu tokens** (`X-BINTU-TOKEN`) for API authentication — they are temporary, role-scoped, and can be [invalidated](https://doc.pages.nanocosmos.de/bintuapi-docs/#tag/User/paths/~1user~1tokenkey/put) if compromised
+- [ ] Use **Bintu tokens** (`X-BINTU-TOKEN`) for API authentication — they are temporary, role-scoped, and can be [invalidated](https://api.nanostream.cloud/docs/bintu/#tag/User/paths/~1user~1tokenkey/put) if compromised
 - [ ] Store credentials **exclusively on the backend** — never in client-side code
 - [ ] **Authenticate users** before issuing playback tokens
 - [ ] Validate `Origin` / `Referer` headers and enforce **CORS**

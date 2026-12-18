@@ -1,0 +1,99 @@
+---
+title: "Saving and sharing"
+description: "What only you see, what your organisation sees, Save for everyone, and sharing a view as a link."
+sidebar_label: "Saving and sharing"
+---
+
+Your organisation has **one set of boards**, shared by everyone who signs in to it. You can change them freely: your changes stay with you until you choose to share them.
+
+## Only you, or your whole organisation
+
+| | Only you, in this browser | Everyone in your organisation |
+| --- | --- | --- |
+| **What** | Changes you haven't saved for everyone yet. Settings you change on a panel: view, own time range, picked stream, group by, Playout/Ingest. | Tabs, their names and descriptions. Which panels each board has, and in what order. |
+| **When** | At once, while you work. Kept when you reload or close the browser. | When you select **Save for everyone**. |
+| **Where** | This browser only. Another browser or computer doesn't have them. | In your organisation's account. You and your colleagues see them in any browser, on any device. |
+
+The time range and filters are in neither: they're part of the address. See [Finding your way around](navigating.mdx).
+
+## The save status
+
+The top right corner of every board says where it stands:
+
+| Status | Meaning |
+| --- | --- |
+| **Saved 25 Nov, 09:12 UTC** | Everyone sees this board as you do. |
+| **Updated by a colleague** | A colleague saved a newer version; you're now looking at it. |
+| **● Latest changes saved in this browser only** | You changed this board. Only you see the changes, and only here. |
+| **● Saved in this browser only** | A new tab nobody else has yet. Its tab shows a lock icon. |
+| **· newer version available** (added) | A colleague saved while you were changing it. Saving merges both. |
+| **Saving…** | Your save is on its way. |
+| **Not saved yet** | Your organisation hasn't saved its boards yet. Everyone sees the default tabs. |
+| **Could not save. Try again.** | The save failed; your changes are still here. |
+
+The **ⓘ** next to it explains the status in a sentence.
+
+## Save for everyone
+
+While a board has unsaved changes, **Save for everyone** shows under its status.
+
+1. Select **Save for everyone**. A small dialog opens just under the button.
+   - For a new tab, it asks: "Save new tab "DevOps" for everyone?"
+   - For a tab your organisation already has, it lists this tab's changes, for example "Added: Latency" or "Removed: Viewers".
+2. Select **Save for everyone** again. **Cancel** keeps the changes yours.
+
+<Figure src="/img/v2/docs/new-dashboard/save-dialog.png" alt="Saving a new tab for everyone" />
+
+- Saving only saves **the tab you're on**. Changes on other tabs keep waiting.
+- Colleagues see the change on their next visit, or within a minute if they have the dashboard open and no unsaved changes of their own. Otherwise their status shows "· newer version available".
+- **Deleting a tab** is different: you don't need to select **Save for everyone**. If your colleagues already have the tab, it disappears for them too as soon as you delete it. See [Your own tabs](your-tabs.mdx#delete-a-tab).
+
+### When a colleague saved first
+
+Saving puts your changes on top of your colleague's version. If one of your changes no longer fits, for example you moved a panel a colleague removed, a short note above the board says what was left out and why.
+
+When you open a board that colleagues changed since your last visit, a strip says what changed, for example "Changed since your last visit: Latency removed, Startup time added.". Close it with ✕.
+
+### Keeping changes to yourself
+
+Unsaved changes stay in this browser, also after a reload, for as long as you like. Use this to try things out without bothering your team.
+
+A tab only you have shows a lock icon. Hover over it to see why:
+
+<Figure src="/img/v2/docs/new-dashboard/private-tab.png" alt="A new tab with a lock icon: only you see it until it's saved for everyone" />
+
+Keep in mind:
+
+- Another browser or computer doesn't have them.
+- If a colleague saves the same tab in the meantime, your older unsaved changes to it are dropped the next time you load the dashboard, with a note saying so.
+- Settings you change on a panel (view, own range, stream…) are always yours only. A panel added from [Custom widget](tabs/custom-widget.mdx) keeps the chart type and filters it was built with, for everyone.
+
+To share your changes, save them. There's no Discard button: to take a change back, undo it by hand, for example remove the panel you added.
+
+## Share a link
+
+**Share** in the toolbar opens a dialog with a link to the tab you're on.
+
+<Figure src="/img/v2/docs/new-dashboard/share.png" alt="The Share dialog" />
+
+1. Select **Share**.
+2. **Lock time range** (on by default) matters for Today, This week and This month: on, the link ends at the moment you copy it, so it shows the same data later; off, it covers the whole period. Other ranges are fixed dates already.
+3. Select **Copy link** and paste it into an email or chat.
+
+The link holds:
+
+- the tab
+- the time range (as From and To dates) and interval
+- the filters
+- your panel settings, such as a table view, a picked stream or a player you picked by hand
+- your organisation's name and hash, so whoever opens the link can see whose data it is. They give nobody access.
+
+It does **not** hold the board's panels. A colleague sees the board **as last saved for your organisation**. If you have unsaved changes, Share warns you: "Your unsaved changes to this tab aren't in the link". Save first, then share.
+
+A new tab that was never saved has no link yet. Save it first.
+
+A link shows each person their own organisation's data. Someone outside your organisation never sees yours.
+
+## Next
+
+[The tabs](tabs/index.mdx)
