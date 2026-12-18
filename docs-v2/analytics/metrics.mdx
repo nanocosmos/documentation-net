@@ -10,8 +10,8 @@ This page defines the metrics you see in nanoStream Analytics, in the dashboards
 
 | Kind | Metrics | Needs |
 |---|---|---|
-| Server side | Usage (bytes), playback starts and start errors, concurrent viewers, playouts and ingests per country, ingest health, alerts | Nothing. Counted for every stream. |
-| Player side | Playtime, latency, startup time, buffering ratio, stop reasons, player error codes, browser and OS | The player must send metrics |
+| Server side | Usage (bytes), concurrent viewers, playouts and ingests per country, ingest health, alerts | Nothing. Counted for every stream. |
+| Player side | Playback starts, start success and start errors, playtime, latency, startup time, buffering ratio, stop reasons, player error codes, browser and OS | The player must send metrics |
 | Webcaster | Publish counts, encoder bitrates, ingest time | Webcaster metrics enabled |
 
 ### Player metrics
@@ -43,7 +43,7 @@ Player metrics start on the day the player was instrumented. Before comparing mo
 |---|---|---|
 | Concurrent viewers | Players connected to your streams at the same time. Dashboards show the maximum per interval. | count |
 | Peak viewers | The highest concurrent viewer count in a period (Builder Hub Home: last 24 hours) | count |
-| Playback starts / plays | Attempts to start playback, counted on the server | count |
+| Playback starts / plays | Attempts to start playback, reported by the player. Needs player metrics. | count |
 | Playback start success ratio | Share of playback starts that succeeded | % |
 | Playback start errors | Failed starts, by error code and message, per stream, country, tag or other breakdown | count |
 | Player loading count | Player initialisations: clients that attempt to play a stream, per country | count |
@@ -108,8 +108,8 @@ Usage shows delivered volume, not invoice amounts. For what your package include
 | Stream time ratio (STR) | Stream time relative to real time in a 15-second window. Ideal is a steady 1; small fluctuations are normal. Large deviations point to limited bandwidth or high CPU load, and raise latency for viewers. |
 | Max frame delay | Highest frame buffering delay measured at the ingest server, in ms. Rough reference: under 500 ms good, 500–1200 ms may indicate issues, above 1200 ms critical; aim for under 200 ms. |
 | SRT metrics | Bitrate, round-trip time, lost and dropped packets per sample, for the last completed minute |
-| Latest RTMP metrics | The newest values of one RTMP stream, from about the last minute |
-| WebRTC ingest | Frame rate, encode time per second (the encoder's work per second of video; high values mean high encoder load) and packet loss in percent |
+| Latest RTMP metrics | The newest values of one RTMP stream, from the last 3 minutes |
+| WebRTC ingest | Frame rate, encode time per second (the time the video encoder works per second of video: 1,000 ms is a load of 100 %) and packet loss in percent. nanoStream Webcaster 6 only sends the last two. |
 
 The STR in the first 30 seconds of a stream often rises as the ingest settles. That is expected and doesn't raise an alert.
 
@@ -134,9 +134,27 @@ The STR in the first 30 seconds of a stream often rises as the ingest settles. T
 ### Timing
 
 - **Usage is booked when a session ends.** Bytes and playtime are logged when a stream or playout stops or restarts, and attributed to that moment. A stream live for six hours shows nothing until it stops, then lands in one bucket. Sum a usage series over a range; never read a bucket as throughput. "Today so far" keeps rising afterwards.
-- **The same applies to session aggregates** such as playtime per country and buffering ratio. For a real-time "who is watching" check, use concurrent viewers or playouts per country, which count connections as they happen.
-- **Concurrent viewers arrive about 3 minutes late, backdated.** The last few minutes look empty and fill in later. A recent zero is "not yet", not a measurement.
+- **The same applies to session aggregates** such as playtime per country and buffering ratio. Playouts and ingests per country also count a connection only after it ends. For a real-time "who is watching" check, use concurrent viewers.
+- **Concurrent viewers arrive about 4 minutes late, backdated.** The last few minutes look empty and fill in later. A recent zero is "not yet", not a measurement.
 - **All times are UTC.** Convert local times first. Ranges are rounded to the minute.
+
+### How far back the data goes
+
+nanoStream keeps each kind of data for a limited time. The dashboards and the Analytics API read the same data, so the same limits apply to both.
+
+| Data | Complete for about |
+|---|---|
+| Player metrics: playtime, latency, startup time, buffering ratio, stop reasons, error codes, ABR | 45 days |
+| nanoStream Webcaster metrics | 45 days |
+| Usage, and playouts and ingests, per stream, country, IP or referrer | 65 days |
+| RTMP ingest metrics, and the Guardian details of an IP, a playback token or a user | 31 days |
+| Alert history | 60 days |
+| Playback start success and errors | 90 days (their breakdowns: 31 days) |
+| AI Live Captions usage | 60 days |
+| Usage per hour, month or year (historical usage) | Since 2021 |
+| Concurrent viewers | Since 2022 |
+
+The limit moves forward every day. A time range that starts before it can show values that are missing or too low: this is not an outage. The API then adds `dataRetention` to the answer, with the time from which the data is complete.
 
 ### Filters
 
@@ -148,12 +166,12 @@ The STR in the first 30 seconds of a stream often rises as the ingest settles. T
 | Tags | **AND**: only streams with all the tags |
 
 - No `streams` filter means all streams of your organisation.
-- The `streams` filter takes stream **names** (`XXXXX-YYYYY`). A stream group ID (UUID) is ignored, and you get organisation-wide data. Resolve the group to its stream names first.
-- Some routes ignore some filters. A filtered answer that looks too big may not be filtered.
+- The `streams` filter takes stream **names** (`XXXXX-YYYYY`). A stream group ID (UUID) returns `400` (`101004`), and an unknown stream name returns `404`. Resolve the group to its stream names first.
+- A filter that a route doesn't support returns `400` (`101005`). The same applies to more than 50 stream names or more than 5 tags in one request.
 
 ### Empty and approximate results
 
-- **An empty player metric** can mean no viewers, or a player without metrics. Cross-check with server-side metrics such as ingest or playback starts.
+- **An empty player metric** can mean no viewers, or a player without metrics. Cross-check with server-side metrics such as usage or concurrent viewers.
 - **Top lists are capped at 1,000 entries and approximate**, more so over long ranges. Good for ranking; for exact figures, query explicit streams or a shorter range. A stream missing from a top list is not proof of no traffic.
 - **The world map total is a few percent lower** than the usage total, because traffic without a resolvable country isn't on the map. Quote totals from the usage series and shares from the map.
 - **"Top country" depends on the measure**: playouts (many short sessions), watch time (long sessions) and traffic rank countries differently. Name the measure next to a share.

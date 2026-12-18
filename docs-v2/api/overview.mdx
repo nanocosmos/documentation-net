@@ -144,7 +144,7 @@ The same token value works in all three if it carries the right audiences.
 
 | API | Limit |
 |---|---|
-| Analytics API | 1 request per second, with bursts of up to 30 requests per second processed immediately. Above that you get HTTP `502` or `504`. |
+| Analytics API | A gateway limits the requests in a short time. Too many return HTTP `429` with a `Retry-After` header. See [Analytics API](../api/analytics.mdx#rate-limit). |
 | nanoStream REST API | No rate limit. |
 | nanoStream Real-Time API | No rate limit. |
 

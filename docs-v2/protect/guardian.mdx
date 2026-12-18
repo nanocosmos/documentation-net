@@ -59,13 +59,14 @@ Sign in at https://metrics.nanostream.cloud with your nanoStream Dashboard login
 |---|---|---|
 | **Guardian** (by IP) | https://metrics.nanostream.cloud/streamGuard?misTerm=ip | Analyse activity per IP and block IPs with one click |
 | **Guardian** (by playback token) | https://metrics.nanostream.cloud/streamGuard?misTerm=jwtoken | Analyse activity per token and revoke tokens |
-| **Breakdown** | https://metrics.nanostream.cloud/breakdown | Analyse traffic and block IPs or referrers with one click |
+| **Guardian** (by user ID) | https://metrics.nanostream.cloud/streamGuard?misTerm=user | Analyse activity per user ID and revoke the tokens of a user |
+| **Break down** | https://metrics.nanostream.cloud/breakdown | Analyse traffic and block IPs or referrers with one click |
 
 ### Block an IP from the Guardian view
 
 1. Open the **Guardian** tab and set the time range (UTC). A 1-day window gives a health check; 3 hours or less isolates an anomaly.
 2. Filter by **Stream**, **Tag**, **IP**, **JTI** (token ID), **Referrer**, **Country**, **Provider** or **User**. Pasted filters apply automatically.
-3. Choose whether the analysis is based on **IP** or **Playback Token**. Optionally switch on max concurrency (slower).
+3. Choose whether the analysis is based on **IP**, **Playback Token** or **User Id**. Optionally switch on max concurrency (slower).
 4. Click a row to open its breakdown: top providers, countries, referrers, browser agents and the streams accessed.
 5. Click the block button, add a comment explaining why, and confirm. The state column shows which IPs are blocked and which tokens are revoked.
 
@@ -75,9 +76,9 @@ Export the current table as CSV with the export button.
 <Figure src={"/img/v2/docs/analytics-guardian-table-ip-details.png"} alt={"Guardian details dialog for one IP address with the Block IP button, a comment field, top providers, countries, referrers and streams"} caption={"The details of one IP: check where it plays from and what it watches, then block it with a comment. The block reaches new connections within minutes and lifts after 24 hours."} />
 
 
-### Block a referrer from the Breakdown view
+### Block a referrer from the Break down view
 
-1. Open **Breakdown** and find the unknown website in the referrer data.
+1. Open **Break down** and find the unknown website in the referrer data.
 2. Click the referrer block button next to it.
 
 ## Use the Guardian API

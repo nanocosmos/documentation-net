@@ -17,7 +17,7 @@ The Analytics API (v2) gives you read access to the same data you see in nanoStr
 
 :::note
 
-The old base URL `metrics.nanocosmos.de/api/v2/...` no longer works. Use `metrics-api.nanostream.cloud/v2/...`.
+The old base URL `metrics.nanocosmos.de/api/v2/...` is deprecated. Use `metrics-api.nanostream.cloud/v2/...`. See [Legacy & retired docs](../help/legacy.mdx).
 
 :::
 
@@ -63,22 +63,24 @@ curl -s "https://metrics-api.nanostream.cloud/v2/viewers/concurrent/timeseries?f
   -H "x-access-token: $NANO_API_TOKEN"
 ```
 
-Buffering ratio for two streams, as CSV:
+Buffering ratio for one stream, as CSV:
 
 ```bash
-curl -s "https://metrics-api.nanostream.cloud/v2/h5live/bufferingratio/streams/timeseries?from=2026-11-01T00:00:00&to=2026-11-02T00:00:00&interval=hour&streams=abcde-11111&streams=abcde-22222&format=csv" \
+curl -s "https://metrics-api.nanostream.cloud/v2/h5live/bufferingratio/streams/timeseries?from=2026-11-01T00:00:00&to=2026-11-02T00:00:00&interval=hour&streams=abcde-11111&format=csv" \
   -H "x-access-token: $NANO_API_TOKEN"
 ```
+
+The H5Live and MOQ `/streams/timeseries` routes take exactly one stream per request. For several streams in one answer, use the route without `/streams`, for example `/v2/h5live/bufferingratio/timeseries`, and repeat `streams`.
 
 ## Common parameters
 
 | Parameter | Description |
 |---|---|
-| `from`, `to` | Time range in UTC, for example `2026-11-01T00:00:00`. `from` rounds down and `to` rounds up to the minute. |
+| `from`, `to` | Time range in UTC, for example `2026-11-01T00:00:00`. `from` is inclusive, `to` is exclusive. `from` rounds down and `to` rounds up to the minute. |
 | `interval` | Required on timeseries routes, for example `hour` |
 | `streams` | Filter by stream name. Repeat for several streams, at most 50. More return `400` (`101005`). |
 | `tags` | Filter by stream tag. Repeat for several tags, at most 5. More return `400` (`101005`). |
-| `countries` | Filter by country code, in any case, for example `DE` or `de`. The US is one country, `US`; US region codes aren't accepted. An unknown code returns `400` (`101004`). |
+| `countries` | Filter by country code, in any case, for example `DE` or `de`. Get the codes from `/v2/filters/countries`. The US is one country, `US`; US region codes aren't accepted. An unknown code returns `400` (`101004`). |
 | `usRegions=true` | World map routes (`/v2/world/...`) and the playback start `/world` routes only: report the seven US map regions instead of one `US` |
 | `events` | Filter by event ID (from the player's `metrics.eventId`) |
 | `format=csv` | Return CSV instead of JSON (most routes) |
@@ -111,7 +113,7 @@ curl -s "https://metrics-api.nanostream.cloud/v2/h5live/bufferingratio/streams/t
 | AI Live Captions | `/v2/captions/usage/...` | Caption uptime per stream and over time, source and target languages |
 | Filters | `/v2/filters/...` | Every country (a fixed list of 249), your stream tags and events, and a check of one stream name |
 
-Routes ending in `/{breakdownTerm}/zoom` or `/{groupBy}/...` break one value down by a term, for example browser, OS, country or stream. The interactive reference lists every route with its parameters and response schema. Since API version 3.0.0, every v2 route answers any client with a valid token, including the routes only the Analytics dashboard could use before. Some routes require a higher plan and return `403` (`105002`) on lower plans.
+Routes ending in `/{breakdownTerm}/zoom` or `/{groupBy}/...` break one value down by a term, for example browser, OS, country or stream. The interactive reference lists every route with its parameters and response schema. Since API version 3.0.0, every `/v2` route answers any client with a valid token, including the routes only the Analytics dashboard could use before.
 
 :::note
 
@@ -152,16 +154,30 @@ A typical investigation:
 - **Rounding and order.** Averages and medians in seconds have 2 decimals, sums are whole numbers, percentages have 2 decimals. Lists come in a fixed order, and known stop reasons and ABR quality levels without occurrences report `0`.
 - **Check whether the newest minutes are complete.** If your range ends after the last complete minute of the data, the answer carries `dataDelay.completeUntil`: a bucket that ends at or before this time is complete. If your range starts before the stored data, the answer carries `dataRetention` with `completeFrom` and `possiblyIncompleteRange`.
 - **Usage is booked when a session stops.** A running stream contributes nothing until it ends. Sum a usage timeseries over a range; don't read one bucket as throughput.
-- **Concurrent viewers arrive about 3 minutes late.** A zero in the last few minutes fills in later.
-- **Player metrics need the player's `metrics` config.** Playtime, latency, startup time and buffering only exist for players that report metrics. See [Player configuration reference](../player/config.mdx).
+- **Concurrent viewers arrive about 4 minutes late.** A zero in the last few minutes fills in later.
+- **Data is kept for a limited time.** Values before the limit can be missing or too low. See [How far back the data goes](../analytics/metrics.mdx#how-far-back-the-data-goes) for the limit of each kind of data.
+- **Player metrics need the player's `metrics` config.** Playback starts, playtime, latency, startup time and buffering only exist for players that report metrics. See [Player configuration reference](../player/config.mdx).
 - **Top lists are capped at 1,000** and not exact over long ranges. Filter by `streams` for exact figures.
-- **Long ranges are rejected per route** with `400` / `101004`. The error body names the limit. Split the range and sum the results. Usage timeseries (`/v2/usage/{metric}/timeseries`) take up to 92 days, usage breakdowns (`/v2/usage/{groupBy}/...`) up to 31 days, the combined breakdown by country (`groupBy=country`) up to 92 days. Usage data is kept for about 65 days: a range that starts earlier returns `dataRetention`, and the older part has no data. For older data use `/v2/usage/hourly/...` or `/v2/usage/history/...`.
+- **Long ranges are rejected per route** with `400` / `101004`. The error body names the limit. Split the range and sum the results. Usage timeseries (`/v2/usage/bytes/timeseries` and `/v2/usage/playtime/timeseries`) take up to 92 days, usage breakdowns (`/v2/usage/{groupBy}/...`) up to 31 days, the combined breakdown by country (`groupBy=country`) up to 92 days. Usage data is kept for about 65 days: a range that starts earlier returns `dataRetention`, and the older part has no data. For older data use `/v2/usage/hourly/...` or `/v2/usage/history/...`.
 - **The US is one country.** Every answer per country reports the US as `US`. Add `usRegions=true` to a world map route or a playback start `/world` route for the seven US map regions.
 - **World-map usage is slightly lower than the usage timeseries**, because traffic without a resolvable country is left out.
 
 ## Rate limit
 
-1 request per second, with bursts of up to 30 requests per second processed immediately. Above that you get HTTP `502` (Bad Gateway) or `504` (Gateway Timeout).
+A gateway in front of the API limits how many requests you can send in a short time. Send requests one after another, not in large parallel bursts. When the API is busy, it tells you how long to wait.
+
+| HTTP | Code | When | What to do |
+|---|---|---|---|
+| `429` | none | You sent too many requests in a short time. The body is the plain text `Too Many Requests`, not the JSON error object of the API. | Wait the number of seconds in the `Retry-After` header, then send the request again |
+| `503` | `104027` | Too many data requests wait in the API | Wait the number of seconds in `Retry-After` (10 to 30) |
+| `503` | `104043` | The stream validation (`/v2/filters/validate/stream`) got no answer from the stream service | Wait the number of seconds in `Retry-After` (10 to 30) |
+| `504` | `104021` | A data request takes too long | Wait the number of seconds in `Retry-After` (30 to 60) |
+
+:::note
+
+In a browser, the CORS preflight also counts as a request, and the `429` answer has no CORS headers. Browser code sees a network error instead of status `429` and cannot read `Retry-After`.
+
+:::
 
 ## Error codes
 
@@ -173,7 +189,7 @@ A typical investigation:
 | `101002` | Param required | 400 | A required parameter is missing |
 | `101003` | Wrong data type | 400 | A value has an unexpected type |
 | `101004` | Invalid value | 400 | A parameter failed validation, for example an unknown country or invalid time range |
-| `101005` | Too many params | 400 | The route limits the number of streams, tags or countries |
+| `101005` | Too many params | 400 | More than 50 streams or 5 tags, or a filter that the route doesn't support |
 | `101006` | Invalid request body | 400 | Unknown or wrong body structure |
 | `101007` | Missing props request body | 422 | Required body properties missing |
 | `101008` | General request body issue | 403 | For example a stream name not in your organisation |
@@ -188,7 +204,7 @@ A typical investigation:
 | `102002` | Invalid user credentials | 401 |
 | `102011` | Organisation not found | 404 |
 | `102012` | Organisation is not enabled | 403 |
-| `102021` | API key not found | 404 |
+| `102021` | API key not found | 401 |
 
 ### Filter errors
 
@@ -196,13 +212,14 @@ A typical investigation:
 |---|---|---|
 | `103001` | Stream not found | 404 |
 | `103002` | Tag not found | 404 |
-| `103003` | Country not found | 404 |
+
+An unknown country code is not a filter error: it returns `400` with `101004`.
 
 ### Processing and access errors
 
 | Code | Name | HTTP | Meaning |
 |---|---|---|---|
-| `104XXX` | Internal error | 500 | Server-side problem. Retry later; contact support if it persists. |
+| `104XXX` | Internal error | 500 | Server-side problem. Retry later; contact support if it persists. `104021`, `104027` and `104043` answer with `503` or `504`, see [Rate limit](#rate-limit). |
 | `105001` | Access denied | 403 | No access to the requested content |
 | `105002` | Access level too low | 403 | Your plan or user role doesn't include this route |
 | `105011` | X-ACCESS-TOKEN error | 401 | Token invalid or malformed |

@@ -15,7 +15,7 @@ Alerts currently cover the first mile: from your encoder, through your internet 
 |---|---|
 | nanoStream Dashboard › **Alerts** ([dashboard.nanostream.cloud/alerts](https://dashboard.nanostream.cloud/alerts)) | All alerts and advices of your organisation, with details and suggested actions |
 | nanoStream Dashboard bell icon | Active alerts of the last 15 minutes. A red bell means a critical alert. |
-| [nanoStream Analytics dashboard](../analytics/dashboard.mdx) › **Troubleshooting › Alerts** | Alerts of one stream over the past four weeks, with charts of what triggered them |
+| [nanoStream Analytics dashboard](../analytics/dashboard.mdx) › **Troubleshooting › Alerts** | Alerts of one stream, with charts of what triggered them. One search covers at most 3 days and starts at most 31 days back. |
 | Builder Hub › **View analytics** › **Health** board | Current ingest alerts next to playback health |
 | Email | A message per stream when an alert starts, every 12 hours while it lasts, and when it is resolved |
 | [Analytics API](../api/analytics.mdx) | Alerts for your own monitoring |
@@ -30,7 +30,7 @@ Alerts currently cover the first mile: from your encoder, through your internet 
 |---|---|---|
 | Critical | Highest | Fundamental impact on the stream. Handle these first. |
 | Moderate | High | Urgent. Handle next if no critical alert is open. |
-| Minor | Low | May partly affect stream quality |
+| Minor | Low | May partly affect stream quality. No alert uses this severity at present. |
 | Advice | Info | Unused potential in your setup. Not urgent. |
 
 ## How detection works
@@ -128,18 +128,26 @@ Each email contains:
 
 To add or remove recipients, open the subscription management page from the link in any alert email, or in the nanoStream Analytics dashboard at metrics.nanostream.cloud. Up to two recipients can be configured; to reach more people, forward from one of them with a rule in your email client.
 
+:::note
+
+The recipients belong to an alert configuration that nanocosmos creates for your organisation. If your organisation has none yet, you can't add recipients. Contact [support](../help/support.mdx) to have it set up.
+
+:::
+
 ## Alerts in your own monitoring
 
-The [Analytics API](../api/analytics.mdx) has two alert routes at `https://metrics-api.nanostream.cloud`:
+The [Analytics API](../api/analytics.mdx) has four alert routes at `https://metrics-api.nanostream.cloud`:
 
 | Route | What it returns |
 |---|---|
 | `GET /v2/alerting/ingest` | All alerts and advices for live ingest streams in the last 5 minutes |
 | `POST /v2/alerting/ingest/custom` | The same, plus: exclude streams from detection, or name streams that must be online (raises 21001 when they aren't) |
+| `GET /v2/alerting/ingest/streams/history` | The alerts of one stream in a time range of at most 3 days, newest first. Alerts are kept for about 60 days. |
+| `GET /v2/alerting/ingest/streams/details` | The ingest samples behind one alert of one stream: the restarts or the inactive connections |
 
-These routes always cover the last 5 minutes, so poll them, for example every minute. For history, use the Troubleshooting page.
+The first two routes always cover the last 5 minutes, so poll them, for example every minute. For the history of one stream, use the history route or the Troubleshooting page.
 
-The API also has routes to manage alert email and webhook receivers. Change receivers in the Analytics dashboard where you can see the result: replacing the receiver list by mistake stops alert delivery for the whole organisation.
+The API also has routes to manage alert email and webhook receivers. Without an alert configuration for your organisation, they return `404` (`101014`): contact [support](../help/support.mdx). Change receivers in the Analytics dashboard where you can see the result: replacing the receiver list by mistake stops alert delivery for the whole organisation.
 
 :::tip
 

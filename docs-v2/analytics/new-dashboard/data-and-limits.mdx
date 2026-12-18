@@ -10,18 +10,35 @@ The newest minutes are often still empty: most data arrives a few minutes late. 
 
 | Data | Arrives about |
 | --- | --- |
-| Concurrent viewers | About 2 minutes late. On the Troubleshooting tab, new viewer counts can take a few minutes longer to show up. |
+| Concurrent viewers | about 4 minutes late; on the Troubleshooting tab 4–5 minutes |
 | Ingest alerts | about 4 minutes late |
 | Playback start success and errors | 4–5 minutes late |
 | Usage (bytes) | when the viewing session ends |
 
 Because usage is booked when a session ends, sessions still running aren't counted yet.
 
+## How far back the data goes
+
+nanoStream keeps each kind of data for a limited time. The limit moves forward every day.
+
+| Data | Complete for about |
+| --- | --- |
+| Player metrics: the H5Live, MOQ and ABR panels and the player world maps | 45 days |
+| Usage · Bytes panels, World · Usage by country, World map · Playout ingest | 65 days |
+| Playback start success and errors | 90 days |
+| AI Live Captions panels | 60 days |
+| RTMP ingest metrics, and the Guardian details of an IP, a token or a user | 31 days |
+| Historical usage, Usage · Last month | since 2021 |
+| Concurrent viewers | since 2022 |
+
+The time picker also accepts older dates. A panel then shows values that are missing or too low. This is not an outage.
+
 ## Limits
 
 | Where | Limit |
 | --- | --- |
 | Board time range | 2 minutes to 10 years; the longest range per interval is in [Finding your way around](navigating.mdx) |
+| Panel time range | most panels: up to 31 days. Usage over time, concurrent viewers and the Captions panels: up to 92 days. With a longer range, the panel shows the reason from the API. |
 | Breakdowns (Group by) | the top 1,000 rows |
 | Drill-down, By stream | up to 10 streams from your Streams filter; without a filter only some panels list streams (see [Reading a panel](widgets.mdx)) |
 | Single-stream panels | one stream at a time; the list holds the top 100 streams with player data |
