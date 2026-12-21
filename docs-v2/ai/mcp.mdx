@@ -18,7 +18,7 @@ https://nano-mcp.nanostream.cloud/mcp
 
 | Part | What your assistant gets |
 |---|---|
-| **The nanocosmos APIs** | The [nanoStream REST API](../api/rest.mdx) (streams, stream groups, transcoding, recording), the Cloud Token Service ([playback tokens](../protect/tokens.mdx)) and the [nanoStream Analytics API](../api/analytics.mdx) 3.0.0 (viewers, buffering, latency, startup time, playback errors, player versions, ingest and ABR metrics, usage, alerts). |
+| **The nanocosmos APIs** | The [nanoStream REST API](../api/rest.mdx) (streams and stream groups, Adaptive Bitrate, [AI Live Captions](../exp/captions.mdx) and translation, overlay, delay, nanoStudio Chroma setup, recording, Live replay, thumbnails, restreaming to a push URL, token revocation), the Cloud Token Service ([playback tokens](../protect/tokens.mdx)) and the [nanoStream Analytics API](../api/analytics.mdx) 3.0.0 (viewers, buffering, latency, startup time, playback errors, player versions, one viewer's playbacks, ingest and ABR metrics, ingest alert history, usage, alerts). |
 | **Our Agent Skills** | The platform know-how: player setups, encoder settings, Adaptive Bitrate profiles, troubleshooting guides. Served by the MCP server to clients that support Skills over MCP. See [Agent Skills through the MCP](#agent-skills-through-the-mcp). |
 | **Guardrails** | Your user role applies to every call, deleting needs your OK, and you can switch on read-only mode. See [Read-only mode and confirmations](#read-only-mode-and-confirmations). |
 
@@ -36,7 +36,7 @@ Your assistant doesn't call the APIs one by one. It writes a short script, and t
 - **No admin operations.** User management, webhooks, VOD settings, metric keys and bulk delete are switched off.
 - **Production only.** The MCP server works with your production account. There is no test or staging address for customers.
 
-{/* VERIFY: coverage gaps from Arek's limitations list (~nano-mcp, 2026-12-21, 0.5.0). Recheck against the release that goes to customers. */}
+{/* VERIFY: Real-Time API, Guardian and VOD upload are confirmed as not covered by the 0.6.0 search description. Still to confirm with Arek: nanoStudio Chroma asset upload and live key tuning (from his 0.5.0 limitations list). Feature list in the APIs row follows the 0.6.0 search description. */}
 
 ## Before you start
 
@@ -44,8 +44,6 @@ Your assistant doesn't call the APIs one by one. It writes a short script, and t
 |---|---|
 | A nanocosmos login | The email and password you use for the [nanoStream Dashboard](../tools/dashboard.mdx) or the [Builder Hub](../tools/builder-hub.mdx). A free account works. See [Your account](../gs/account.mdx). |
 | An AI assistant that supports remote MCP servers | Claude (claude.ai, Claude Desktop, Claude Code), ChatGPT, Cursor, VS Code with GitHub Copilot, or any other client that connects to an MCP server over HTTP and signs in with OAuth |
-
-{/* VERIFY: a free Builder Hub account can sign in to the MCP (same Bintu login). */}
 
 ## Name the connection "nanocosmos"
 
@@ -239,9 +237,7 @@ You sign in with your nanocosmos email and password, on a nanocosmos page in you
 - **Your role applies.** The assistant can do exactly what your nanocosmos user can do. A read-only user can only read. See [Users and roles](../tools/users-roles.mdx).
 - **You stay signed in.** Your assistant renews the sign-in on its own. If you don't use it for 30 days, sign in again.
 - **When you have to sign in again:** your role changes, your user's token key is renewed, you leave the organisation, or the organisation is disabled.
-- **To revoke access:** remove the connector in your assistant. To end every sign-in of your user at once, renew your user's token key in the [nanoStream Dashboard](../tools/dashboard.mdx).
-
-{/* VERIFY: where a user renews their own token key in the current Dashboard (PUT /user/tokenkey). If there is no UI for it, drop that sentence. */}
+- **To revoke access:** remove the connector in your assistant. To end every sign-in of your user at once, a nanoAdmin of your organisation clicks your user and then **Reset User Token** in the nanoStream Dashboard. This also invalidates your user's API tokens. See [Users and roles](../tools/users-roles.mdx).
 
 ## Read-only mode and confirmations
 
@@ -314,7 +310,7 @@ The MCP server is versioned. Your client shows the version in the server details
 
 | Version | What's new |
 |---|---|
-| 0.6.0 | Your assistant finds the right API operation more often, from the words you'd use to ask for it |
+| 0.6.0 | Your assistant finds the right API operation more often, from the words you'd use to ask for it. It knows the platform's features by the names in these docs, and checks before saying something can't be done |
 | 0.5.0 | nanoStream Analytics API 3.0.0: about twice as many Analytics operations, including player versions, usage per protocol, ingest and ABR metrics |
 | 0.4.0 | Our Agent Skills served through the MCP; the server's permanent address `nano-mcp.nanostream.cloud` |
 | 0.3.0 | nanoStream Analytics API; `execute_read` for lookups that clients can allow without asking |
