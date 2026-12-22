@@ -139,9 +139,9 @@ Codex may answer nanocosmos questions from a web search without asking the MCP s
 2. Enter `https://nano-mcp.nanostream.cloud/mcp` under **URL / Command** and `nanocosmos` under **Name**, then press Enter.
 3. **nanocosmos** shows up with *needs sign-in*. Select it and press `i`. Your browser opens the nanocosmos sign-in page, which says that Cursor asks for access. Sign in with your nanocosmos email and password.
 
-**In the editor, or by hand:**
+**In the Cursor app:**
 
-1. Add the server to `~/.cursor/mcp.json` (the editor opens it from its MCP settings with **Add Custom MCP**):
+1. Open **Customize**, pick **MCPs** and click **New MCP Server**. Cursor opens `~/.cursor/mcp.json`. Add the server:
 
    ```json
    {
@@ -153,7 +153,7 @@ Codex may answer nanocosmos questions from a web search without asking the MCP s
    }
    ```
 
-2. Save. In the MCP settings, **nanocosmos** asks you to log in: click it, and sign in with your nanocosmos email and password in the browser.
+2. Save. **nanocosmos** shows up in the MCPs list and asks you to sign in: click it, and sign in with your nanocosmos email and password in the browser.
 
 Then ask in the agent chat: *How do I embed the Webcaster on my page and push to an existing stream?* Cursor finds the matching skill files through the MCP server and reads them.
 
@@ -161,7 +161,7 @@ Cursor doesn't list our Agent Skills as skills, but it reads the skill files the
 
 **Read-only:** use `https://nano-mcp.nanostream.cloud/mcp?features=readonly` as the URL.
 
-{/* VERIFY: the terminal agent steps are checked (2026-12-22). Still to check in the Cursor editor: the label of its MCP settings and of the login button. */}
+{/* VERIFY: the sign-in prompt in the Cursor app (tested there with an API key header, not with the browser sign-in). */}
 
 </TabItem>
 
