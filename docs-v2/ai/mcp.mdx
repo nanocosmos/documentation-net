@@ -1,0 +1,331 @@
+---
+title: "nanocosmos MCP"
+description: "Connect your AI assistant to your nanocosmos account with the nanocosmos MCP server: streams, tokens and analytics, with our Agent Skills built in."
+sidebar_label: "nanocosmos MCP"
+---
+
+The nanocosmos MCP server connects your own AI assistant, such as Claude, ChatGPT, Cursor or VS Code, to your nanocosmos account. You sign in once in the browser, and your assistant can look up and manage your streams, create tokens and read your numbers. In most Claude clients it also gets our [Agent Skills](../ai/agent-skills.mdx), with nothing to install.
+
+{/* VERIFY: supported-clients wording. Proposal from ~nano-mcp (2026-12-18): "Tested with Claude and ChatGPT; other clients may work but aren't supported." ChatGPT itself is not yet tested end to end. */}
+
+## What it is
+
+MCP (Model Context Protocol) is the open standard AI assistants use to connect to outside services. The nanocosmos MCP server is one address you add to your assistant:
+
+```text
+https://nano-mcp.nanostream.cloud/mcp
+```
+
+| Part | What your assistant gets |
+|---|---|
+| **The nanocosmos APIs** | The [nanoStream REST API](../api/rest.mdx) (streams and stream groups, Adaptive Bitrate, [AI Live Captions](../exp/captions.mdx) and translation, overlay, delay, nanoStudio Chroma setup, recording, Live replay, thumbnails, restreaming to a push URL, token revocation), the Cloud Token Service ([playback tokens](../protect/tokens.mdx)) and the [nanoStream Analytics API](../api/analytics.mdx) 3.0.0 (viewers, buffering, latency, startup time, playback errors, player versions, one viewer's playbacks, ingest and ABR metrics, ingest alert history, usage, alerts). |
+| **Our Agent Skills** | The platform know-how: player setups, encoder settings, Adaptive Bitrate profiles, troubleshooting guides. Served by the MCP server to clients that support Skills over MCP. See [Agent Skills through the MCP](#agent-skills-through-the-mcp). |
+| **Guardrails** | Your user role applies to every call, deleting needs your OK, and you can switch on read-only mode. See [Read-only mode and confirmations](#read-only-mode-and-confirmations). |
+
+Your assistant doesn't call the APIs one by one. It writes a short script, and the MCP server runs it in a sandbox on our side and returns the result. Your sign-in stays on the server: the assistant never sees a password, API key or token.
+
+## What it is not
+
+- **Not an AI of ours.** The MCP server has no model inside. The answers come from your own assistant, using your data through the MCP.
+- **Not for local work.** It can't run commands on your computer. Steps that need local tools, such as probing a stream with ffprobe or sending a test stream with ffmpeg, are done by you, or by your assistant if it has a shell on your computer.
+- **Not every API.** Only the documented operations of the three APIs above are available. These aren't covered yet; use the [nanoStream Dashboard](../tools/dashboard.mdx), the [Builder Hub](../tools/builder-hub.mdx) or the API directly:
+  - the [nanoStream Real-Time API](../api/realtime.mdx): starting and stopping [On-Demand Recording](../exp/recording.mdx), [Multi-Camera](../exp/multi-camera.mdx) switching
+  - [nanoStream Guardian](../protect/guardian.mdx): blocking IP addresses and referrers
+  - uploading videos
+  - [nanoStudio Chroma](../studio/overview.mdx): the setup through the stream options works; uploading backgrounds and overlays and live key tuning don't
+- **No admin operations.** User management, webhooks, VOD settings, metric keys and bulk delete are switched off.
+- **Production only.** The MCP server works with your production account. There is no test or staging address for customers.
+
+{/* VERIFY: Real-Time API, Guardian and VOD upload are confirmed as not covered by the 0.6.0 search description. Still to confirm with Arek: nanoStudio Chroma asset upload and live key tuning (from his 0.5.0 limitations list). Feature list in the APIs row follows the 0.6.0 search description. */}
+
+## Before you start
+
+| You need | Details |
+|---|---|
+| A nanocosmos login | The email and password you use for the [nanoStream Dashboard](../tools/dashboard.mdx) or the [Builder Hub](../tools/builder-hub.mdx). A free account works. See [Your account](../gs/account.mdx). |
+| An AI assistant that supports remote MCP servers | Claude (claude.ai, Claude Desktop, Claude Code), ChatGPT, Cursor, VS Code with GitHub Copilot, or any other client that connects to an MCP server over HTTP and signs in with OAuth |
+
+## Name the connection "nanocosmos"
+
+Every client asks you for a name. **Name it `nanocosmos`.** Not `nano-mcp`, `mcp`, or a test name.
+
+Your assistant often decides whether to use a server from its name alone: Claude loads a connector's details only once it has picked it. In our tests, Claude ignored a connector with a test name and searched the web instead; the same server named after the product was used and answered from your account.
+
+## Set it up
+
+Pick your assistant:
+
+<Tabs groupId="mcp-client" queryString="client">
+
+<TabItem value="claude-ai" label="Claude (claude.ai)">
+
+**Who can use it:** claude.ai on the web, and Claude Desktop, which shares the same connectors.
+
+1. In Claude, open **Settings › Connectors** and click **Add custom connector**.
+2. Fill in:
+   - **Name:** `nanocosmos`
+   - **Remote MCP server URL:** `https://nano-mcp.nanostream.cloud/mcp`
+
+   Leave **Advanced settings** (OAuth Client ID and Client Secret) empty: Claude registers itself.
+3. Click **Add**, then **Connect**. A nanocosmos sign-in page opens.
+4. Sign in with your nanocosmos email and password. The page names the app that asks for access (Claude) and where access goes (`https://claude.ai`).
+5. Back in Claude, the connector page lists the tools and **Skills 5 (Beta)**.
+6. In a new chat, check that **nanocosmos** is switched on in the tools menu, then ask: *Which ABR profile should I use for 1080p?*
+
+**Team and Enterprise plans:** an Owner first adds the connector for the organisation, and turns on **Skills over MCP** under the connector settings. Without that switch, the tools work but the skills don't load. Each member then clicks **Connect** and signs in with their own nanocosmos login.
+
+**Read-only:** use `https://nano-mcp.nanostream.cloud/mcp?features=readonly` as the URL.
+
+{/* VERIFY: exact labels on claude.ai (Add custom connector, Remote MCP server URL, Advanced settings, Connect) and for Team/Enterprise Owners (Organization settings › Connectors? where is the "Skills over MCP" switch?). Screenshot of the connector page with "Skills 5 (Beta)". */}
+
+</TabItem>
+
+<TabItem value="claude-code" label="Claude Code">
+
+**Who can use it:** anyone using Claude Code in the terminal or an editor.
+
+1. Add the server, available in every project:
+
+   ```bash
+   claude mcp add --transport http --scope user nanocosmos https://nano-mcp.nanostream.cloud/mcp
+   ```
+
+2. Start Claude Code, run `/mcp`, select **nanocosmos** and pick **Authenticate**. Your browser opens the nanocosmos sign-in page.
+3. Sign in with your nanocosmos email and password, then go back to Claude Code.
+4. Run `/skills`. It lists the five nanocosmos skills, for example `nanocosmos:nanostream-development`.
+5. Ask: *Is stream XXXXX-YYYYY live? Don't guess.*
+
+**Already have our Agent Skills plugin?** Remove it, so the served skills are used:
+
+```bash
+claude plugin uninstall nanocosmos@nanocosmos
+```
+
+With both installed, the plugin's copies win without a warning, and they may be older. Keep the plugin only if you need the local-tool steps, such as the ffprobe keyframe probe; see [Agent Skills through the MCP](#agent-skills-through-the-mcp).
+
+**Claude Team or Enterprise login:** your organisation's managed settings can block skills from servers added with `claude mcp add`. The tools work, but `/skills` doesn't list ours. Add the MCP as a claude.ai connector instead (see the **Claude (claude.ai)** tab): Claude Code uses your claude.ai connectors, skills included.
+
+**Read-only:** add `?features=readonly` to the URL in step 1.
+
+{/* VERIFY: nanocosmos's own Team setting was fixed by Hendrik (2026-12-17). For a customer's Team or Enterprise plan: name the managed setting their admin changes (disableDirectMcpSkills), and the exact /mcp menu label (Authenticate). */}
+
+</TabItem>
+
+<TabItem value="chatgpt" label="ChatGPT">
+
+**Who can use it:** ChatGPT plans that allow custom connectors in developer mode.
+
+1. In ChatGPT, open **Settings › Apps & Connectors › Advanced settings** and turn on **Developer mode**.
+2. Back in **Apps & Connectors**, click **Create**.
+3. Fill in:
+   - **Name:** `nanocosmos`
+   - **MCP Server URL:** `https://nano-mcp.nanostream.cloud/mcp`
+   - **Authentication:** OAuth
+4. Confirm that you trust the server and click **Create**. The nanocosmos sign-in page opens; sign in with your nanocosmos email and password.
+5. In a new chat, add **nanocosmos** from the tools menu, then ask: *List my streams that are live right now.*
+
+ChatGPT doesn't get our Agent Skills through the MCP: it answers the skill-file requests itself instead of passing them to our server. It still has the API tools and the MCP server's own instructions; for platform know-how, give it [Docs for AI assistants](../ai/docs-for-ai.mdx).
+
+**Read-only:** add `?features=readonly` to the URL in step 3.
+
+{/* VERIFY: not yet tested with the nano-mcp production host. Which plans (Plus, Pro, Business, Enterprise), exact labels, the trust checkbox, and whether ChatGPT asks before every write. */}
+
+</TabItem>
+
+<TabItem value="cursor" label="Cursor">
+
+**Who can use it:** anyone using Cursor.
+
+1. Open **Cursor Settings › MCP** (or **Tools & MCP**) and click **Add Custom MCP**. Cursor opens `~/.cursor/mcp.json`.
+2. Add the server:
+
+   ```json
+   {
+     "mcpServers": {
+       "nanocosmos": {
+         "url": "https://nano-mcp.nanostream.cloud/mcp"
+       }
+     }
+   }
+   ```
+
+3. Save. In the MCP settings, **nanocosmos** asks you to log in: click it, and sign in with your nanocosmos email and password in the browser.
+4. Ask in the agent chat: *How do I embed the Webcaster on my page and push to an existing stream?* Cursor finds the matching skill files through the MCP server and reads them.
+
+Cursor doesn't list our Agent Skills as skills, but it reads the skill files the MCP server points it to. To have the skills always at hand, or for steps that need tools on your computer, also add them locally and pick Cursor: `npx skills add nanocosmos/nanocosmos-skills -g`.
+
+**Read-only:** use `https://nano-mcp.nanostream.cloud/mcp?features=readonly` as the URL.
+
+{/* VERIFY: Cursor (Grok model) tested on a review app 2026-12-18 (nano-mcp !43): calls search on its own, reads skill files with FetchMcpResource. Still to check on production: exact labels (MCP vs Tools & MCP, the login button). */}
+
+</TabItem>
+
+<TabItem value="vs-code" label="VS Code">
+
+**Who can use it:** VS Code with GitHub Copilot in agent mode.
+
+1. Open the Command Palette and run **MCP: Add Server**.
+2. Pick **HTTP**, enter `https://nano-mcp.nanostream.cloud/mcp`, name it `nanocosmos`, and choose **Global** to use it in every workspace. Or add it to your `mcp.json` yourself:
+
+   ```json
+   {
+     "servers": {
+       "nanocosmos": {
+         "type": "http",
+         "url": "https://nano-mcp.nanostream.cloud/mcp"
+       }
+     }
+   }
+   ```
+
+3. When VS Code asks to sign in to the server, allow it and sign in with your nanocosmos email and password in the browser.
+4. Open the Copilot chat in **Agent** mode and check that the nanocosmos tools are selected in the tools menu.
+5. Ask: *Which ABR profile should I use for 1080p?*
+
+**Read-only:** add `?features=readonly` to the URL.
+
+{/* VERIFY: not yet tested. Whether VS Code shows the served skills (nano-mcp README says it supports Skills over MCP), and the exact sign-in prompt. */}
+
+</TabItem>
+
+</Tabs>
+
+Any other client that connects to an MCP server over HTTP (Streamable HTTP) and supports OAuth sign-in works the same way: add the URL, name it `nanocosmos`, sign in. The team has also used it with Codex CLI and opencode.
+
+:::tip
+
+**Codex:** Codex may answer nanocosmos questions from a web search without asking the MCP server. Start your question with *Using the nanocosmos MCP server, …*.
+
+:::
+
+{/* VERIFY: #50733 (Codex doesn't call the server unless named). Drop the tip when fixed. */}
+
+## What you can do with it
+
+Ask in your own words; you don't need API or product terms. Replace `XXXXX-YYYYY` with one of your stream names.
+
+| Use case | Try asking | What you get |
+|---|---|---|
+| **Set up streams** | *Create a stream with Adaptive Bitrate and give me the OBS settings.* | A new stream from your account, with the server, stream key and encoder settings |
+| **Build a player or broadcast page** | *Build the simplest Webcaster page for XXXXX-YYYYY.* or *Build me a player page with captions for XXXXX-YYYYY.* | A web page for your own stream, written by your assistant (in Claude, often as an artifact you can open right away) |
+| **Add features to a stream** | *Add English captions with a German translation to XXXXX-YYYYY.* | The stream's options changed, after you've seen what will change |
+| **Check and troubleshoot** | *Is stream XXXXX-YYYYY live? Don't guess.* or *My stream went offline and won't start again.* | The stream's real state from your account, and what to change |
+| **Get recommendations** | *Which ABR profile should I use for 1080p?* | An answer from our Agent Skills, checked against the profiles your organisation has |
+| **Protect playback** | *Create a playback token for XXXXX-YYYYY that only works on example.com, valid for 24 hours.* | A [playback token](../protect/tokens.mdx) and how to use it in the player |
+| **Read your numbers** | *How many playback start errors did my streams have last week, per country?* | Your own figures from nanoStream Analytics, read-only |
+
+{/* VERIFY: example prompts from Arek's "Please try" list (2026-12-16), the nano-mcp !43 client tests and ~nano-mcp testing (player pages, captions, Multi-Camera pages as Claude artifacts). Check the captions and token prompts end to end on production (#50744: captions setup was wrong in the skill). */}
+
+### Use it with the Builder Hub
+
+The [Builder Hub](../tools/builder-hub.mdx) and the MCP work on the same account, so you can switch between them at any time:
+
+- **Go live in the hub, build with your assistant.** Create a stream and go live with **Instant Live Stream** in the Builder Hub, then ask your assistant to build a page or add features for that stream.
+- **Check in the hub.** Streams your assistant creates or changes show up in the Builder Hub, where you can watch them and use every tool by clicking.
+- **Start from a use case.** The Builder Hub's **AI Skills and MCP** page shows the MCP address and what our Agent Skills can build, with a question to try.
+
+:::tip
+
+**No account yet?** Create a free account in the Builder Hub, then sign in to the MCP with the same email and password. [Start for Free](https://builder.nanocosmos.net)
+
+:::
+
+## Sign-in
+
+You sign in with your nanocosmos email and password, on a nanocosmos page in your browser. Your assistant never sees your password, and you never paste an API key or token into its settings.
+
+- **Your role applies.** The assistant can do exactly what your nanocosmos user can do. A read-only user can only read. See [Users and roles](../tools/users-roles.mdx).
+- **You stay signed in.** Your assistant renews the sign-in on its own. If you don't use it for 30 days, sign in again.
+- **When you have to sign in again:** your role changes, your user's token key is renewed, you leave the organisation, or the organisation is disabled.
+- **To revoke access:** remove the connector in your assistant. To end every sign-in of your user at once, a nanoAdmin of your organisation clicks your user and then **Reset User Token** in the nanoStream Dashboard. This also invalidates your user's API tokens. See [Users and roles](../tools/users-roles.mdx).
+
+## Read-only mode and confirmations
+
+| Guardrail | What it does | How to use it |
+|---|---|---|
+| **Your role** | Every call runs as your user | Use a read-only user for an assistant that should never change anything |
+| **Read-only mode** | Only lookups. Creating, changing and deleting are refused | Add `?features=readonly` to the server URL |
+| **Confirmation** | Deleting and other operations that can't be undone are not sent on the first try. Your assistant has to show you what it will delete and ask for your OK first | Nothing to set up |
+| **Admin operations** | User management, webhooks, VOD settings, metric keys and bulk delete | Switched off |
+
+:::warning
+
+The confirmation step makes your assistant stop and ask, but it can't prove that a person answered. Read what your assistant shows you before you say yes, and use read-only mode or a read-only user where an assistant should only look.
+
+:::
+
+**Approving tool calls:** many clients ask before each tool call. The MCP server has two tools that run scripts: `execute_read` only looks things up and is marked read-only, `execute` can make changes. You can let your client run `execute_read`, `search` and `describe` without asking and keep asking for `execute`.
+
+{/* VERIFY: #50664 (elicitation for destructive actions). Update the confirmation row when it ships. */}
+
+## Agent Skills through the MCP
+
+The MCP server serves our five [Agent Skills](../ai/agent-skills.mdx) (nanoStream Development, nanoStream Diagnostics, nanoStream Analytics, nanoStudio, Dark Neutral Studio) to clients that support Skills over MCP. They always match the server's version, and you don't install or update anything.
+
+| Client | Skills |
+|---|---|
+| Claude (claude.ai, Claude Desktop) | Served. Team and Enterprise: an Owner turns on **Skills over MCP** first |
+| Claude Code | Served. With a Team or Enterprise login, add the MCP as a claude.ai connector |
+| VS Code | Served {/* VERIFY: tested? */} |
+| Cursor, Codex CLI | Not listed as skills, but the assistant reads the skill files the MCP server points it to |
+| ChatGPT | Not yet. Use [Docs for AI assistants](../ai/docs-for-ai.mdx) |
+| Other clients | Depends on the client. [Install the skills locally](../ai/agent-skills.mdx#set-it-up) if yours doesn't read them |
+
+**Use one setup per assistant.** With the MCP connected, you don't need the skills installed locally for know-how or API work: the served skills use your sign-in, with no API key in an environment file. If you have both, your assistant may use the older local copy. Keep the local skills only for steps that need tools on your computer, such as the ffprobe keyframe probe or a test stream with ffmpeg.
+
+{/* VERIFY: whether the local-tool steps work from the served skills alone. ~nano-mcp 2026-12-16: "create 5 ffmpeg test streams" works with the MCP and with the local skills, but needs a shell on the user's computer. Arek 2026-12-17: Claude prefers locally installed skills over the served ones. If confirmed, drop "Keep the local skills only for…". */}
+
+## Limits
+
+Each time your assistant runs a script on the MCP server, these limits apply. They're sized for normal questions; when one is hit, your assistant gets a message saying what to change and usually tries again on its own.
+
+| Limit | Value | What happens |
+|---|---|---|
+| Run time | 30 seconds per script, including API calls | The script stops; the calls already made are listed |
+| API calls | 50 per script, one at a time | Further calls are refused; your assistant splits the work |
+| Result size | 50 KB per script | The result is cut; your assistant filters inside the script |
+| One API call | 15 seconds, responses up to 5 MB | The call fails with a timeout or size error |
+| Request body (nanoStream REST API) | 8 KB | Not sent; your assistant splits long lists across calls |
+| Scripts at a time | A few per user | Further scripts are refused at once with *Not run: …*; your assistant waits and tries again |
+| nanoStream Analytics | About 1 request per second, short bursts allowed | The API answers with an error; your assistant waits and makes fewer calls |
+
+## What can go wrong
+
+| Message or problem | What to do |
+|---|---|
+| The assistant searches the web or answers without using nanocosmos | Check the connection is named `nanocosmos` and switched on for this chat. Mention nanocosmos or your stream in the question. |
+| The sign-in page says the email or password is wrong | Use the login of the [nanoStream Dashboard](../tools/dashboard.mdx). After 10 failed tries, wait 15 minutes. |
+| The assistant asks you to sign in again | Your sign-in ended (not used for 30 days, role changed, token key renewed). Reconnect and sign in. |
+| `readonly_mode` | Read-only mode is on. Remove `?features=readonly` from the URL to allow changes. |
+| `feature_disabled` | That's an admin operation, which isn't available through the MCP. Use the [nanoStream Dashboard](../tools/dashboard.mdx) or the [REST API](../api/rest.mdx). |
+| `confirmation_required` | Expected for deleting: your assistant should show you what it will do and ask for your OK. |
+| The REST API answers 403 | Your user's role doesn't allow it, or the stream doesn't belong to your organisation. |
+| *Not run: …* | Too many scripts at once. Your assistant waits and tries again. |
+| Analytics answers 502 or 504 | The Analytics rate limit. Your assistant waits and makes fewer calls. |
+| Skills don't show up in Claude | Team and Enterprise: ask an Owner to turn on **Skills over MCP**. Claude Code with a Team login: add the MCP as a claude.ai connector. |
+
+## Version and changes
+
+The MCP server is versioned. Your client shows the version in the server details (`nano-mcp` and the version).
+
+| Version | What's new |
+|---|---|
+| 0.6.0 | Your assistant finds the right API operation more often, from the words you'd use to ask for it. It knows the platform's features by the names in these docs, and checks before saying something can't be done |
+| 0.5.0 | nanoStream Analytics API 3.0.0: about twice as many Analytics operations, including player versions, usage per protocol, ingest and ABR metrics |
+| 0.4.0 | Our Agent Skills served through the MCP; the server's permanent address `nano-mcp.nanostream.cloud` |
+| 0.3.0 | nanoStream Analytics API; `execute_read` for lookups that clients can allow without asking |
+
+{/* VERIFY: customer-facing changelog source. The nano-mcp CHANGELOG.md is internal; keep this table to customer-visible changes. */}
+
+:::tip
+
+**Try it in the Builder Hub:** open **AI Skills and MCP** at the bottom of the menu for the MCP address and our Agent Skills. [Start for Free](https://builder.nanocosmos.net)
+
+:::
+
+## Next steps
+
+- [Agent Skills](../ai/agent-skills.mdx): what each skill covers, and how to install them for clients without Skills over MCP
+- [Build with AI](../ai/overview.mdx): every way to work with your own AI assistant
+- [Users and roles](../tools/users-roles.mdx): give an assistant a read-only user
+- [nanoStream REST API](../api/rest.mdx)

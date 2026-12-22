@@ -306,6 +306,7 @@ const sidebars = {
       "collapsed": false,
       "items": [
         "ai/overview",
+        "ai/mcp",
         "ai/agent-skills",
         "ai/docs-for-ai"
       ]
