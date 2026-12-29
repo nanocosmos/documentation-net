@@ -41,29 +41,42 @@ The standard engine is **Deepgram**, an ASR engine built for real-time captionin
 
 | Language | Code | Language | Code |
 |---|---|---|---|
-| Bulgarian | `bg` | Italian | `it` |
-| Catalan | `ca` | Japanese | `ja` |
-| Czech | `cs` | Korean (generic) | `ko` |
-| Danish | `da` | Korean (South Korea) | `ko-KR` |
-| Danish (Denmark) | `da-DK` | Latvian | `lv` |
-| Dutch | `nl` | Lithuanian | `lt` |
-| Flemish (Belgium) | `nl-BE` | Malay | `ms` |
-| English (generic) | `en` | Norwegian | `no` |
-| English (United States) | `en-US` | Polish | `pl` |
-| English (Australia) | `en-AU` | Portuguese (generic) | `pt` |
-| English (United Kingdom) | `en-GB` | Portuguese (Brazil) | `pt-BR` |
-| English (India) | `en-IN` | Portuguese (Portugal) | `pt-PT` |
-| English (New Zealand) | `en-NZ` | Romanian | `ro` |
-| Estonian | `et` | Russian | `ru` |
-| Finnish | `fi` | Slovak | `sk` |
-| French (generic) | `fr` | Spanish (generic) | `es` |
-| French (Canada) | `fr-CA` | Spanish (Latin America) | `es-419` |
-| German (generic) | `de` | Swedish (generic) | `sv` |
-| German (Switzerland) | `de-CH` | Swedish (Sweden) | `sv-SE` |
-| Greek | `el` | Turkish | `tr` |
-| Hindi | `hi` | Ukrainian | `uk` |
-| Hungarian | `hu` | Vietnamese | `vi` |
-| Indonesian | `id` | | |
+| Arabic (generic) | `ar` | Indonesian | `id` |
+| Belarusian | `be` | Italian | `it` |
+| Bengali | `bn` | Japanese | `ja` |
+| Bosnian | `bs` | Kannada | `kn` |
+| Bulgarian | `bg` | Korean (generic) | `ko` |
+| Catalan | `ca` | Korean (South Korea) | `ko-KR` |
+| Chinese (generic) | `zh` | Latvian | `lv` |
+| Chinese (Hong Kong) | `zh-HK` | Lithuanian | `lt` |
+| Chinese (Simplified) | `zh-Hans` | Macedonian | `mk` |
+| Chinese (Simplified, China) | `zh-CN` | Malay | `ms` |
+| Chinese (Traditional) | `zh-Hant` | Marathi | `mr` |
+| Chinese (Traditional, Taiwan) | `zh-TW` | Norwegian | `no` |
+| Croatian | `hr` | Persian | `fa` |
+| Czech | `cs` | Polish | `pl` |
+| Danish | `da` | Portuguese (generic) | `pt` |
+| Danish (Denmark) | `da-DK` | Portuguese (Brazil) | `pt-BR` |
+| Dutch | `nl` | Portuguese (Portugal) | `pt-PT` |
+| Flemish (Belgium) | `nl-BE` | Romanian | `ro` |
+| English (generic) | `en` | Russian | `ru` |
+| English (Australia) | `en-AU` | Serbian | `sr` |
+| English (India) | `en-IN` | Slovak | `sk` |
+| English (New Zealand) | `en-NZ` | Slovenian | `sl` |
+| English (United Kingdom) | `en-GB` | Spanish (generic) | `es` |
+| English (United States) | `en-US` | Spanish (Latin America) | `es-419` |
+| Estonian | `et` | Swedish (generic) | `sv` |
+| Finnish | `fi` | Swedish (Sweden) | `sv-SE` |
+| French (generic) | `fr` | Tagalog | `tl` |
+| French (Canada) | `fr-CA` | Tamil | `ta` |
+| German (generic) | `de` | Telugu | `te` |
+| German (Switzerland) | `de-CH` | Turkish | `tr` |
+| Greek | `el` | Ukrainian | `uk` |
+| Hebrew | `he` | Urdu | `ur` |
+| Hindi | `hi` | Vietnamese | `vi` |
+| Hungarian | `hu` | | |
+
+Arabic also has regional codes: `ar-AE`, `ar-DZ`, `ar-EG`, `ar-IQ`, `ar-IR`, `ar-JO`, `ar-KW`, `ar-LB`, `ar-MA`, `ar-PS`, `ar-QA`, `ar-SA`, `ar-SD`, `ar-SY`, `ar-TD`, `ar-TN`.
 
 All languages work as source and as target.
 
@@ -89,9 +102,7 @@ With the fast engine you get:
 - **Accurate numbers and names:** numbers, names and product names stay correct across languages.
 - **Specialist terminology**, including live casino terms, with particular care for German, Portuguese (Brazil), Spanish, Turkish, Russian, Ukrainian, Arabic and Korean.
 
-Choose English as the source language and add the target languages you need. Both engines support the languages listed above, and caption files (VTT, SRT, TXT) are available after the stream ends with either engine.
-
-{/* VERIFY: does `deepgram-fast` only work with English as the source language, or with every source language in the list? MR !176 says "choose English as the source language" and also that both engines support all listed languages. Arabic is named for terminology but is not in the language list. */}
+Both engines support the languages listed above, as source and as target. The fast engine is tuned for English as the source language: the special handling of spoken numbers and live casino phrases applies to English speech. With either engine, caption files (VTT, SRT, TXT) are available after the stream ends.
 
 :::tip
 
@@ -130,8 +141,6 @@ Open **Build › Stream › Add AI Captions/Translations** at [builder.nanocosmo
    3. Optionally open **Advanced options** to choose the AI engine and model. For fast-paced streams, choose **Deepgram, fast translation**; see [Languages and engines](../exp/captions.mdx#deepgram-fast-translation).
    4. Click **Enable Live Captions**. The step then reads **Captions on** with your languages.
 
-{/* VERIFY: is the engine listed as "Deepgram, fast translation" under Advanced options in the Builder Hub tool (same label as on the captions-workflow page v1.3.2)? */}
-
 
 <Figure src={"/img/v2/docs/captions-languages.webp"} alt={"Builder Hub Live Captions step with English as source language and German and Spanish as target languages"} caption={"Pick the spoken language and the translations, then click Enable Live Captions."} />
 
@@ -157,7 +166,7 @@ Still stuck? Click **Contact Support** on the page, or see [Get support](../help
 **Who can use it:** free account, or production account with AI Live Captions enabled, signed in at [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud).
 
 1. Create a stream at [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud).
-2. In the stream creation form, select the caption engine, the spoken language, and one or more target languages. Choose `deepgram` for most content and `deepgram-fast` (Deepgram, fast translation) for fast-paced streams; see [Languages and engines](../exp/captions.mdx#deepgram-fast-translation).
+2. In the stream creation form, select the caption engine, the spoken language, and one or more target languages. To use [Deepgram, fast translation](../exp/captions.mdx#deepgram-fast-translation) for a fast-paced stream, set up the captions in the [Builder Hub](https://builder.nanocosmos.net) or with the API.
 3. Click **Create stream**.
 
 To change or remove captions later, open the **Live Captions** tab of the stream in the Stream Overview, Playout Overview or Webcaster Overview. Click **Edit** to change the engine or languages, or **Confirm & Delete** to remove captions.

@@ -74,7 +74,7 @@ import TabItem from '@theme/TabItem';
   - **Accurate numbers and names:** numbers, names and product names stay correct across languages.
   - **Specialist terminology**, including live casino terms, with particular care for German, Portuguese (Brazil), Spanish, Turkish, Russian, Ukrainian, Arabic and Korean.
 
-  **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), choose English as the source language and add the target languages you need. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
+  **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), then choose the source language and the target languages you need. The engine is tuned for English as the source language. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
 
   The quickest way to try it: open **Build › Stream › Add AI Captions/Translations** in the [Builder Hub](https://builder.nanocosmos.net) and choose **Deepgram, fast translation** under **Advanced options**.
 
@@ -146,7 +146,7 @@ If you do not require a regional focus, the generic language code (e.g. **es**) 
 | Vietnamese                  | vi        | ✓ | ✓ | Deepgram |
 
 :::info Multi target translation
-Because Deepgram supports translation, any **source language** listed above can be combined with any **target language**. Both Deepgram engines (**Deepgram** and **Deepgram, fast translation**) support the languages listed above.
+Because Deepgram supports translation, any **source language** listed above can be combined with any **target language**. Both Deepgram engines (**Deepgram** and **Deepgram, fast translation**) support the languages listed above. For the complete, current list, including Arabic and Chinese, see [Languages and engines](/docs/cloud/live_captions#languages-and-engines).
 :::
 
 :::warning Missing a language?
