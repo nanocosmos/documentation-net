@@ -71,8 +71,7 @@ import TabItem from '@theme/TabItem';
 
   - **Faster translated captions** that keep up with rapid speech.
   - **Easy to read:** captions appear as two calm, rolling lines.
-  - **Accurate numbers and names:** numbers, names and product names stay correct across languages.
-  - **Specialist terminology**, including live casino terms, with particular care for German, Portuguese (Brazil), Spanish, Turkish, Russian, Ukrainian, Arabic and Korean.
+  - **Accurate numbers:** spoken numbers appear as digits with their exact value.
 
   **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), then choose the source language and the target languages you need. The engine is tuned for English as the source language. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
 
