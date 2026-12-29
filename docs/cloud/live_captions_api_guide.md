@@ -2,7 +2,7 @@
 id: live_captions_api_guide
 title: Live Captions API-First Guide
 sidebar_label: Live Captions API Guide
-description: API-first walkthrough for the captions-workflow live-captioning flow, including authentication, stream creation, caption configuration, live status, and transcript downloads.
+description: API-first walkthrough for the live-captioning flow, including authentication, stream creation, caption configuration, live status, and transcript downloads.
 ---
 
 This guide walks through the complete **Live Captions customer journey** using the **bintu REST API**: from signing in and creating streams to enabling real-time captions, checking live status, and downloading transcripts from the CDN.
@@ -119,6 +119,10 @@ curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
   }'
 ```
 
+:::tip Choosing the engine
+`engine` is `deepgram` for most content. For fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming, use `deepgram-fast`. See [Supported ASR Engines](/docs/cloud/live_captions#deepgram-fast-translation).
+:::
+
 :::info Transcript and translations
 `targetLanguages` is a comma-separated string, not a JSON array. Add the source language to get the transcript: `sourceLanguage: en` with `targetLanguages: "en,de"` gives the English transcript and a German translation. Default: `en`.
 :::
@@ -180,13 +184,15 @@ For a stream named `XXXXX-12345` with `en` source and `de` translation:
 
 :::info Availability & Environment
 - Files become available **1 to 2 minutes** after the recorded stream ends. A `404` means the recording is not ready yet, or the stream name or language pair does not match.
-- This URL format applies to current recordings; older recordings may use a different layout. The replay player linked from [captions-workflow](https://web.pages.gitlab.nanocosmos.cloud/captions-workflow/) resolves those automatically.
+- This URL format applies to current recordings; older recordings may use a different layout. The replay player linked from [nanoStream Workflow](https://web.pages.gitlab.nanocosmos.cloud/nanostream-workflow/) resolves those automatically.
 :::
 
 ---
 
 ## Reference Implementation
 
-A complete, guided implementation of every step in this walkthrough is live at **[captions-workflow](https://web.pages.gitlab.nanocosmos.cloud/captions-workflow/)**: sign in, create or load a stream, configure live captions, monitor the live state, and download the replay/transcript once the stream ends — the full five-station journey described above, running against the real bintu API.
+To try live captions on your own stream without code, open **Build › Stream › Add AI Captions/Translations** in the [Builder Hub](https://builder.nanocosmos.net).
+
+A complete, guided implementation of every step in this walkthrough is live at **[nanoStream Workflow](https://web.pages.gitlab.nanocosmos.cloud/nanostream-workflow/)**: sign in, create or load a stream, configure live captions, monitor the live state, and download the replay/transcript once the stream ends — the full five-station journey described above, running against the real bintu API.
 
 Each station in the app includes an "API request" panel (visible via the Developer view switch) with the exact API call for that step in TypeScript, cURL, JavaScript, Python, Go, and PHP, pre-filled with your current session's real values (API key, stream name, selected languages) so you can copy a call that already matches what you configured in the UI.

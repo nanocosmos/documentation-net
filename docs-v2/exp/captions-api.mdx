@@ -105,7 +105,7 @@ Captions are a stream option group named `captions`.
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | Always `captions` |
-| `options.engine` | string | ASR engine. `deepgram` is the standard engine. |
+| `options.engine` | string | ASR engine. `deepgram` is the standard engine. `deepgram-fast` (Deepgram, fast translation) is made for fast-paced streams with rapid speech, such as gaming. See [Languages and engines](../exp/captions.mdx#deepgram-fast-translation). |
 | `options.sourceLanguage` | string | Language spoken in the stream, e.g. `en`. See the [language list](../exp/captions.mdx). |
 | `options.targetLanguages` | string | Optional. Comma-separated language codes, e.g. `"en,de"`. The source language gives the transcript, every other code a translation. Default: `en`. |
 

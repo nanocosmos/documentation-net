@@ -41,35 +41,71 @@ The standard engine is **Deepgram**, an ASR engine built for real-time captionin
 
 | Language | Code | Language | Code |
 |---|---|---|---|
-| Bulgarian | `bg` | Italian | `it` |
-| Catalan | `ca` | Japanese | `ja` |
-| Czech | `cs` | Korean (generic) | `ko` |
-| Danish | `da` | Korean (South Korea) | `ko-KR` |
-| Danish (Denmark) | `da-DK` | Latvian | `lv` |
-| Dutch | `nl` | Lithuanian | `lt` |
-| Flemish (Belgium) | `nl-BE` | Malay | `ms` |
-| English (generic) | `en` | Norwegian | `no` |
-| English (United States) | `en-US` | Polish | `pl` |
-| English (Australia) | `en-AU` | Portuguese (generic) | `pt` |
-| English (United Kingdom) | `en-GB` | Portuguese (Brazil) | `pt-BR` |
-| English (India) | `en-IN` | Portuguese (Portugal) | `pt-PT` |
-| English (New Zealand) | `en-NZ` | Romanian | `ro` |
-| Estonian | `et` | Russian | `ru` |
-| Finnish | `fi` | Slovak | `sk` |
-| French (generic) | `fr` | Spanish (generic) | `es` |
-| French (Canada) | `fr-CA` | Spanish (Latin America) | `es-419` |
-| German (generic) | `de` | Swedish (generic) | `sv` |
-| German (Switzerland) | `de-CH` | Swedish (Sweden) | `sv-SE` |
-| Greek | `el` | Turkish | `tr` |
-| Hindi | `hi` | Ukrainian | `uk` |
-| Hungarian | `hu` | Vietnamese | `vi` |
-| Indonesian | `id` | | |
+| Arabic (generic) | `ar` | Indonesian | `id` |
+| Belarusian | `be` | Italian | `it` |
+| Bengali | `bn` | Japanese | `ja` |
+| Bosnian | `bs` | Kannada | `kn` |
+| Bulgarian | `bg` | Korean (generic) | `ko` |
+| Catalan | `ca` | Korean (South Korea) | `ko-KR` |
+| Chinese (generic) | `zh` | Latvian | `lv` |
+| Chinese (Hong Kong) | `zh-HK` | Lithuanian | `lt` |
+| Chinese (Simplified) | `zh-Hans` | Macedonian | `mk` |
+| Chinese (Simplified, China) | `zh-CN` | Malay | `ms` |
+| Chinese (Traditional) | `zh-Hant` | Marathi | `mr` |
+| Chinese (Traditional, Taiwan) | `zh-TW` | Norwegian | `no` |
+| Croatian | `hr` | Persian | `fa` |
+| Czech | `cs` | Polish | `pl` |
+| Danish | `da` | Portuguese (generic) | `pt` |
+| Danish (Denmark) | `da-DK` | Portuguese (Brazil) | `pt-BR` |
+| Dutch | `nl` | Portuguese (Portugal) | `pt-PT` |
+| Flemish (Belgium) | `nl-BE` | Romanian | `ro` |
+| English (generic) | `en` | Russian | `ru` |
+| English (Australia) | `en-AU` | Serbian | `sr` |
+| English (India) | `en-IN` | Slovak | `sk` |
+| English (New Zealand) | `en-NZ` | Slovenian | `sl` |
+| English (United Kingdom) | `en-GB` | Spanish (generic) | `es` |
+| English (United States) | `en-US` | Spanish (Latin America) | `es-419` |
+| Estonian | `et` | Swedish (generic) | `sv` |
+| Finnish | `fi` | Swedish (Sweden) | `sv-SE` |
+| French (generic) | `fr` | Tagalog | `tl` |
+| French (Canada) | `fr-CA` | Tamil | `ta` |
+| German (generic) | `de` | Telugu | `te` |
+| German (Switzerland) | `de-CH` | Turkish | `tr` |
+| Greek | `el` | Ukrainian | `uk` |
+| Hebrew | `he` | Urdu | `ur` |
+| Hindi | `hi` | Vietnamese | `vi` |
+| Hungarian | `hu` | | |
+
+Arabic also has regional codes: `ar-AE`, `ar-DZ`, `ar-EG`, `ar-IQ`, `ar-IR`, `ar-JO`, `ar-KW`, `ar-LB`, `ar-MA`, `ar-PS`, `ar-QA`, `ar-SA`, `ar-SD`, `ar-SY`, `ar-TD`, `ar-TN`.
 
 All languages work as source and as target.
 
 :::tip
 
 Use a regional code such as `es-419` or `en-AU` when most of your audience is from that region: recognition of regional accents, vocabulary and spelling improves. Otherwise the generic code (`es`, `en`) is enough.
+
+:::
+
+### Deepgram, fast translation
+
+**Deepgram, fast translation** is a variant of the standard engine, made for fast-paced streams with rapid speech or fast-moving discussions, and for real-time use cases like gaming, where viewers need to follow every word as it happens.
+
+| | Deepgram | Deepgram, fast translation |
+|---|---|---|
+| Engine value in the API | `deepgram` | `deepgram-fast` |
+| Made for | Most content: talks, events, news, corporate and educational broadcasts | Fast-paced streams: rapid speech, fast-moving discussions, gaming, live casino |
+
+With the fast engine you get:
+
+- **Faster translated captions** that keep up with rapid speech.
+- **Easy to read:** captions appear as two calm, rolling lines.
+- **Accurate numbers:** spoken numbers appear as digits with their exact value.
+
+Both engines support the languages listed above, as source and as target. The fast engine is tuned for English as the source language. With either engine, caption files (VTT, SRT, TXT) are available after the stream ends.
+
+:::tip
+
+**Try it in the [Builder Hub](https://builder.nanocosmos.net):** open **Build › Stream › Add AI Captions/Translations**, choose **Deepgram, fast translation** under **Advanced options** and watch the captions on your own stream. See the [steps](../exp/captions.mdx?way=builder-hub#set-it-up).
 
 :::
 
@@ -101,7 +137,7 @@ Open **Build › Stream › Add AI Captions/Translations** at [builder.nanocosmo
 4. **Live Captions.**
    1. Under **Source Language**, select the language spoken in your stream.
    2. Under **Target Language**, add the translations you want. Leave it empty for captions in the spoken language only.
-   3. Optionally open **Advanced options** to choose the AI engine and model.
+   3. Optionally open **Advanced options** to choose the AI engine and model. For fast-paced streams, choose **Deepgram, fast translation**; see [Languages and engines](../exp/captions.mdx#deepgram-fast-translation).
    4. Click **Enable Live Captions**. The step then reads **Captions on** with your languages.
 
 
@@ -129,7 +165,7 @@ Still stuck? Click **Contact Support** on the page, or see [Get support](../help
 **Who can use it:** free account, or production account with AI Live Captions enabled, signed in at [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud).
 
 1. Create a stream at [dashboard.nanostream.cloud](https://dashboard.nanostream.cloud).
-2. In the stream creation form, select the caption engine, the spoken language, and one or more target languages.
+2. In the stream creation form, select the caption engine, the spoken language, and one or more target languages. To use [Deepgram, fast translation](../exp/captions.mdx#deepgram-fast-translation) for a fast-paced stream, set up the captions in the [Builder Hub](https://builder.nanocosmos.net) or with the API.
 3. Click **Create stream**.
 
 To change or remove captions later, open the **Live Captions** tab of the stream in the Stream Overview, Playout Overview or Webcaster Overview. Click **Edit** to change the engine or languages, or **Confirm & Delete** to remove captions.
@@ -157,6 +193,8 @@ curl -X POST https://bintu.nanostream.cloud/stream/YOUR_STREAM_ID/options \
     }
   }'
 ```
+
+For fast-paced streams, set `engine` to `deepgram-fast`; see [Languages and engines](../exp/captions.mdx#deepgram-fast-translation).
 
 **What you get:** captions start with the next ingest, on the caption channels described below. The full flow, with editing, removing, monitoring and transcript download, is in the [AI Live Captions API](../exp/captions-api.mdx).
 

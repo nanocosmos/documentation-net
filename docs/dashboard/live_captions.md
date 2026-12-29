@@ -14,7 +14,7 @@ Through the **nanoStream Cloud Dashboard**, you can easily set up, manage, and i
       <Card.Header title="How Live Captions Work" />
       <Card.Body>Detailed explanation of the real-time caption generation process and low-latency delivery.</Card.Body>
     </Card>
-    <Card className="col col--4 margin-horiz--md" href="/docs/cloud/live_captions#asr-engines-and-languages">
+    <Card className="col col--4 margin-horiz--md" href="/docs/cloud/live_captions#languages-and-engines">
       <Card.Header title="Supported ASR Engines & Languages" />
       <Card.Body>Overview of available engines and the full list of source and target languages, including regional variants.</Card.Body>
     </Card>
@@ -47,6 +47,10 @@ When creating a new stream in the dashboard, live captions can be configured dir
 
 First, select the desired live caption engine. Then specify the language of the audio  (i.e., the language spoken during the stream). Next, select one or more target languages in which the captions should be displayed. Live Captions support translation and can output text in multiple target languages simultaneously.\
 Once the engine and languages are configured, click **Create stream**, this saves the settings as part of the stream configuration. From that point, Live Captions will automatically activate as soon as the stream goes live, with the first lines typically appearing within 5–7 seconds.
+
+:::tip Fast-paced streams
+For streams with rapid speech or fast-moving discussions, or realtime use cases like gaming, use the engine [Deepgram, fast translation](/docs/cloud/live_captions#deepgram-fast-translation). Set it up in the [Builder Hub](https://builder.nanocosmos.net) under **Build › Stream › Add AI Captions/Translations**, or with the [API](/docs/cloud/live_captions_api_guide).
+:::
 
 ## Overview of Live Captions Setup
 

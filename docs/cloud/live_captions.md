@@ -43,7 +43,7 @@ During an active stream, the audio is forwarded to the selected **Automatic Spee
 Separate to our standard self-configurations we can enable additional speech services. For further information please contact our support at [nanocosmos.net/support](https://www.nanocosmos.net/support).
 :::
 
-## ASR Engines And Langauges
+## ASR Engines And Languages
 
 As already explained earlier, Live Captions rely on **Automatic Speech Recognition (ASR) engines** to convert spoken audio into real-time text. This section explains which ASR providers are available, how they differ, and which languages they support. You will also learn the difference between **source** and **target** languages and how they are applied during live caption generation.
 
@@ -56,11 +56,28 @@ import TabItem from '@theme/TabItem';
   defaultValue="deepgram"
   values={[
     {label: 'Deepgram', value: 'deepgram'},
+    {label: 'Deepgram, fast translation', value: 'deepgram-fast'},
     {label: 'Other (upon request)', value: 'other'},
   ]}>
   <TabItem className="tab-item" value="deepgram">
   
   **Deepgram** is the default ASR engine (this may change in the future). It is an enterprise-grade ASR engine designed for high accuracy and very low latency in real-time captioning. It uses neural-network models optimized for live audio and supports multiple languages for both transcription and live translation.
+
+  Engine value in the API: `deepgram`. The right choice for most content: talks, events, news, corporate and educational broadcasts.
+  </TabItem>
+  <TabItem className="tab-item" value="deepgram-fast">
+
+  **Deepgram, fast translation** is a variant of **Deepgram** made for **fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming**, where viewers need to follow every word as it happens.
+
+  - **Faster translated captions** that keep up with rapid speech.
+  - **Easy to read:** captions appear as two calm, rolling lines.
+  - **Accurate numbers:** spoken numbers appear as digits with their exact value.
+
+  **How to use it:** set the engine to `deepgram-fast` in the stream's caption options (see [API Integration](#api-integration)), then choose the source language and the target languages you need. The engine is tuned for English as the source language. As with any caption change, re-ingest the stream for the setting to take effect. Transcript files (VTT, SRT, TXT) are available after the stream ends, the same as with **Deepgram**.
+
+  The quickest way to try it: open **Build › Stream › Add AI Captions/Translations** in the [Builder Hub](https://builder.nanocosmos.net) and choose **Deepgram, fast translation** under **Advanced options**.
+
+  For talks, presentations and other calmer content, use **Deepgram**.
   </TabItem>
   <TabItem className="tab-item" value="other">
 
@@ -128,7 +145,7 @@ If you do not require a regional focus, the generic language code (e.g. **es**) 
 | Vietnamese                  | vi        | ✓ | ✓ | Deepgram |
 
 :::info Multi target translation
-Because Deepgram supports translation, any **source language** listed above can be combined with any **target language**.
+Because Deepgram supports translation, any **source language** listed above can be combined with any **target language**. Both Deepgram engines (**Deepgram** and **Deepgram, fast translation**) support the languages listed above. For the complete, current list, including Arabic and Chinese, see [Languages and engines](/docs/cloud/live_captions#languages-and-engines).
 :::
 
 :::warning Missing a language?
@@ -138,17 +155,21 @@ We can evaluate your use case, discuss engine support, and, where possible, incl
 
 ## Managing Live Captions
 
-There are two different ways to integrate live captions into streams: via the nanoStream Cloud Dashboard or directly via the bintu API.
+There are three ways to add live captions to your streams: the Builder Hub, the nanoStream Cloud Dashboard, or the bintu API.
 
-To use captions, you must first create a stream. See the stream creation guides:
+To use captions, you need a stream. Start with one of these:
 
 <article className="margin-vert--lg">
   <Columns className="list_ZO3j">
-    <Card className="col col--6 margin-horiz--md" href="/docs/dashboard/live_captions">
+    <Card className="col col--4 margin-horiz--md" href="https://builder.nanocosmos.net">
+      <Card.Header title="Try it without code" />
+      <Card.Body>In the Builder Hub, open Build › Stream › Add AI Captions/Translations: create a stream, choose languages and engine, go live and download the caption files, guided step by step.</Card.Body>
+    </Card>
+    <Card className="col col--4 margin-horiz--md" href="/docs/dashboard/live_captions">
       <Card.Header title="Create Stream via Dashboard" />
       <Card.Body>Use the web-based nanoStream Cloud Dashboard to configure and start streams.</Card.Body>
     </Card>
-    <Card className="col col--6 margin-horiz--md" href="https://api.nanostream.cloud/docs/bintu/#operation/Create%20Stream">
+    <Card className="col col--4 margin-horiz--md" href="https://api.nanostream.cloud/docs/bintu/#operation/Create%20Stream">
       <Card.Header title="Create Stream via API" />
       <Card.Body>Create streams programmatically using the bintu REST API.</Card.Body>
     </Card>
@@ -213,6 +234,7 @@ To find your API key, please sign in to your nanoStream Cloud/Bintu account and 
 **Body**
 - `NAME`: must always be set to `"captions"` to enable Live Captions for the stream.
 - `OPTIONS`: Contains all configuration options for the caption engine, this includes: `engine`, `sourceLanguage`, `targetLanguage` (optional)
+- `engine`: `deepgram` for most content, `deepgram-fast` for fast-paced streams with rapid speech or fast-moving discussions, or realtime use cases like gaming (see [Supported ASR Engines](#supported-asr-engines))
 
 ```html title="bintu/post_stream_options.sh"
 curl --request POST \
